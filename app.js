@@ -100,7 +100,7 @@ function toonTreffers() {
     : rij.length ? `${rij.length} gevonden in alle onderwerpen` : 'Niets gevonden. Probeer een ander woord, zoals wc, douche of afschot.';
   document.getElementById('treffers').innerHTML = rij.map(i => {
     const open = n.open === i.id, r = INHOUD.regels[i.regels[0][1]];
-    return `<div class="vak"><button class="toestel" data-doe="klap" data-id="${i.id}" aria-expanded="${open}">${TEKENING.los(i.beeld, 52, '#E4F5EC')}<span><b>${i.titel}</b><small>${zoekt ? i.groep + ': ' : ''}${i.regels[0][0]}</small></span><span class="maat">${r.maat || ''}</span></button>${open ? uitklap(i, r) : ''}</div>`;
+    return `<div class="vak"><button class="toestel" data-doe="klap" data-id="${i.id}" aria-expanded="${open}">${TEKENING.los(i.beeld, 52, '#E4F5EC')}<span><b>${i.titel}</b><small>${zoekt ? i.groep + ': ' : ''}${i.regels[0][0]}</small></span><span class="maat">${(r.maat || '').replace(/ (\S+)$/, '&nbsp;$1')}</span></button>${open ? uitklap(i, r) : ''}</div>`;
   }).join('');
 }
 
@@ -396,7 +396,10 @@ const DOE = {
     stand.naslag.open = stand.naslag.open === id ? '' : id;
     toonTreffers();
     const rij = scherm.querySelector(`[data-id="${id}"]`);
-    rij.focus({ preventScroll: true }); rij.scrollIntoView({ block: 'nearest' });
+    rij.focus({ preventScroll: true });
+    // Past de uitleg niet helemaal op het scherm, begin dan bovenaan bij het toestel.
+    const vak = rij.parentElement;
+    vak.scrollIntoView({ block: vak.offsetHeight > scherm.querySelector('.naslag').clientHeight ? 'start' : 'nearest' });
   },
   voortgang: toonVoortgang,
   instellingen: toonInstellingen,
