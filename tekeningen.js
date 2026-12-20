@@ -11,6 +11,7 @@ const tekst = (x, y, t, maat = 14, extra = '') => `<text x="${x}" y="${y}" font-
 const TOESTEL = {
   wc: '<rect x="43" y="4" width="11" height="52" rx="3"/><path d="M43 30H13q-4 0-3 5 4 15 18 17h15z"/><path d="M10 26h33" stroke-width="5"/>',
   wastafel: '<path d="M6 22h48l-5 13q-2 6-8 6H19q-6 0-8-6z"/><path d="M30 22V9h11v5" fill="none"/><path d="M30 41v6a5 5 0 0 0 10 0v-3h10" fill="none"/>',
+  wastafelkaal: '<path d="M6 22h48l-5 13q-2 6-8 6H19q-6 0-8-6z"/><path d="M30 22V9h11v5" fill="none"/>',
   bad: '<path d="M4 26h52v6q0 18-15 18H19Q4 50 4 32z"/><path d="M15 50v5M45 50v5M46 26V13h-9v4" fill="none"/>',
   gootsteen: '<path d="M13 25v12q0 6 6 6h22q6 0 6-6V25"/><path d="M3 25h54" stroke-width="5"/><path d="M27 23V11q0-6 6-6t6 6v3" fill="none"/>'
 };
@@ -23,9 +24,28 @@ const ICOON = {
   naslag: '<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',
   sluit: '<path d="M5 5l14 14M19 5L5 19"/>',
   terug: '<path d="M15 5l-7 7 7 7"/>',
+  vink: '<path d="M5 13l4 4L19 7"/>',
   goed: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'
 };
 const icoon = naam => `<svg class="icoon" viewBox="0 0 24 24" aria-hidden="true">${ICOON[naam]}</svg>`;
+
+// Wit vlak met een maat. Tikken opent het waarom.
+const tikmaat = (regel, x, y, b, inhoud) => `<g class="tikmaat" role="button" tabindex="0" data-regel="${regel}" aria-label="${INHOUD.regels[regel].titel}, tik voor uitleg"><rect x="${x}" y="${y}" width="${b}" height="46" rx="11" fill="#fff" stroke="${GROEN}" stroke-width="2"/>${inhoud}</g>`;
+// Letter A, B of C om op te tikken.
+const bol = (x, y, l) => `<g class="bol" data-keuze="${l}"><circle cx="${x}" cy="${y}" r="30" fill="transparent"/><circle class="stip" cx="${x}" cy="${y}" r="18" fill="#fff" stroke="${INKT}" stroke-width="2.500"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="18" font-weight="700" fill="${INKT}">${l}</text></g>`;
+const naam = (x, y, t, maat = 14, extra = '') => tekst(x, y, t, maat, `font-weight="600" fill="${INKT}" ${extra}`);
+const streep = (d, dikte = 2) => lijn(d, INKT, dikte);
+const pijl = (d, kleur = GROEN) => lijn(d, kleur, 5, 'stroke-linecap="round"');
+// Holle buis: rand en binnenkant, zodat je water kunt zien.
+const hol = (d, dikte) => lijn(d, AFVOERRAND, dikte + 5) + lijn(d, BINNEN, dikte);
+const tegels = (x, y, b, h, m = 20) => { let d = ''; for (let i = m; i < b; i += m) d += `M${x + i} ${y}v${h}`; for (let i = m; i < h; i += m) d += `M${x} ${y + i}h${b}`; return `<rect x="${x}" y="${y}" width="${b}" height="${h}" fill="#D9ECFB" stroke="${INKT}" stroke-width="2"/>${lijn(d, '#9DBCCB', 1.5)}`; };
+const BELUCHTER = (x, y) => `<path d="M${x - 17} ${y}h34v-13q0-11-17-11t-17 11z" fill="#fff" stroke="${INKT}" stroke-width="3" stroke-linejoin="round"/><path d="M${x - 10} ${y - 8}h20" stroke="${INKT}" stroke-width="2.5"/>`;
+const KAP = (x, y, b = 24) => `<path d="M${x - b} ${y}q${b}-${b} ${2 * b} 0z" fill="#fff" stroke="${INKT}" stroke-width="3" stroke-linejoin="round"/>`;
+
+// Alle buizen van les 1, in de volgorde van de les.
+const ROUTE = [['M128 156V184', 'M166 158V184', 'M104 246V270'], ['M126 184L230 188'], ['M230 180V274'], ['M102 268L290 276L312 294H358'], ['M230 180V22']];
+const doorsnede = `<rect width="358" height="256" fill="#DCEFF7"/><rect y="256" width="358" height="74" fill="#E9DFCB"/><path d="M60 96 179 14 298 96z" fill="#F3F6F4" stroke="${INKT}" stroke-width="4" stroke-linejoin="round"/><rect x="76" y="96" width="206" height="160" fill="#fff" stroke="${INKT}" stroke-width="4"/><path d="M76 176H282" stroke="${INKT}" stroke-width="4"/><path d="M0 256H358" stroke="#4FA36F" stroke-width="4"/>`;
+const toestellen = toestel('wastafelkaal', 102, 122, 50) + toestel('wc', 150, 124, 48) + toestel('wc', 84, 206, 48);
 
 const TEKENING = {
   los: (naam, maat, vul) => `<svg width="${maat}" height="${maat}" viewBox="-3 0 66 60" aria-hidden="true">${toestel(naam, 0, 0, 60, vul)}</svg>`,
@@ -33,22 +53,22 @@ const TEKENING = {
   // Beeld op een herhaalkaartje.
   kaartje(naam, vul) {
     if (naam === 'klep') return TEKENING.klep(true);
+    if (naam === 'sifon') return `<svg width="130" height="118" viewBox="0 0 130 118" aria-hidden="true">${hol('M92 0V72a22 22 0 0 1-44 0V62a16 16 0 0 0-16-16H0', 22)}<clipPath id="ks"><rect y="58" width="130" height="60"/></clipPath>${lijn('M92 40V72a22 22 0 0 1-44 0V50', WATER, 22, 'clip-path="url(#ks)"')}</svg>`;
+    if (naam === 'buizen') return `<svg width="150" height="118" viewBox="0 0 150 118" aria-hidden="true">${buis('M28 22V44M62 22V44M20 44L112 48', 10)}${buis('M112 4V100', 14)}${buis('M30 98L150 106', 12)}</svg>`;
     if (naam === 'dak') return `<svg width="150" height="118" viewBox="0 0 150 118" aria-hidden="true">${buis('M75 118V24', 20)}<path d="M6 92L63 54M87 54L144 92" fill="none" stroke="${INKT}" stroke-width="7" stroke-linecap="round"/><path d="M57 18q18-18 36 0z" fill="#fff" stroke="${INKT}" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
     return TEKENING.los(naam, 130, vul);
   },
 
-  // Het huis. klaar: ontluchting ligt erin. feest: laat de buis omhoog schuiven.
-  huis({ klaar = false, feest = false } = {}) {
-    const ontluchting = klaar
-      ? `<g class="${feest ? 'feest' : ''}">
-          <path class="groei" pathLength="1" d="M204.500 190V14" fill="none" stroke="${AFVOERRAND}" stroke-width="15"/>
-          <path class="groei" pathLength="1" d="M204.500 190V14" fill="none" stroke="${AFVOER}" stroke-width="11"/>
-          <path class="plop" d="M193 14h23" stroke="${AFVOERRAND}" stroke-width="6" stroke-linecap="round"/>
-          <g transform="translate(204 92)"><g class="plop"><circle r="27" fill="${GROEN}" stroke="#fff" stroke-width="4"/><path d="M-11 1l8 8 14-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
-          ${feest ? `<g class="plop"><g fill="none" stroke="${GROEN}" stroke-width="4" stroke-linecap="round"><path d="M180-4l-12-9M204-12v-14M229-4l12-9"/></g><circle cx="70" cy="52" r="6" fill="#FFD76A"/><circle cx="118" cy="18" r="5" fill="${GROEN}"/><path d="M34 88l12 6M96 66l10-8M276 18l12 5" stroke="${AFVOER}" stroke-width="6" stroke-linecap="round"/><circle cx="290" cy="52" r="5" fill="#9FD3BA"/></g>` : ''}</g>`
-      : `${lijn('M204.500 186V22', GROEN, 21, 'opacity=".18" stroke-linecap="round"')}${lijn('M204.500 182V20', AFVOER, 9, 'stroke-dasharray="10 7"')}
-         <g data-doe="start" class="tikhuis"><circle cx="204" cy="92" r="40" fill="transparent"/><g transform="translate(204 92)"><g class="klop"><circle r="25" fill="${GROEN}" stroke="#fff" stroke-width="4"/><path d="M0 11V-10M-8-2 0-10 8-2" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>`;
-    return `<svg class="huis" viewBox="0 -34 390 490" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Huis in doorsnede. ${klaar ? 'De ontluchting loopt door het dak.' : 'De ontluchting door het dak ontbreekt nog.'}">
+  // Het huis. ligt: wat de klare lessen hebben toegevoegd. volgende: waar het bolletje klopt. feest: wat er net bij kwam.
+  huis({ ligt = [], volgende = '', les = '', feest = '' } = {}) {
+    const heeft = d => ligt.includes(d);
+    const PLEK = { buizen: [204, 300], sifon: [168, 222], ontluchting: [204, 92], beluchter: [133, 192], dakdoorvoer: [204, 14] };
+    const nieuw = (d, inhoud) => heeft(d) ? `<g class="${feest === d ? 'feest' : ''}"><g class="erbij">${inhoud}</g></g>` : '';
+    const stippel = (d, b) => lijn(d, AFVOER, b, 'stroke-dasharray="9 6"');
+    const pijp = klas => `<g class="${klas}"><path class="groei" pathLength="1" d="M204.500 190V14" fill="none" stroke="${AFVOERRAND}" stroke-width="15"/><path class="groei" pathLength="1" d="M204.500 190V14" fill="none" stroke="${AFVOER}" stroke-width="11"/></g>`;
+    const badge = (d, binnen, extra = '') => `<g transform="translate(${PLEK[d].join(' ')})" ${extra}><circle r="38" fill="transparent"/><g class="${feest ? 'plop' : 'klop'}"><circle r="25" fill="${GROEN}" stroke="#fff" stroke-width="4"/><path d="${binnen}" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
+    const erin = [['buizen', 'de route van de buizen'], ['sifon', 'een sifon onder de wastafel'], ['ontluchting', 'de pijp door het dak'], ['beluchter', 'een extra beluchter'], ['dakdoorvoer', 'een dakdoorvoer met kap']].filter(([d]) => heeft(d)).map(([, t]) => t);
+    return `<svg class="huis" viewBox="0 -34 390 490" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Huis in doorsnede. ${erin.length ? 'Erin ligt: ' + erin.join(', ') + '.' : 'Er liggen nog geen buizen in.'}">
       <circle cx="345" cy="62" r="22" fill="#FFD76A"/>
       <path d="M-800 372H1200V900H-800z" fill="#E9DFCB"/><path d="M-800 372H1200" stroke="#4FA36F" stroke-width="7"/>
       <path d="M28 142 195 34 362 142z" fill="#F3F6F4" stroke="${INKT}" stroke-width="5" stroke-linejoin="round"/>
@@ -57,17 +77,21 @@ const TEKENING = {
       <rect x="55" y="258" width="140" height="111" fill="#D9ECFB"/><rect x="214" y="258" width="121" height="111" fill="#FFEFC4"/>
       <path d="M52 254H338" stroke="${INKT}" stroke-width="5"/><path d="M196 142V372M213 142V372" stroke="${INKT}" stroke-width="3"/>
       <rect x="246" y="168" width="58" height="46" rx="3" fill="#fff" stroke="#B9CDC4" stroke-width="3"/><path d="M275 168v46M246 191h58" stroke="#B9CDC4" stroke-width="3"/>
-      ${buis('M204.500 186V404L1200 447', 11)}${buis('M172 226H204', 6)}${buis('M110 240L204 244', 6)}${buis('M180 344L204 347', 9)}${buis('M262 338L204 342', 6)}
-      ${toestel('bad', 62, 187, 62)}${toestel('wastafel', 142, 174, 52)}${toestel('wc', 136, 304, 62)}${toestel('gootsteen', 236, 298, 62)}
-      ${ontluchting}
-      <g font-weight="600" fill="${INKT}">${tekst(66, 164, 'Badkamer')}${tekst(224, 236, 'Slaapkamer', 14, 'fill="#587067"')}${tekst(66, 278, 'Toilet')}${tekst(224, 278, 'Keuken')}${tekst(20, 424, 'Naar het riool in de straat', 13)}${tekst(236, 133, 'Ontluchting', 14, `fill="${GROEN}"`)}</g></svg>`;
+      ${nieuw('buizen', stippel('M204.500 190V404L1200 447', 9) + stippel('M172 226H204M110 240L204 244M262 338L204 342', 5) + stippel('M180 344L204 347', 7) + (heeft('ontluchting') ? '' : stippel('M204.500 186V20', 6)))}
+      ${heeft('ontluchting') ? pijp(feest === 'ontluchting' ? 'feest' : '') : ''}
+      ${nieuw('dakdoorvoer', `<path d="M184 54L228 54L222 40H190z" fill="#B9CDC4" stroke="${INKT}" stroke-width="3" stroke-linejoin="round"/>${heeft('ontluchting') ? lijn('M204.500 44V14', AFVOER, 11) : stippel('M204.500 40V14', 6)}${KAP(204.5, 14, 16)}`)}
+      ${nieuw('beluchter', `${lijn('M133 241V210', AFVOERRAND, 9)}${lijn('M133 241V210', AFVOER, 6)}<g transform="translate(133 210) scale(.62)">${BELUCHTER(0, 0)}</g>`)}
+      ${toestel('bad', 62, 187, 62)}${toestel('wastafelkaal', 142, 174, 52)}${toestel('wc', 136, 304, 62)}${toestel('gootsteen', 236, 298, 62)}
+      ${nieuw('sifon', lijn('M168 209V216a5 5 0 0 0 10 0V213H186V224', AFVOERRAND, 8) + lijn('M168 209V216a5 5 0 0 0 10 0V213H186V224', AFVOER, 4.5) + lijn('M168 214V216a5 5 0 0 0 10 0V214', WATER, 4.5))}
+      <g font-weight="600" fill="${INKT}">${tekst(66, 164, 'Badkamer')}${tekst(224, 236, 'Slaapkamer', 14, 'fill="#587067"')}${tekst(66, 278, 'Toilet')}${tekst(224, 278, 'Keuken')}${heeft('buizen') ? tekst(20, 424, 'Naar het riool in de straat', 13) : ''}${heeft('buizen') || heeft('ontluchting') ? tekst(236, 133, 'Ontluchting', 14, `fill="${GROEN}"`) : ''}</g>
+      ${volgende && !feest ? badge(volgende, 'M0 11V-10M-8-2 0-10 8-2', `data-doe="start" data-les="${les}" class="tikhuis"`) : ''}
+      ${feest ? `<g class="feest">${badge(feest, 'M-11 1l8 8 14-16')}<g class="plop"><circle cx="70" cy="52" r="6" fill="#FFD76A"/><circle cx="118" cy="18" r="5" fill="${GROEN}"/><path d="M34 88l12 6M96 66l10-8M276 18l12 5" stroke="${AFVOER}" stroke-width="6" stroke-linecap="round"/><circle cx="290" cy="52" r="5" fill="#9FD3BA"/></g></g>` : ''}</svg>`;
   },
 
   // Standleiding met wc en wastafel. vorm: 'dicht', 'open' of 'maten'.
   systeem(vorm) {
     const open = vorm !== 'dicht', maten = vorm === 'maten', spoelt = vorm !== 'maten', top = open ? 2 : 74;
     const sifon = 'M300 112V160a18 18 0 0 1-36 0V150a14 14 0 0 0-14-14H';
-    const knop = (regel, x, y, b, inhoud) => `<g class="tikmaat" role="button" tabindex="0" data-regel="${regel}" aria-label="${INHOUD.regels[regel].titel}, tik voor uitleg"><rect x="${x}" y="${y}" width="${b}" height="46" rx="11" fill="#fff" stroke="${GROEN}" stroke-width="2"/>${inhoud}</g>`;
     const hoogte = maten ? 392 : 372;
     return `<svg viewBox="0 -30 358 ${hoogte}" ${maten ? 'role="group"' : 'role="img"'} aria-label="${open ? 'Standleiding die open door het dak loopt' : 'Standleiding die onder het dak is afgesloten'}">
       <rect y="-30" width="358" height="392" fill="#EEF7F2"/><path d="M0-30H358V60H0z" fill="#DCEFF7"/>
@@ -82,11 +106,11 @@ const TEKENING = {
       ${open ? '' : tekst(14, 102, 'Buis is dicht') + tekst(14, 120, 'onder het dak') + `<path d="M112 97H166" stroke="${INKT}" stroke-width="2"/>`}
       ${open && spoelt ? tekst(222, 10, 'Lucht komt van', 14, `fill="${GROEN}"`) + tekst(222, 28, 'boven het dak', 14, `fill="${GROEN}"`) + tekst(232, 210, 'Waterslot blijft') + tekst(22, 200, 'Wc spoelt door') : ''}
       ${maten ? `<path d="M172 2H54M58 2V56" stroke="${INKT}" stroke-width="1.500"/><path d="M54 9l4-7 4 7zM54 50l4 7 4-7z"/>
-        ${knop('bovendak', 68, 6, 92, tekst(78, 24, 'minstens', 13) + tekst(78, 44, INHOUD.regels.bovendak.maat, 19))}
+        ${tikmaat('bovendak', 68, 6, 92, tekst(78, 24, 'minstens', 13) + tekst(78, 44, INHOUD.regels.bovendak.maat, 19))}
         <path d="M282 146H334M284 168.500H334M328 146V168.500" stroke="${INKT}" stroke-width="1.500"/><path d="M324 153l4-7 4 7zM324 161.500l4 7 4-7z"/>
-        ${knop('waterslot', 222, 188, 130, tekst(232, 207, 'minstens ' + INHOUD.regels.waterslot.maat, 14) + tekst(232, 225, 'water (waterslot)', 13, 'font-weight="500"'))}
+        ${tikmaat('waterslot', 222, 188, 130, tekst(232, 207, 'minstens ' + INHOUD.regels.waterslot.maat, 14) + tekst(232, 225, 'water (waterslot)', 13, 'font-weight="500"'))}
         <path d="M210 29H222M210 290H226" stroke="${INKT}" stroke-width="1.500"/>
-        ${knop('evendik', 222, 6, 124, tekst(232, 25, 'Boven even dik') + tekst(232, 43, 'als beneden'))}${tekst(232, 295, 'Zelfde dikte')}` : ''}</g></svg>`;
+        ${tikmaat('evendik', 222, 6, 124, tekst(232, 25, 'Boven even dik') + tekst(232, 43, 'als beneden'))}${tekst(232, 295, 'Zelfde dikte')}` : ''}</g></svg>`;
   },
 
   // Sifon van dichtbij, met te weinig water.
@@ -116,7 +140,6 @@ const TEKENING = {
       for (let i = -16; i < 390; i += 9) { const a = Math.max(i, 0), b = Math.min(i + 16, 390); s += `M${a} ${y + 16 - (a - i)}L${b} ${y + 16 - (b - i)}`; }
       return `<rect y="${y}" width="390" height="16" fill="#fff" stroke="${INKT}" stroke-width="2"/><path d="${s}" stroke="${INKT}" stroke-width=".8"/>`;
     };
-    const bol = (x, y, l) => `<g class="bol" data-keuze="${l}"><circle cx="${x}" cy="${y}" r="30" fill="transparent"/><circle class="stip" cx="${x}" cy="${y}" r="18" fill="#fff" stroke="${INKT}" stroke-width="2.500"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="18" font-weight="700" fill="${INKT}">${l}</text></g>`;
     const s = 'M290 146V190a20 20 0 0 1-40 0V184a14 14 0 0 0-14-14L';
     return `<svg viewBox="0 44 390 302" role="img" aria-label="Doorsnede: A is de bovenkant van de standleiding, B de aansluiting van de wc, C de sifon van de wastafel"><rect y="44" width="390" height="302" fill="#EEF7F2"/>
       ${strook(52)}${strook(322)}${tekst(12, 88, 'Dak', 14, `font-weight="600" fill="${INKT}"`)}
@@ -129,5 +152,95 @@ const TEKENING = {
   // Beluchter: klep open (lucht erin) of dicht (lucht eruit).
   klep(open) {
     return `<svg width="150" height="118" viewBox="0 0 150 118" aria-hidden="true">${buis('M75 118V76', 26)}<path d="M48 76h54v-18q0-18-27-18t-27 18z" fill="#fff" stroke="${INKT}" stroke-width="3.500"/><path d="${open ? 'M16 46h24M32 38l9 8-9 8M134 46h-24M118 38l-9 8 9 8' : 'M75 108V88M67 96l8-9 8 9'}" fill="none" stroke="${open ? GROEN : INKT}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${open ? '' : `<path d="M54 66H96" stroke="${INKT}" stroke-width="7"/>`}</svg>`;
+  },
+
+  /* ---------- les 1 ---------- */
+  // Huis met alle buizen. n is de buis die oplicht.
+  route(n) {
+    const paden = ROUTE.map((p, i) => i === n ? '' : p.map(d => lijn(d, '#C9B27C', 5, 'stroke-dasharray="7 5"')).join('')).join('');
+    return `<svg viewBox="0 0 358 330" role="img" aria-label="Huis in doorsnede. Deze buis licht op: ${INHOUD.lessen['de-weg-van-het-water'].stappen[1].delen[n].titel}">${doorsnede}${paden}${ROUTE[n].map(d => buis(d, 10)).join('')}${toestellen}${naam(254, 320, 'Naar de straat', 13)}${n === 4 ? pijl('M216 62V30M210 37l6-8 6 8') + pijl('M246 30V62M240 55l6 8 6-8') : ''}</svg>`;
+  },
+  // Dezelfde doorsnede met drie plekken om op te tikken.
+  welkebuis() {
+    return `<svg viewBox="0 0 358 330" role="img" aria-label="Huis in doorsnede. A is de rechtopstaande buis, B de liggende buis onder de badkamer, C de buis onder de begane grond">${doorsnede}${[4, 0, 1, 3, 2].map(i => ROUTE[i].map(d => buis(d, i ? 9 : 6)).join('')).join('')}${toestellen}${streep('M238 222h8M172 194v6M190 280v7')}${bol(262, 222, 'A')}${bol(172, 217, 'B')}${bol(190, 305, 'C')}</svg>`;
+  },
+  kruipruimte() {
+    return `<svg viewBox="0 0 350 300" role="img" aria-label="Kruipruimte waarin de afvoerbuis laag bij de grond hangt"><rect width="350" height="300" fill="#CDEEDD"/><rect y="96" width="350" height="204" fill="#F3F6F4"/><path d="M0 252H350V300H0z" fill="#E9DFCB"/><path d="M0 252H350" stroke="#B59B62" stroke-width="4"/>
+      ${buis('M92 78V226L350 236', 18)}<rect y="78" width="350" height="22" fill="#fff" stroke="${INKT}" stroke-width="4"/>${buis('M92 66V104', 18)}${streep('M160 100V220M280 100V224', 3)}${toestel('wc', 48, 10, 68)}
+      <path d="M316 100h34V290h-34z" fill="#C9D6D0" stroke="${INKT}" stroke-width="3"/>${buis('M316 235L350 236', 18)}${naam(176, 66, 'Begane grond', 15)}${naam(174, 150, 'Kruipruimte', 15)}${naam(170, 282, 'Zand', 15)}${naam(322, 92, '')}</svg>`;
+  },
+
+  /* ---------- les 2 ---------- */
+  // Sifon van dichtbij. vorm: 'vol', 'droog' of 'maten'.
+  sifon(vorm) {
+    const d = 'M250 60V250a66 66 0 0 1-132 0V214a40 40 0 0 0-40-40H-10', maten = vorm === 'maten', droog = vorm === 'droog';
+    return `<svg viewBox="0 0 390 ${maten ? 440 : 400}" ${maten ? 'role="group"' : 'role="img"'} aria-label="${droog ? 'Droge sifon, rioollucht komt erdoor' : 'Sifon met water'}"><rect width="390" height="440" fill="#E4F5EC"/>
+      <path d="M140 0H362L350 34q-6 20-28 20H180q-22 0-28-20z" fill="#fff" stroke="${INKT}" stroke-width="4"/>${lijn(d, AFVOERRAND, 84)}${lijn(d, BINNEN, 74)}
+      ${droog ? `<path class="stroomt" d="M24 174H78q40 0 40 40v36a66 66 0 0 0 132 0V84" fill="none" stroke="#7A8F2A" stroke-width="6" stroke-dasharray="2 13" stroke-linecap="round"/>${pijl('M238 92l12-14 12 14', '#7A8F2A')}` : `<clipPath id="slot"><rect y="211" width="390" height="200"/></clipPath>${lijn('M250 190V250a66 66 0 0 1-132 0V190', WATER, 74, 'clip-path="url(#slot)"')}${maten ? '' : `${lijn('M20 174H70', '#7A8F2A', 6, 'stroke-dasharray="2 13" stroke-linecap="round"')}${pijl('M62 162l12 12-12 12', '#7A8F2A')}`}`}
+      ${naam(16, 122, 'Rioollucht', 17)}${maten ? '' : droog ? naam(22, 386, 'Geen water: lucht kan erdoor', 16) : naam(22, 386, 'Water houdt de lucht tegen', 16)}
+      ${maten ? `${streep('M150 211H218M150 279H218M184 211V279', 2)}<path d="M180 219l4-8 4 8zM180 271l4 8 4-8z" fill="${INKT}"/>${streep('M184 279V360H110V384', 2)}<path d="M213 252H287" stroke="${INKT}" stroke-width="2.5" stroke-dasharray="6 5"/>${streep('M287 252H340V384', 2)}
+        ${tikmaat('waterslot', 14, 384, 168, naam(26, 403, 'minstens ' + INHOUD.regels.waterslot.maat) + tekst(26, 421, 'water (waterslot)', 13, `fill="${INKT}"`))}${tikmaat('drukgrens', 194, 384, 182, naam(206, 403, 'hoogstens ' + INHOUD.regels.drukgrens.maat) + tekst(206, 421, 'weggezogen', 13, `fill="${INKT}"`))}` : ''}</svg>`;
+  },
+  beker() {
+    return `<svg viewBox="0 0 390 400" role="img" aria-label="Bekersifon: een beker met water waar de buis in hangt"><rect width="390" height="400" fill="#E4F5EC"/><path d="M110 0H332L320 34q-6 20-28 20H150q-22 0-28-20z" fill="#fff" stroke="${INKT}" stroke-width="4"/>
+      ${lijn('M170 186H-10', AFVOERRAND, 66)}<rect x="140" y="130" width="162" height="206" rx="14" fill="${BINNEN}" stroke="${AFVOERRAND}" stroke-width="5"/>${lijn('M170 186H-10', BINNEN, 56)}
+      <path d="M143 214H299V322q0 11-11 11H154q-11 0-11-11z" fill="${WATER}"/><path d="M196 54V276M246 54V276" stroke="${AFVOERRAND}" stroke-width="5"/><path d="M199 56H243V214H199z" fill="${BINNEN}"/><path d="M134 300H308" stroke="${AFVOERRAND}" stroke-width="5"/>
+      ${naam(16, 140, 'Naar de afvoer', 16)}${naam(22, 386, 'Water houdt de lucht tegen', 16)}${pijl('M70 186H30M42 174l-12 12 12 12')}</svg>`;
+  },
+  dichtewand() {
+    return `<svg viewBox="0 0 350 300" role="img" aria-label="Wastafel aan een dichte tegelwand, de sifon zit achter de tegels"><rect width="350" height="300" fill="#CDEEDD"/>${tegels(0, 0, 350, 256, 32)}<path d="M0 256H350V300H0z" fill="#9FD3BA"/><path d="M0 256H350" stroke="${INKT}" stroke-width="5"/>
+      ${lijn('M175 130V176a20 20 0 0 0 40 0V168a14 14 0 0 1 14-14H350', AFVOERRAND, 14, 'stroke-dasharray="9 7" opacity=".75"')}<path d="M90 84H260L246 116q-5 14-20 14H124q-15 0-20-14z" fill="#fff" stroke="${INKT}" stroke-width="4" stroke-linejoin="round"/><path d="M175 84V56H200V68" fill="none" stroke="${INKT}" stroke-width="5"/>
+      <rect x="26" y="206" width="212" height="34" rx="9" fill="#fff" stroke="${INKT}" stroke-width="2"/>${naam(38, 228, 'Sifon achter de tegels', 16)}</svg>`;
+  },
+  zoekdroog() {
+    const douche = 'M70 244V270a16 16 0 0 0 32 0V266H330', was = 'M214 150V182a16 16 0 0 0 32 0V176H330';
+    return `<svg viewBox="0 0 390 310" role="img" aria-label="Badkamer in doorsnede: A is de pijp door het dak, B de sifon van de douche zonder water, C de sifon van de wastafel met water"><rect width="390" height="310" fill="#EEF7F2"/><rect width="390" height="62" fill="#DCEFF7"/><path d="M0 62H390" stroke="${INKT}" stroke-width="7"/>${naam(14, 52, 'Dak')}
+      ${hol('M338 18V310', 24)}${KAP(338, 16, 20)}<path d="M0 240H60M80 240H324" stroke="${INKT}" stroke-width="6"/>${hol(douche, 13)}${hol(was, 13)}<clipPath id="wz"><rect x="190" y="180" width="80" height="40"/></clipPath>${lijn('M214 160V182a16 16 0 0 0 32 0V170', WATER, 13, 'clip-path="url(#wz)"')}
+      <path d="M26 240V96H74V106" fill="none" stroke="${INKT}" stroke-width="4"/><path d="M62 106H86L92 116H56z" fill="#fff" stroke="${INKT}" stroke-width="3"/><path d="M178 122H262L252 142q-4 8-12 8H200q-8 0-12-8z" fill="#fff" stroke="${INKT}" stroke-width="3"/>${streep('M220 122V104H234V110', 3)}${naam(96, 132, 'Douche')}
+      ${streep('M312 94h12M52 276h10M196 196h10')}${bol(294, 94, 'A')}${bol(34, 278, 'B')}${bol(178, 196, 'C')}</svg>`;
+  },
+
+  /* ---------- les 4 ---------- */
+  // vorm: 'beluchter' (alleen erin) of 'pijp' (erin en eruit).
+  lucht(vorm) {
+    const b = vorm === 'beluchter', rand = b ? 150 : 24;
+    return `<svg viewBox="0 0 358 300" role="img" aria-label="${b ? 'Beluchter in huis: lucht gaat naar binnen, niet naar buiten' : 'Pijp door het dak: lucht gaat naar binnen en naar buiten'}"><rect width="358" height="300" fill="#EEF7F2"/><rect width="358" height="92" fill="#DCEFF7"/><path d="M0 92H358" stroke="${INKT}" stroke-width="7"/>${naam(14, 82, 'Dak')}
+      ${hol(`M179 ${rand}V300`, 34)}${b ? `<path d="M146 150h66v-24q0-20-33-20t-33 20z" fill="#fff" stroke="${INKT}" stroke-width="4"/>${streep('M158 136h42', 4)}${pijl('M92 176q24 2 44-26M122 154l16-6 3 17')}${pijl('M266 176q-24 2-44-26M236 154l-16-6-3 17')}${pijl('M179 172V214M170 206l9 10 9-10')}` : `${KAP(179, 22, 28)}${pijl('M171 60V230M163 221l8 10 8-10')}${pijl('M188 230V60M180 69l8-10 8 10', '#7A8F2A')}`}
+      ${b ? naam(20, 200, 'Lucht erin: ja', 16, `style="fill:${GROEN}"`) + naam(214, 262, 'Rioollucht', 16) + naam(214, 282, 'eruit: nee', 16) : naam(18, 180, 'Lucht erin: ja', 16, `style="fill:${GROEN}"`) + naam(218, 180, 'Rioollucht', 16) + naam(218, 200, 'eruit: ja', 16)}</svg>`;
+  },
+  bestaand() {
+    return `<svg viewBox="0 0 350 300" role="img" aria-label="Wc boven op de verzamelleiding, met een beluchter achter een luikje en een pijp door het dak"><rect width="350" height="300" fill="#CDEEDD"/><path d="M0 0H350V46H0z" fill="#DCEFF7"/><path d="M0 46H350" stroke="${INKT}" stroke-width="7"/>${naam(12, 34, 'Dak', 15)}
+      ${buis('M300 14V300', 20)}${KAP(300, 14, 20)}${buis('M52 240L300 246', 16)}${buis('M52 248V158', 12)}<rect x="22" y="104" width="60" height="76" fill="#fff" fill-opacity=".55" stroke="${INKT}" stroke-width="3"/>${BELUCHTER(52, 158)}<circle cx="74" cy="142" r="3.5" fill="${INKT}"/>${buis('M172 196V240', 16)}
+      <path d="M0 204H350" stroke="${INKT}" stroke-width="5"/>${toestel('wc', 124, 130, 76)}${naam(18, 94, 'Luikje', 15)}${naam(96, 282, 'Verzamelleiding', 15)}</svg>`;
+  },
+  kiesbeluchter() {
+    return `<svg viewBox="0 0 390 310" role="img" aria-label="Badkamer: A is een plek achter de dichte tegelwand, B een plek achter een luikje, C de bovenkant van de standleiding"><rect width="390" height="310" fill="#EEF7F2"/><rect width="390" height="50" fill="#DCEFF7"/><path d="M0 50H390" stroke="${INKT}" stroke-width="7"/>${naam(14, 40, 'Dak')}
+      ${buis('M44 274L330 282', 12)}${lijn('M330 120V16', AFVOER, 10, 'stroke-dasharray="10 7"')}${buis('M330 120V310', 20)}${buis('M66 274V170', 10)}${tegels(26, 112, 80, 132)}<g opacity=".45">${BELUCHTER(66, 170)}</g>
+      ${buis('M166 276V176', 10)}<rect x="134" y="126" width="64" height="84" fill="#fff" fill-opacity=".5" stroke="${INKT}" stroke-width="3"/>${BELUCHTER(166, 174)}<circle cx="190" cy="170" r="3.5" fill="${INKT}"/>${buis('M256 206V278', 8)}<path d="M0 248H390" stroke="${INKT}" stroke-width="5"/>${toestel('wastafel', 226, 160, 60)}
+      ${naam(76, 264, 'Dicht', 13)}${naam(176, 264, 'Luikje', 13)}${streep('M66 112v-8M166 126v-22M348 120h4')}${bol(66, 88, 'A')}${bol(166, 88, 'B')}${bol(362, 120, 'C')}</svg>`;
+  },
+
+  /* ---------- les 5 ---------- */
+  // Schuin dak met een pijp eronder. vorm: 'pan' of 'kap'.
+  kap(vorm) {
+    const pan = vorm === 'pan';
+    return `<svg viewBox="0 0 358 290" role="img" aria-label="${pan ? 'Ontluchting onder een dakpan met kleine openingen' : 'Ontluchting met een dakdoorvoer en kap'}"><rect width="358" height="290" fill="#DCEFF7"/><path d="M0 220L358 92V290H0z" fill="#F3F6F4"/><path d="M0 220L358 92" stroke="${INKT}" stroke-width="13"/><path d="M0 211L358 83" stroke="#C8684A" stroke-width="9" stroke-dasharray="44 4"/>
+      ${pan ? `${hol('M179 166V290', 44)}<path d="M138 166L222 136L214 120L132 149z" fill="#C8684A" stroke="${INKT}" stroke-width="3"/>${streep('M150 152l7 9M166 146l7 9M182 141l7 9M198 135l7 9', 4)}${pijl('M179 270V196M169 207l10-12 10 12', '#7A8F2A')}${pijl('M166 124l-4-14M190 116l-4-14', '#7A8F2A')}${naam(20, 70, 'Kleine openingen', 16)}${streep('M112 78L150 134')}` : `${hol('M179 62V290', 44)}<path d="M140 176L220 147L210 130H150z" fill="#B9CDC4" stroke="${INKT}" stroke-width="3"/><path d="M134 46q45-40 90 0z" fill="#fff" stroke="${INKT}" stroke-width="4"/>${streep('M158 46V62M200 46V62', 3)}${pijl('M188 260V84M178 95l10-12 10 12', '#7A8F2A')}${pijl('M168 84V260M158 249l10 12 10-12')}${naam(16, 70, 'Ruime opening', 16)}${streep('M134 62L154 55')}`}</svg>`;
+  },
+  dakmaten() {
+    return `<svg viewBox="0 0 358 340" role="group" aria-label="Plat dak tegen een hogere gevel met een raam, met de maten van de ontluchting"><rect width="358" height="340" fill="#DCEFF7"/><rect y="226" width="358" height="114" fill="#F3F6F4"/><path d="M0 226H296" stroke="${INKT}" stroke-width="9"/><path d="M292 0H358V340H292z" fill="#fff" stroke="${INKT}" stroke-width="4"/><rect x="284" y="112" width="18" height="70" fill="#9CCFE6" stroke="${INKT}" stroke-width="3"/>
+      ${hol('M70 132V340', 26)}${KAP(70, 128, 26)}${naam(310, 152, 'Raam')}${naam(120, 254, 'Plat dak')}
+      ${streep('M86 132H132M122 134V220')}<path d="M118 142l4-8 4 8zM118 212l4 8 4-8z" fill="${INKT}"/>${tikmaat('bovendak', 134, 160, 96, naam(144, 179, 'minstens', 13) + naam(144, 198, INHOUD.regels.bovendak.maat, 18))}
+      ${streep('M70 96V84M284 108V84M72 90H282')}<path d="M80 86l-8 4 8 4zM274 86l8 4-8 4z" fill="${INKT}"/>${tikmaat('zesmeter', 128, 30, 104, naam(138, 49, 'minstens', 13) + naam(138, 68, INHOUD.regels.zesmeter.maat, 18))}
+      ${streep('M70 290H120')}${tikmaat('doorlaat', 120, 268, 158, naam(130, 287, 'Opening kap even') + naam(130, 305, 'groot als de pijp'))}</svg>`;
+  },
+  tweepijpen() {
+    return `<svg viewBox="0 0 350 300" role="img" aria-label="Zolder waar twee ontspanningsleidingen samenkomen in één pijp door het dak"><rect width="350" height="300" fill="#DCEFF7"/><path d="M0 178 175 54 350 178V300H0z" fill="#fff"/><path d="M-10 186 175 54 360 186" fill="none" stroke="${INKT}" stroke-width="9"/>${buis('M276 300V222L210 184', 22)}${buis('M84 300V232L210 170V16', 22)}${KAP(210, 16, 24)}<path d="M0 270H350V300H0z" fill="#9FD3BA"/><path d="M0 270H350" stroke="${INKT}" stroke-width="5"/>${buis('M84 262V300', 22)}${buis('M276 262V300', 22)}${naam(22, 292, 'Links', 15)}${naam(298, 292, 'Rechts', 15)}${naam(142, 256, 'Zolder', 15)}</svg>`;
+  },
+  kiesdak() {
+    return `<svg viewBox="0 0 390 310" role="img" aria-label="Huis met een lage aanbouw. A is op het dakterras bij het raam, B door de zijgevel, C door het hoge dak"><rect width="390" height="310" fill="#DCEFF7"/><path d="M0 296H390V310H0z" fill="#4FA36F"/><path d="M168 130L262 46L356 130z" fill="#F3F6F4" stroke="${INKT}" stroke-width="5" stroke-linejoin="round"/><rect x="180" y="130" width="164" height="166" fill="#fff" stroke="${INKT}" stroke-width="5"/><rect x="14" y="216" width="166" height="80" fill="#fff" stroke="${INKT}" stroke-width="5"/>
+      <rect x="173" y="146" width="14" height="46" fill="#9CCFE6" stroke="${INKT}" stroke-width="3"/>${streep('M16 214V184H60M30 184V214M46 184V214M60 184V214', 3)}${naam(22, 244, 'Dakterras')}${naam(194, 174, 'Raam')}
+      ${buis('M262 296V168L304 140V36', 12)}${KAP(304, 36, 16)}${lijn('M262 226H366', AFVOER, 10, 'stroke-dasharray="9 6"')}${lijn('M262 270H130V176', AFVOER, 10, 'stroke-dasharray="9 6"')}${KAP(130, 176, 16)}
+      ${bol(130, 140, 'A')}${bol(366, 200, 'B')}${bol(344, 46, 'C')}</svg>`;
   }
 };

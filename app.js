@@ -1,13 +1,12 @@
 // De app: startscherm en les. De teksten en maten staan in de map "inhoud".
 const scherm = document.getElementById('scherm');
 const blad = document.getElementById('blad');
-const LESCODE = 'waarom-borrelt-de-wastafel';
-const les = INHOUD.lessen[LESCODE];
 
 // Alleen voor dit moment. Wat bewaard blijft, staat in voortgang.js.
 // antwoord: wat er binnen een stap al is gekozen, zodat Terug eerst naar de vraag gaat.
 // ronde: de kaartjes die je nu oefent.
-const stand = { stap: 0, antwoord: undefined, ronde: null, plek: 'huis' };
+// les: de code van de les die open is.
+const stand = { les: '', stap: 0, antwoord: undefined, ronde: null, plek: 'huis' };
 
 /* ---------- hulpjes ---------- */
 const vul = t => t.replace(/\{(\w+)\}/g, (_, id) => INHOUD.regels[id].maat);
@@ -17,6 +16,9 @@ const bronlabels = id => INHOUD.regels[id].bronnen.map(b =>
   `<button class="brn" data-regel="${id}"><span><b>${b.soort}</b> ${INHOUD.bronnen[b.bron].kort}, ${b.plek}</span></button>`).join('');
 const blok = (kop, tekst, regel, extra = '') => `<div class="blok"><h4>${vul(kop)}</h4><p>${vul(tekst)}</p>${extra}${bronlabels(regel)}</div>`;
 const knop = (doe, tekst) => `<button class="cta" data-doe="${doe}">${tekst}</button>`;
+const start = (code, tekst) => `<button class="cta" data-doe="start" data-les="${code}">${tekst}</button>`;
+// 'sifon:maten' wordt TEKENING.sifon('maten')
+const beeld = b => { const [naam, vorm] = b.split(':'); return TEKENING[naam](vorm); };
 const kop = (tekst, klas = '') => `<h1 class="${klas}" tabindex="-1">${vul(tekst)}</h1>`;
 
 function toon(html, klas = '') {
@@ -36,17 +38,34 @@ const dagteller = () => `<button class="dagen" data-doe="voortgang" aria-label="
   `<i class="${d.gedaan ? 'v' : ''} ${d.vandaag ? 'nu' : ''}"></i>`).join('')}<span>${dagen(V.reeks())}</span></button>`;
 const melding = () => V.melding ? `<p class="melding" role="alert">${V.melding}</p>` : '';
 
+// Wat al in je huis ligt, komt uit de lessen die klaar zijn.
+const ligt = () => Object.keys(V.data.lessen).filter(c => INHOUD.lessen[c]).map(c => INHOUD.lessen[c].huis);
+
 function toonHuis() {
   stand.plek = 'huis'; stand.ronde = null;
-  const klaar = LESCODE in V.data.lessen, bezig = V.data.bezig, beurt = V.aanDeBeurt().length;
+  const beurt = V.aanDeBeurt().length, bezig = V.bezig(), volgende = V.aanbevolen();
+  const lijst = '<button class="stil" data-doe="lessen">Alle lessen</button>', oefen = `<button class="stil" data-doe="oefen">Oefen ${kaartjes(beurt)}</button>`;
   let b;
-  if (bezig) b = ['Je was al begonnen', les.titel, knop('start', 'Ga verder')];
-  else if (!klaar) b = ['Vandaag, ongeveer 10 minuten', les.titel, knop('start', les.startknop)];
-  else if (beurt) b = ['Vandaag', staatKlaar(beurt), knop('oefen', 'Oefen kaartjes') + '<button class="stil" data-doe="start">Doe de les nog eens</button>'];
-  else b = [`Les ${les.nummer} van ${les.van} is klaar`, 'Je ontluchting ligt erin', knop('start', 'Doe de les nog eens')];
+  if (bezig) b = ['Je was al begonnen', V.titel(bezig), start(bezig, 'Ga verder') + lijst];
+  else if (volgende) b = [`Les ${V.nummer(volgende)}, ongeveer 10 minuten`, V.titel(volgende), start(volgende, INHOUD.lessen[volgende].startknop) + (beurt ? `<div class="naast">${oefen}${lijst}</div>` : lijst)];
+  else b = ['Je bent bij', beurt ? staatKlaar(beurt) : 'De volgende les wordt nog gemaakt', beurt ? knop('oefen', 'Oefen kaartjes') + lijst : knop('lessen', 'Alle lessen')];
+  const nu = bezig || volgende;
   toon(`<header class="balk"><h1 class="merk" tabindex="-1">Fontanero</h1>${dagteller()}</header>${melding()}
-    <div class="huisvak">${TEKENING.huis({ klaar })}</div>
+    <div class="huisvak">${TEKENING.huis({ ligt: ligt(), volgende: nu && !(nu in V.data.lessen) ? INHOUD.lessen[nu].huis : '', les: nu })}</div>
     <section class="kaartblad"><p class="klein-groen">${b[0]}</p><h2>${b[1]}</h2>${b[2]}</section>${tabs('huis')}`, 'thuis');
+}
+
+function toonLessen() {
+  stand.plek = 'lessen'; stand.ronde = null;
+  const tip = V.aanbevolen();
+  const rij = (l, i) => {
+    const klaar = l.code in V.data.lessen, half = l.code in V.data.halverwege;
+    const status = !l.code ? 'wordt nog gemaakt' : half ? 'begonnen' : klaar ? 'klaar' : l.code === tip ? 'aanbevolen' : '';
+    const binnen = `<span class="nr">${klaar ? icoon('vink') : i + 1}</span><span class="wat"><b>${l.titel}</b><small>${l.kort}</small></span><em>${status}</em>`;
+    return `<li>${l.code ? `<button class="lesrij ${klaar ? 'klaar' : ''} ${l.code === tip ? 'tip' : ''}" data-doe="start" data-les="${l.code}">${binnen}</button>` : `<div class="lesrij later">${binnen}</div>`}</li>`;
+  };
+  toon(`<header class="balk les"><button class="rond" data-doe="huis" aria-label="Terug naar je huis">${icoon('terug')}</button><span class="rond"></span></header>
+    <main class="inhoud">${kop('Riolering en afvoer')}<p class="hint">Kies zelf. De volgorde is een advies.</p><ol class="lessen">${INHOUD.leerplan.map(rij).join('')}</ol></main>${tabs('')}`);
 }
 
 const wanneer = t => t === V.plus(V.vandaag(), 1) ? 'morgen' : 'op ' + V.lees(t).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -114,7 +133,8 @@ const STAP = {
   kaartjes(s) {
     if (!stand.ronde) {
       const beurt = V.aanDeBeurt().slice(0, 4);
-      stand.ronde = nieuweRonde(beurt.length ? beurt : s.anders);
+      if (!beurt.length) return DOE.verder();
+      stand.ronde = nieuweRonde(beurt);
     }
     const k = kaart();
     lesscherm(s, k.inhoud, k.onder);
@@ -124,22 +144,28 @@ const STAP = {
     lesscherm(s, `${kop(s.titel)}<div class="beeld">${TEKENING.systeem('dicht')}</div><p>${s.tekst}</p>`, knop('spoel', s.knop));
   },
 
+  // Eén voor één door de delen van een tekening.
+  route(s, n = 0) {
+    const d = s.delen[n], laatste = n === s.delen.length - 1;
+    lesscherm(s, `${kop(d.titel)}<div class="beeld">${TEKENING[s.beeld](n)}</div><p>${d.tekst}</p>${bronlabels(d.regel)}`, knop(laatste ? 'verder' : 'volgdeel', laatste ? 'Verder' : s.knop));
+  },
+
   vergelijk(s, met) {
     const t = met ? s.met : s.zonder;
-    lesscherm(s, `${kop(t.titel)}<div class="beeld">${met ? TEKENING.systeem('open') : TEKENING.blub()}</div>
-      <div class="seg" role="group" aria-label="Vergelijk"><button data-doe="zonder" aria-pressed="${!met}">Zonder ontluchting</button><button data-doe="met" aria-pressed="${!!met}">Met ontluchting</button></div><p>${t.tekst}</p>`,
+    lesscherm(s, `${kop(t.titel)}<div class="beeld">${beeld(t.beeld)}</div>
+      <div class="seg" role="group" aria-label="Vergelijk"><button data-doe="zonder" aria-pressed="${!met}">${s.knoppen[0]}</button><button data-doe="met" aria-pressed="${!!met}">${s.knoppen[1]}</button></div><p>${t.tekst}</p>`,
       knop(met ? 'verder' : 'met', t.knop));
-    if (met) laatVallen();
+    if (document.getElementById('prop')) laatVallen();
   },
 
   maten(s) {
-    lesscherm(s, `${kop(s.titel)}<p class="hint">${s.tekst}</p><div class="beeld">${TEKENING.systeem('maten')}</div>
+    lesscherm(s, `${kop(s.titel)}<p class="hint">${s.tekst}</p><div class="beeld">${beeld(s.beeld)}</div>
       ${s.feiten.map(id => `<div class="feit"><p>${INHOUD.regels[id].uitleg}</p>${bronlabels(id)}</div>`).join('')}`, knop('verder', 'Verder'));
   },
 
   waarom(s) {
     lesscherm(s, kop(s.titel) + s.blokken.map(b => { const r = INHOUD.regels[b.regel];
-      return blok(b.kop || r.titel, r.waarom, b.regel, `<p class="mis"><b>Anders:</b> ${r.anders}</p>`); }).join(''), knop('verder', 'Verder'));
+      return blok(b.kop || r.titel, r.waarom, b.regel, `<p class="mis"><b>Anders:</b> ${r.anders}</p>`); }).join('') + (s.klein ? `<p class="kleintjes">${s.klein}</p>` : ''), knop('verder', 'Verder'));
   },
 
   wet(s) {
@@ -149,7 +175,7 @@ const STAP = {
 
   magdit(s, keuze) {
     if (keuze === undefined) {
-      lesscherm(s, `${kop('Mag dit?', 'reus')}<div class="situatie">${TEKENING.zolder()}<div><p class="vet">${s.situatie}</p><p>${s.woord}</p></div></div>`,
+      lesscherm(s, `${kop('Mag dit?', 'reus')}<div class="situatie">${beeld(s.beeld)}<div><p class="vet">${s.situatie}</p><p>${s.woord || ''}</p></div></div>`,
         `<div class="duo"><button class="nee" data-doe="magniet">× &nbsp;Mag niet</button><button class="wel" data-doe="magwel">✓ &nbsp;Mag wel</button></div>`);
       return;
     }
@@ -160,7 +186,7 @@ const STAP = {
   },
 
   zoekfout(s) {
-    lesscherm(s, `${kop(s.titel, 'kleiner')}<div class="beeld smal">${TEKENING.zoekfout()}</div><p class="hint" aria-live="polite" id="oordeel">Tik op A, B of C.</p>
+    lesscherm(s, `${kop(s.titel, 'kleiner')}<div class="beeld smal">${beeld(s.beeld)}</div><p class="hint" aria-live="polite" id="oordeel">Tik op A, B of C.</p>
       ${s.keuzes.map(k => `<div class="keuze" data-vak="${k.letter}"><button class="keus" data-keuze="${k.letter}" aria-expanded="false"><span class="ltr">${k.letter}</span><span>${k.tekst}</span><em></em></button>
         <div class="uitleg" hidden><p>${k.uitleg}</p>${k.regel ? bronlabels(k.regel) : ''}</div></div>`).join('')}`,
       `<button class="cta" data-doe="verder" disabled>Verder</button>`);
@@ -171,19 +197,21 @@ const STAP = {
   },
 
   klaar(s) {
-    V.lesKlaar(LESCODE);
-    toon(`<header class="balk"><h1 class="merk" tabindex="-1">Les klaar!</h1>${dagteller()}</header>${melding()}<div class="huisvak">${TEKENING.huis({ klaar: true, feest: true })}</div>
-      <section class="kaartblad"><h2>${s.titel}</h2><p>${s.tekst}</p>${knop('huis', 'Terug naar je huis')}</section>`, 'thuis');
+    const code = stand.les;
+    V.lesKlaar(code);
+    const n = V.aanbevolen();
+    toon(`<header class="balk"><h1 class="merk" tabindex="-1">Les klaar!</h1>${dagteller()}</header>${melding()}<div class="huisvak">${TEKENING.huis({ ligt: ligt(), feest: INHOUD.lessen[code].huis })}</div>
+      <section class="kaartblad"><h2>${s.titel}</h2><p>Les ${V.nummer(code)} van ${INHOUD.leerplan.length} is klaar. ${s.tekst || ''}${n ? ` Hierna: ${V.titel(n)}` : ' De volgende les wordt nog gemaakt.'}</p>${n
+        ? start(n, 'Volgende les') + '<button class="stil" data-doe="huis">Terug naar je huis</button>' : knop('huis', 'Terug naar je huis')}</section>`, 'thuis');
   }
 };
 
-const huidige = () => les.stappen[stand.stap];
+const huidige = () => INHOUD.lessen[stand.les].stappen[stand.stap];
 const toonStap = antwoord => { stand.antwoord = antwoord; STAP[huidige().soort](huidige(), antwoord); };
 
 function naarStap(n) {
   stand.stap = n;
-  V.data.bezig = { les: LESCODE, stap: n };
-  V.bewaar();
+  V.onthoud(stand.les, n);
   toonStap();
 }
 
@@ -227,9 +255,9 @@ function toonRegel(id) {
 }
 
 function toonVoortgang() {
-  const n = Object.keys(V.data.lessen).filter(l => INHOUD.lessen[l]).length;
+  const n = ligt().length, van = INHOUD.leerplan.length;
   blad.innerHTML = `<h2 id="bladkop">${dagen(V.reeks())} op rij</h2><p>Een les of een rondje kaartjes telt als een dag.</p><p>De bolletjes zijn maandag tot en met zondag. Eén gemiste dag per week kost niets.</p>
-    <dl><dt>Module 1</dt><dd>${n} van ${les.van} lessen<span class="meter"><i style="width:${100 * n / les.van}%"></i></span></dd><dt>Kaartjes</dt><dd>${V.opVolgorde().length} in je stapel</dd></dl>
+    <dl><dt>Module 1</dt><dd>${n} van ${van} lessen<span class="meter"><i style="width:${100 * n / van}%"></i></span></dd><dt>Kaartjes</dt><dd>${V.opVolgorde().length} in je stapel</dd></dl>
     <button class="cta" data-doe="dicht">Sluiten</button>`;
   blad.showModal();
 }
@@ -250,21 +278,23 @@ function kies(letter) {
   scherm.querySelector(`[data-vak="${juist.letter}"]`).classList.add('ok');
   scherm.querySelector(`.bol[data-keuze="${juist.letter}"]`).classList.add('ok');
   s.keuzes.forEach(k => scherm.querySelector(`[data-vak="${k.letter}"] em`).textContent = k.goed ? 'goed' : 'waarom niet?');
-  document.getElementById('oordeel').innerHTML = keuze.goed ? '<b>Goed gezien.</b>' : `<b>Niet ${letter}, maar ${juist.letter}.</b> ${keuze.uitleg}`;
+  document.getElementById('oordeel').innerHTML = keuze.goed ? `<b>${s.goedzin || 'Goed gezien.'}</b>` : `<b>Niet ${letter}, maar ${juist.letter}.</b> ${keuze.uitleg}`;
   scherm.querySelector('.onder .cta').disabled = false;
 }
 
 /* ---------- knoppen ---------- */
 const DOE = {
-  start() {
-    stand.plek = 'les'; stand.ronde = null;
+  start(el) {
+    stand.les = el.dataset.les; stand.plek = 'les'; stand.ronde = null;
     // De laatste stap is het feestje. Daar hervat je nooit.
-    stand.stap = Math.min(V.data.bezig?.stap || 0, les.stappen.length - 2);
-    naarStap(stand.stap);
+    naarStap(Math.min(V.data.halverwege[stand.les] || 0, INHOUD.lessen[stand.les].stappen.length - 2));
   },
+  lessen: toonLessen,
+  volgdeel: () => toonStap((stand.antwoord || 0) + 1),
   verder() { naarStap(stand.stap + 1); },
   terug() {
     if (stand.ronde) { stand.ronde.om = false; return toonStap(); }
+    if (stand.antwoord > 1 && huidige().soort === 'route') return toonStap(stand.antwoord - 1);
     if (stand.antwoord !== undefined) return toonStap();
     if (stand.stap > 1) naarStap(stand.stap - 1);
   },
@@ -303,7 +333,7 @@ document.addEventListener('keydown', e => {
 });
 
 // Nieuwe dag of een tweede venster: ververs de rustige schermen.
-const ververs = () => { if (stand.plek === 'huis') toonHuis(); else if (stand.plek === 'kaartjes') toonKaartjes(); };
+const ververs = () => { if (stand.plek === 'huis') toonHuis(); else if (stand.plek === 'kaartjes') toonKaartjes(); else if (stand.plek === 'lessen') toonLessen(); };
 let laatsteDag = V.vandaag();
 document.addEventListener('visibilitychange', () => {
   if (document.hidden || laatsteDag === V.vandaag()) return;

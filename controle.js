@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const lees = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
 const lessen = fs.readdirSync(path.join(__dirname, 'inhoud/lessen')).filter(f => f.endsWith('.js')).map(f => 'inhoud/lessen/' + f);
-const INHOUD = vm.runInNewContext([...['inhoud/bronnen.js', 'inhoud/regels.js', 'inhoud/kaartjes.js'], ...lessen].map(lees).join('\n') + '\nINHOUD');
+const INHOUD = vm.runInNewContext([...['inhoud/bronnen.js', 'inhoud/regels.js', 'inhoud/kaartjes.js', 'inhoud/leerplan.js'], ...lessen].map(lees).join('\n') + '\nINHOUD');
 const SOORTEN = ['Wettelijke eis', 'Norm', 'Voorschrift fabrikant', 'Praktijkadvies'];
 const fouten = [];
 
@@ -28,9 +28,14 @@ const loop = (x, les, sleutel) => {
   for (const [, id] of x.matchAll(/\{(\w+)\}/g)) if (!INHOUD.regels[id]?.maat) fouten.push(`les ${les}: {${id}} heeft geen maat`);
   if (/\d\s*(mm|cm|m|meter|liter|minuten|graden|%)(?![a-z])/i.test(x)) fouten.push(`les ${les}: losse maat in "${x}"`);
 };
+const codes = INHOUD.leerplan.map(l => l.code).filter(Boolean), pagina = lees('index.html');
+for (const c of codes) if (!INHOUD.lessen[c]) fouten.push(`leerplan: les "${c}" bestaat niet`);
+for (const f of lessen) if (!pagina.includes(f)) fouten.push(`index.html: ${f} ontbreekt`);
 for (const [id, l] of Object.entries(INHOUD.lessen)) {
+  if (!codes.includes(id)) fouten.push(`les ${id}: staat niet in het leerplan`);
+  if (!l.huis || !l.startknop) fouten.push(`les ${id}: huis of startknop ontbreekt`);
   loop(l, id, '');
-  for (const k of [...l.kaartjes, ...l.stappen.flatMap(s => s.anders || [])]) if (!INHOUD.kaartjes[k]) fouten.push(`les ${id}: kaartje "${k}" bestaat niet`);
+  for (const k of l.kaartjes) if (!INHOUD.kaartjes[k]) fouten.push(`les ${id}: kaartje "${k}" bestaat niet`);
 }
 for (const [id, k] of Object.entries(INHOUD.kaartjes)) {
   for (const v of ['beeld', 'vraag', 'antwoord', 'uitleg']) if (!k[v]) fouten.push(`kaartje ${id}: "${v}" ontbreekt`);
@@ -39,4 +44,4 @@ for (const [id, k] of Object.entries(INHOUD.kaartjes)) {
 }
 
 if (fouten.length) { console.error('Niet goed:\n- ' + fouten.join('\n- ')); process.exit(1); }
-console.log(`Goed: ${Object.keys(INHOUD.regels).length} regels en ${Object.keys(INHOUD.lessen).length} les en ${Object.keys(INHOUD.kaartjes).length} kaartjes nagekeken.`);
+console.log(`Goed: ${Object.keys(INHOUD.regels).length} regels en ${Object.keys(INHOUD.lessen).length} lessen en ${Object.keys(INHOUD.kaartjes).length} kaartjes nagekeken.`);

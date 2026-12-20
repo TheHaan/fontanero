@@ -12,6 +12,11 @@ INHOUD.bronnen = {
     naam: 'Besluit bouwwerken leefomgeving, versie vanaf 2 december 2026',
     link: 'https://wetten.overheid.nl/BWBR0041297/2026-12-02'
   },
+  TN: {
+    kort: 'Techniek Nederland',
+    naam: 'Techniek Nederland, informatieblad over de wijzigingen in NTR 3216 (2018)',
+    link: 'https://technieknederland.nl/media/ypkpj2uw/informatieblad-wijzigingen-en-aanvullingen-in-ntr-3216.pdf'
+  },
   GM: {
     kort: 'gemeente Geldrop-Mierlo',
     naam: 'Gemeente Geldrop-Mierlo, Veel voorkomende rioolproblemen',

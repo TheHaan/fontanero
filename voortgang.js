@@ -6,8 +6,8 @@ const TUSSENPOOS = [1, 3, 7, 14, 30, 60]; // dagen
 
 const V = {
   melding: '',
-  // lessen: {code: datum klaar}, bezig: {les, stap}, kaartjes: {code: {trap, op}}, dagen: [datum], verder: testdagen vooruit
-  leeg: () => ({ versie: 1, lessen: {}, bezig: null, kaartjes: {}, dagen: [], verder: 0 }),
+  // lessen: {code: datum klaar}, bezig: {les, stap} (laatst geopend), halverwege: {code: stap}, kaartjes: {code: {trap, op}}, dagen: [datum], verder: testdagen vooruit
+  leeg: () => ({ versie: 1, lessen: {}, bezig: null, halverwege: {}, kaartjes: {}, dagen: [], verder: 0 }),
   data: null,
 
   /* ---------- bewaren ---------- */
@@ -20,6 +20,9 @@ const V = {
       const d = JSON.parse(ruw), ding = x => x && typeof x === 'object' && !Array.isArray(x);
       if (!ding(d) || !ding(d.lessen) || !ding(d.kaartjes) || !Array.isArray(d.dagen)) throw 0;
       V.data = { ...V.leeg(), ...d };
+      if (!ding(V.data.halverwege)) V.data.halverwege = {};
+      // Voortgang van vóór de lessenlijst: toen stond alleen "bezig" erin.
+      if (V.data.bezig?.les) V.data.halverwege[V.data.bezig.les] ??= V.data.bezig.stap;
     } catch {
       try { localStorage.setItem(SLEUTEL + '-kapot', ruw); } catch {}
       V.melding = 'Je voortgang was niet te lezen. De app begint opnieuw en bewaart een kopie van het oude bestand.';
@@ -53,10 +56,16 @@ const V = {
   },
 
   /* ---------- lessen en dagteller ---------- */
+  nummer: code => INHOUD.leerplan.findIndex(l => l.code === code) + 1,
+  titel: code => INHOUD.leerplan.find(l => l.code === code).titel,
+  aanbevolen: () => INHOUD.leerplan.find(l => l.code && !(l.code in V.data.lessen))?.code,
+  bezig: () => V.data.bezig?.les in INHOUD.lessen ? V.data.bezig.les : undefined,
+  onthoud(code, stap) { V.data.bezig = { les: code, stap }; V.data.halverwege[code] = stap; V.bewaar(); },
   telVandaag() { const nu = V.vandaag(); if (!V.data.dagen.includes(nu)) V.data.dagen.push(nu); V.bewaar(); },
   lesKlaar(code) {
     V.data.lessen[code] ??= V.vandaag();
     V.data.bezig = null;
+    delete V.data.halverwege[code];
     INHOUD.lessen[code].kaartjes.forEach(V.nieuw);
     V.telVandaag();
   },
