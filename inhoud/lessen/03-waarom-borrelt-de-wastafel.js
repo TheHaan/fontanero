@@ -1,6 +1,6 @@
 // Les 3. De volgorde van "stappen" is de volgorde van de schermen.
 // "huis" is wat deze les in je huis toevoegt. Titel en nummer staan in inhoud/leerplan.js.
-// Stap "kaartjes": hoogstens 4 kaartjes die aan de beurt zijn. Zijn die er niet, dan slaat de app die stap over.
+// Stap "kaartjes": maximaal 4 kaartjes die aan de beurt zijn. Zijn die er niet, dan slaat de app die stap over.
 // "beeld" is een tekening uit tekeningen.js, met na de dubbele punt de vorm.
 // "deel" is het balkje bovenin (1 tot en met 5). "regel" verwijst naar inhoud/regels.js.
 // {waterslot} of {bovendak} in een tekst wordt vervangen door de maat van die regel.
@@ -67,7 +67,7 @@ INHOUD.lessen['waarom-borrelt-de-wastafel'] = {
     { soort: 'onthouden', deel: 5, titel: 'Dit moet je onthouden', klein: 'Deze 4 punten komen morgen terug als kaartjes.', knop: 'Leg de ontluchting aan',
       punten: [
         'Borrelt een wastafel als je de wc doortrekt? Denk aan de ontluchting.',
-        'De standleiding loopt even dik door tot boven het dak, minstens {bovendak} erboven.',
+        'De standleiding loopt even dik door tot boven het dak, minimaal {bovendak} erboven.',
         'Een beluchter laat lucht binnen, niet naar buiten. Hij is alleen een extra.',
         'Bij een verbouwing mag de afvoer niet slechter worden.'
       ] },

@@ -45,8 +45,8 @@ INHOUD.lessen['de-sifon'] = {
 
     { soort: 'onthouden', deel: 5, titel: 'Dit moet je onthouden', klein: 'Hierover krijg je vanaf morgen 4 kaartjes.', knop: 'Hang de sifon op',
       punten: [
-        'Elk toestel heeft een sifon met minstens {waterslot} water.',
-        'Er mag door luchtdruk hoogstens {drukgrens} uit verdwijnen.',
+        'Elk toestel heeft een sifon met minimaal {waterslot} water.',
+        'Er mag door luchtdruk maximaal {drukgrens} uit verdwijnen.',
         'Stinkt een afvoer die je weinig gebruikt? Kijk of de sifon droog staat.',
         'Zorg dat je altijd bij de sifon kunt.'
       ] },

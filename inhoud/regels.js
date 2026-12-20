@@ -4,8 +4,8 @@
 INHOUD.regels = {
   waterslot: {
     maat: '50 mm',
-    titel: 'Minstens 50 mm',
-    uitleg: 'Zo hoog moet het water in de sifon minstens staan. Dat heet het <b>waterslot</b>.',
+    titel: 'Minimaal 50 mm',
+    uitleg: 'Zo hoog moet het water in de sifon minimaal staan. Dat heet het <b>waterslot</b>.',
     waarom: 'Er kan tot 30 mm worden weggezogen en er verdampt wat. Zo houd je reserve.',
     anders: 'er komt rioollucht binnen.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 7 en 9' }],
@@ -24,7 +24,7 @@ INHOUD.regels = {
   },
   bovendak: {
     maat: '0,3 m',
-    titel: 'Minstens 0,3 m',
+    titel: 'Minimaal 0,3 m',
     uitleg: 'Zo ver steekt de opening boven het dak uit.',
     waarom: 'Onder meer vanwege sneeuw.',
     anders: 'raakt de opening dicht, dan komt er geen lucht meer bij en kan je sifon weer leegtrekken.',
@@ -156,8 +156,8 @@ INHOUD.regels = {
   },
   drukgrens: {
     maat: '30 mm',
-    titel: 'Hoogstens 30 mm weg',
-    uitleg: 'Zo veel water mag er door luchtdruk hoogstens uit de sifon worden gezogen of geblazen.',
+    titel: 'Maximaal 30 mm weg',
+    uitleg: 'Zo veel water mag er door luchtdruk maximaal uit de sifon worden gezogen of geblazen.',
     waarom: 'Dan blijft er genoeg water staan, ook als er al wat is verdampt.',
     anders: 'de sifon raakt leeg en het gaat stinken.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 7 en 9' }],
@@ -213,7 +213,7 @@ INHOUD.regels = {
   },
   zesmeter: {
     maat: '6 m',
-    titel: 'Minstens 6 m ertussen',
+    titel: 'Minimaal 6 m ertussen',
     uitleg: 'Zo ver blijft de opening van een dakterras of andere buitenruimte. Sluit het dak aan op een hogere gevel, dan geldt dit ook voor ramen, deuren en roosters in die gevel.',
     waarom: 'Uit de pijp komt rioollucht. Die mag geen stankhinder geven.',
     anders: 'stank op het terras of in huis.',
@@ -222,7 +222,7 @@ INHOUD.regels = {
   },
   doorlaat: {
     titel: 'De kap laat genoeg lucht door',
-    uitleg: 'De opening is minstens even groot als de binnenkant van de pijp. Een beluchtingsdakpan is te klein.',
+    uitleg: 'De opening is minimaal even groot als de binnenkant van de pijp. Een beluchtingsdakpan is te klein.',
     waarom: 'Wavin noemt dit bij de eisen tegen stank. Een nauwe opening laat ook minder lucht door.',
     anders: 'er komt te weinig lucht bij en sifons kunnen gaan borrelen.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 22' }],
@@ -230,7 +230,7 @@ INHOUD.regels = {
   },
   samenvoegen: {
     titel: 'Samen door één gat mag',
-    uitleg: 'Je mag ontspanningsleidingen samenvoegen. Let op: bronnen verschillen over de dikte. Wavin: minstens zo dik als de dikste standleiding, en alleen bij grote gebouwen rekenen. Het informatieblad over NTR 3216: de dikte altijd berekenen.',
+    uitleg: 'Je mag ontspanningsleidingen samenvoegen. Let op: bronnen verschillen over de dikte. Wavin: minimaal zo dik als de dikste standleiding, en alleen bij grote gebouwen rekenen. Het informatieblad over NTR 3216: de dikte altijd berekenen.',
     waarom: 'Alle lucht van beide standleidingen moet door die ene pijp.',
     anders: 'er komt te weinig lucht bij en sifons worden leeggezogen.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 22' },
@@ -296,7 +296,7 @@ INHOUD.regels = {
   dunner: {
     maat: '3,5 m',
     titel: 'Wanneer mag de muurbuis dunner?',
-    uitleg: 'Alleen als dit allemaal klopt: de hele toestelleiding is hoogstens 3,5 m, het liggende stuk uit de muur hoogstens 0,5 m, en er is maar één staand stuk van hoogstens 1,5 m.',
+    uitleg: 'Alleen als dit allemaal klopt: de hele toestelleiding is maximaal 3,5 m, het liggende stuk uit de muur maximaal 0,5 m, en er is maar één staand stuk van maximaal 1,5 m.',
     waarom: 'Een te dunne buis loopt trager leeg en kan de sifon leegzuigen.',
     anders: 'je sifon raakt leeg en het kan gaan stinken.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 12 en 13' }],
@@ -335,7 +335,7 @@ INHOUD.regels = {
   verzameldik: {
     maat: '50 tot 110 mm',
     titel: 'Verzamelleiding: tel op',
-    uitleg: 'Elk toestel heeft een getal (liter per seconde).<br>Wastafel, fontein, inloopdouche: 0,5.<br>Gootsteen, vaatwasser, wasmachine: 0,75.<br>Bad, douchebak: 1.<br>Wc van 6 tot 7 liter: 1,75. Grotere wc: 2.<br><br>Tel op wat op de buis uitkomt.<br>Tot 1: 50 mm.<br>Tot 2,5: 63 mm.<br>Tot 7,8: 75 mm.<br>Tot 21: 90 mm.<br>Tot 54: 110 mm.<br><br>Na een wc altijd minstens 90 mm. De buis wordt nooit dunner in de richting van het water.',
+    uitleg: 'Elk toestel heeft een getal (liter per seconde).<br>Wastafel, fontein, inloopdouche: 0,5.<br>Gootsteen, vaatwasser, wasmachine: 0,75.<br>Bad, douchebak: 1.<br>Wc van 6 tot 7 liter: 1,75. Grotere wc: 2.<br><br>Tel op wat op de buis uitkomt.<br>Tot 1: 50 mm.<br>Tot 2,5: 63 mm.<br>Tot 7,8: 75 mm.<br>Tot 21: 90 mm.<br>Tot 54: 110 mm.<br><br>Na een wc altijd minimaal 90 mm. De buis wordt nooit dunner in de richting van het water.',
     waarom: 'Boven het water moet lucht vrij kunnen stromen.',
     anders: 'de buis loopt vol en zuigt sifons leeg.',
     letop: 'De optelgrenzen zijn zelf uitgerekend met de formule en tabel van Wavin, voor een woning en 1 cm afschot per meter. Bij minder afschot of veel bochten is een dikkere buis nodig.',
@@ -345,7 +345,7 @@ INHOUD.regels = {
   standdik: {
     maat: '75 tot 110 mm',
     titel: 'Standleiding',
-    uitleg: 'Tel de getallen van alle toestellen op, net als bij de verzamelleiding.<br>Tot 27: 75 mm.<br>Tot 60: 90 mm.<br>Tot 125: 110 mm.<br><br>Nooit dunner dan de dikste buis die erop uitkomt. Met een wc dus minstens 90 mm. Over de hele hoogte even dik.',
+    uitleg: 'Tel de getallen van alle toestellen op, net als bij de verzamelleiding.<br>Tot 27: 75 mm.<br>Tot 60: 90 mm.<br>Tot 125: 110 mm.<br><br>Nooit dunner dan de dikste buis die erop uitkomt. Met een wc dus minimaal 90 mm. Over de hele hoogte even dik.',
     waarom: 'Vallend water neemt veel lucht mee. Die moet er vrij door kunnen.',
     anders: 'sifons worden leeggezogen.',
     letop: 'De optelgrenzen zijn zelf uitgerekend met de formule en tabel van Wavin, voor een woning en een standleiding korter dan 10 m.',
@@ -365,7 +365,7 @@ INHOUD.regels = {
   },
   afschotmin: {
     maat: '0,5 cm per meter',
-    titel: 'Minstens 0,5 cm per meter',
+    titel: 'Minimaal 0,5 cm per meter',
     uitleg: 'Dit heet ook 1:200.',
     waarom: 'Het water moet snel genoeg stromen om vuil mee te nemen.',
     anders: 'vuil blijft liggen en de buis raakt verstopt.',
@@ -374,7 +374,7 @@ INHOUD.regels = {
   },
   afschotmax: {
     maat: '2 cm per meter',
-    titel: 'Hoogstens 2 cm per meter',
+    titel: 'Maximaal 2 cm per meter',
     uitleg: 'Dit heet ook 1:50. Maak het afschot bij veel bochten liever niet groot.',
     waarom: 'Bij te veel afschot kan het water de buis afsluiten. Dan kan er geen lucht meer door.',
     anders: 'sifons kunnen worden leeggezogen.',
@@ -383,7 +383,7 @@ INHOUD.regels = {
   },
   toestellengte: {
     maat: '3,5 m',
-    titel: 'Toestelleiding: hoogstens 3,5 m',
+    titel: 'Toestelleiding: maximaal 3,5 m',
     uitleg: 'Gemeten vanaf de sifon, met het stuk in de muur en vloer erbij. Is hij langer? Dan gelden voor de rest de regels van een verzamelleiding.',
     waarom: 'Een lange volle buis kan zijn eigen sifon leegzuigen.',
     anders: 'je sifon raakt leeg en het kan gaan stinken.',
@@ -392,7 +392,7 @@ INHOUD.regels = {
   },
   staandstuk: {
     maat: '1,5 m',
-    titel: 'Staand stuk: hoogstens 1,5 m',
+    titel: 'Staand stuk: maximaal 1,5 m',
     uitleg: 'Het rechtopstaande stuk in de leiding van één toestel.',
     waarom: 'Een staand stuk voert snel af. Is het te lang, dan trekt het water de sifon leeg.',
     anders: 'je sifon raakt leeg en het kan gaan stinken.',
@@ -402,7 +402,7 @@ INHOUD.regels = {
   wclang: {
     maat: '5 tot 12 m',
     titel: 'Lange leiding met een wc',
-    uitleg: 'Voor een liggende buis met één wc en één klein toestel, zoals een fontein.<br><br>110 mm, wc van 7 liter of meer:<br>5 m bij 0,5 cm per meter.<br>8 m bij 1 cm per meter.<br>12 m bij 2 cm per meter.<br><br>90 mm, wc van 6 tot 7 liter:<br>5 m bij 0,5 cm per meter.<br>8 m bij 0,75 cm per meter.<br>12 m bij 1 cm per meter.<br><br>De bochten zijn samen hoogstens 135 graden. Bij 90 mm mag 180 graden vanaf 0,75 cm per meter.',
+    uitleg: 'Voor een liggende buis met één wc en één klein toestel, zoals een fontein.<br><br>110 mm, wc van 7 liter of meer:<br>5 m bij 0,5 cm per meter.<br>8 m bij 1 cm per meter.<br>12 m bij 2 cm per meter.<br><br>90 mm, wc van 6 tot 7 liter:<br>5 m bij 0,5 cm per meter.<br>8 m bij 0,75 cm per meter.<br>12 m bij 1 cm per meter.<br><br>De bochten zijn samen maximaal 135 graden. Bij 90 mm mag 180 graden vanaf 0,75 cm per meter.',
     waarom: 'Een lange buis met weinig water raakt snel verstopt.',
     anders: 'vuil blijft halverwege liggen.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 14 en 15' }],
@@ -411,7 +411,7 @@ INHOUD.regels = {
   keukenlang: {
     maat: '5 m',
     titel: 'Lange leiding van een keuken',
-    uitleg: 'Voor één keukenblok: 75 mm, hoogstens 5 m, met 0,5 cm afschot per meter. De bochten zijn samen hoogstens 135 graden.',
+    uitleg: 'Voor één keukenblok: 75 mm, maximaal 5 m, met 0,5 cm afschot per meter. De bochten zijn samen maximaal 135 graden.',
     waarom: 'Een lange buis met weinig water raakt snel verstopt.',
     anders: 'vuil blijft in de buis liggen.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 14 en 15' }],
@@ -422,7 +422,7 @@ INHOUD.regels = {
   vijfd: {
     maat: '5 keer de buis',
     titel: 'Tussen twee aansluitingen',
-    uitleg: 'Minstens 5 keer de dikte van de verzamelleiding. Bij 110 mm is dat 55 cm. Is die buis minstens 110 mm en is het toestel dat het verst van de standleiding zit klein, zoals een wastafel of gootsteen? Dan is 2 keer genoeg.',
+    uitleg: 'Minimaal 5 keer de dikte van de verzamelleiding. Bij 110 mm is dat 55 cm. Is die buis minimaal 110 mm en is het toestel dat het verst van de standleiding zit klein, zoals een wastafel of gootsteen? Dan is 2 keer genoeg.',
     waarom: 'Het water moet eerst weer rustig stromen, met lucht erboven.',
     anders: 'aansluitingen hinderen elkaar.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 16' }],
@@ -458,7 +458,7 @@ INHOUD.regels = {
   bocht45: {
     maat: '45 graden',
     titel: 'Bochten en T-stukken',
-    uitleg: 'In een liggende verzamelleiding zijn bochten hoogstens 45 graden. Een aansluiting van opzij maak je met een T-stuk van 45 graden.',
+    uitleg: 'In een liggende verzamelleiding zijn bochten maximaal 45 graden. Een aansluiting van opzij maak je met een T-stuk van 45 graden.',
     waarom: 'Boven het water moet lucht vrij kunnen stromen en er mag geen vuil blijven liggen.',
     anders: 'de buis vervuilt of raakt verstopt.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 12 en 15' }],
@@ -467,7 +467,7 @@ INHOUD.regels = {
   bovenop: {
     maat: '110 mm',
     titel: 'Van bovenaf aansluiten',
-    uitleg: 'Liever niet. Het mag alleen als het niet anders kan, op een liggende buis van minstens 110 mm, en niet voor een wc.',
+    uitleg: 'Liever niet. Het mag alleen als het niet anders kan, op een liggende buis van minimaal 110 mm, en niet voor een wc.',
     waarom: 'Water van boven verstoort de stroming en kan de buis afsluiten.',
     anders: 'sifons kunnen worden leeggezogen.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 16' }],
@@ -476,7 +476,7 @@ INHOUD.regels = {
   voet: {
     maat: '25 cm',
     titel: 'Voet van de standleiding',
-    uitleg: 'Ga onderaan naar de liggende buis met twee bochten van 45 graden en minstens 25 cm buis ertussen. Geen haakse bocht.',
+    uitleg: 'Ga onderaan naar de liggende buis met twee bochten van 45 graden en minimaal 25 cm buis ertussen. Geen haakse bocht.',
     waarom: 'Het vallende water stuwt hier op en geeft overdruk.',
     anders: 'sifons onderin kunnen leeg worden geblazen.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 18 en 20' }],
@@ -494,7 +494,7 @@ INHOUD.regels = {
   wcstand: {
     maat: '10 cm',
     titel: 'Wc direct op de standleiding',
-    uitleg: 'De bovenkant van het water in de wc ligt minstens 10 cm hoger dan de onderkant van de aansluiting op de standleiding.',
+    uitleg: 'De bovenkant van het water in de wc ligt minimaal 10 cm hoger dan de onderkant van de aansluiting op de standleiding.',
     waarom: 'Zo stroomt vuil van een hogere verdieping niet je wc in.',
     anders: 'je ziet vuil van boven in je wc.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 19' }],
@@ -725,16 +725,16 @@ INHOUD.regels = {
   hwas: {
     maat: '60 tot 100 cm',
     titel: 'Voorbeeld Electrolux: afvoer wasmachine',
-    uitleg: 'De hoogte van de afvoerslang bij model EFI61X84G. De buis is vanbinnen minstens 38 mm en er moet lucht bij de slang kunnen.',
+    uitleg: 'De hoogte van de afvoerslang bij model EFI61X84G. De buis is vanbinnen minimaal 38 mm en er moet lucht bij de slang kunnen.',
     waarom: 'Electrolux geeft geen reden voor de hoogte. Volgens Sanitino loopt de machine te laag vanzelf leeg en krijgt de pomp het te hoog zwaar.',
     anders: 'de machine stopt met een storing.',
-    letop: 'Dit geldt alleen voor dit product. Kijk altijd in de handleiding van jouw wasmachine. Dobbit noemt minstens 65 cm.',
+    letop: 'Dit geldt alleen voor dit product. Kijk altijd in de handleiding van jouw wasmachine. Dobbit noemt minimaal 65 cm.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'ELX', plek: 'blz. 10' }, { soort: 'Praktijkadvies', bron: 'SAN', plek: 'onder wasmachine' }],
     gecontroleerd: '2026-12-20'
   },
   hwasmax: {
     maat: '100 cm',
-    titel: 'Voorbeeld Miele: hoogstens 100 cm',
+    titel: 'Voorbeeld Miele: maximaal 100 cm',
     uitleg: 'Zo hoog kan de pomp het water wegpompen. Voor hoger heeft Miele een andere pomp.',
     waarom: 'De pomp kan het water niet hoger krijgen.',
     anders: 'het water wordt niet goed weggepompt.',

@@ -16,7 +16,7 @@ INHOUD.lessen['door-het-dak'] = {
       feiten: ['nietgevel', 'evendik'] },
 
     { soort: 'waarom', deel: 3, titel: 'Waarom zo?',
-      blokken: [{ regel: 'bovendak', kop: 'Minstens {bovendak} boven het dak' }, { regel: 'zesmeter', kop: 'Minstens {zesmeter} van terras of raam' }, { regel: 'doorlaat' }],
+      blokken: [{ regel: 'bovendak', kop: 'Minimaal {bovendak} boven het dak' }, { regel: 'zesmeter', kop: 'Minimaal {zesmeter} van terras of raam' }, { regel: 'doorlaat' }],
       klein: '<b>NIET BEVESTIGD:</b> de afstand tot een dakraam in hetzelfde schuine dak. Wavin noemt daar niets over en de betaalde norm is niet gelezen. Vraag het na bij de gemeente.' },
 
     { soort: 'magdit', deel: 4, beeld: 'tweepijpen',
@@ -25,10 +25,10 @@ INHOUD.lessen['door-het-dak'] = {
       mag: true,
       goed: { titel: 'Klopt, dit mag', regel: 'samenvoegen',
         tekst: 'Samenvoegen mag, en de leiding mag op zolder ook een stuk opzij lopen.',
-        blokken: [{ kop: 'Let op de dikte', regel: 'samenvoegen', tekst: 'Wavin: minstens zo dik als de dikste standleiding. Het informatieblad over NTR 3216 wil dat je de dikte berekent. Vraag dus een berekening als je twijfelt.' }] },
+        blokken: [{ kop: 'Let op de dikte', regel: 'samenvoegen', tekst: 'Wavin: minimaal zo dik als de dikste standleiding. Het informatieblad over NTR 3216 wil dat je de dikte berekent. Vraag dus een berekening als je twijfelt.' }] },
       fout: { titel: 'Toch wel, dit mag',
         tekst: 'Eén gat is genoeg, als de pijp maar dik genoeg is.',
-        blokken: [{ kop: 'Let op de dikte', regel: 'samenvoegen', tekst: 'Wavin: minstens zo dik als de dikste standleiding. Het informatieblad over NTR 3216 wil dat je de dikte berekent. Vraag dus een berekening als je twijfelt.' }] } },
+        blokken: [{ kop: 'Let op de dikte', regel: 'samenvoegen', tekst: 'Wavin: minimaal zo dik als de dikste standleiding. Het informatieblad over NTR 3216 wil dat je de dikte berekent. Vraag dus een berekening als je twijfelt.' }] } },
 
     { soort: 'zoekfout', deel: 4, beeld: 'kiesdak', goedzin: 'Goed ontworpen.',
       titel: 'Jij ontwerpt. Waar laat je de ontspanningsleiding naar buiten komen?',
@@ -40,8 +40,8 @@ INHOUD.lessen['door-het-dak'] = {
 
     { soort: 'onthouden', deel: 5, titel: 'Dit moet je onthouden', klein: 'Over de laatste 3 punten krijg je vanaf morgen kaartjes.', knop: 'Maak het dak af',
       punten: [
-        'De pijp komt uit op het dak, minstens {bovendak} erboven. Nooit in een gevel.',
-        'Blijf minstens {zesmeter} van een dakterras en van ramen in een hogere gevel.',
+        'De pijp komt uit op het dak, minimaal {bovendak} erboven. Nooit in een gevel.',
+        'Blijf minimaal {zesmeter} van een dakterras en van ramen in een hogere gevel.',
         'Een beluchtingsdakpan is te klein. Gebruik een dakdoorvoer.',
         'Twee pijpen samen door één gat mag, als de pijp dik genoeg is.'
       ] },

@@ -114,9 +114,9 @@ const TEKENING = {
       ${open ? '' : tekst(14, 102, 'Buis is dicht') + tekst(14, 120, 'onder het dak') + `<path d="M112 97H166" stroke="${INKT}" stroke-width="2"/>`}
       ${open && spoelt ? tekst(222, 10, 'Lucht komt van', 14, `fill="${GROEN}"`) + tekst(222, 28, 'boven het dak', 14, `fill="${GROEN}"`) + tekst(232, 210, 'Waterslot blijft') + tekst(22, 200, 'Wc spoelt door') : ''}
       ${maten ? `<path d="M172 2H54M58 2V56" stroke="${INKT}" stroke-width="1.500"/><path d="M54 9l4-7 4 7zM54 50l4 7 4-7z"/>
-        ${tikmaat('bovendak', 68, 6, 92, tekst(78, 24, 'minstens', 13) + tekst(78, 44, INHOUD.regels.bovendak.maat, 19))}
+        ${tikmaat('bovendak', 68, 6, 92, tekst(78, 24, 'minimaal', 13) + tekst(78, 44, INHOUD.regels.bovendak.maat, 19))}
         <path d="M282 146H334M284 168.500H334M328 146V168.500" stroke="${INKT}" stroke-width="1.500"/><path d="M324 153l4-7 4 7zM324 161.500l4 7 4-7z"/>
-        ${tikmaat('waterslot', 222, 188, 130, tekst(232, 207, 'minstens ' + INHOUD.regels.waterslot.maat, 14) + tekst(232, 225, 'water (waterslot)', 13, 'font-weight="500"'))}
+        ${tikmaat('waterslot', 222, 188, 130, tekst(232, 207, 'minimaal ' + INHOUD.regels.waterslot.maat, 14) + tekst(232, 225, 'water (waterslot)', 13, 'font-weight="500"'))}
         <path d="M210 29H222M210 290H226" stroke="${INKT}" stroke-width="1.500"/>
         ${tikmaat('evendik', 222, 6, 124, tekst(232, 25, 'Boven even dik') + tekst(232, 43, 'als beneden'))}${tekst(232, 295, 'Zelfde dikte')}` : ''}</g></svg>`;
   },
@@ -187,7 +187,7 @@ const TEKENING = {
       ${droog ? `<path class="stroomt" d="M24 174H78q40 0 40 40v36a66 66 0 0 0 132 0V84" fill="none" stroke="#7A8F2A" stroke-width="6" stroke-dasharray="2 13" stroke-linecap="round"/>${pijl('M238 92l12-14 12 14', '#7A8F2A')}` : `<clipPath id="slot"><rect y="211" width="390" height="200"/></clipPath>${lijn('M250 190V250a66 66 0 0 1-132 0V190', WATER, 74, 'clip-path="url(#slot)"')}${maten ? '' : `${lijn('M20 174H70', '#7A8F2A', 6, 'stroke-dasharray="2 13" stroke-linecap="round"')}${pijl('M62 162l12 12-12 12', '#7A8F2A')}`}`}
       ${naam(16, 122, 'Rioollucht', 17)}${maten ? '' : droog ? naam(22, 386, 'Geen water: lucht kan erdoor', 16) : naam(22, 386, 'Water houdt de lucht tegen', 16)}
       ${maten ? `${streep('M150 211H218M150 279H218M184 211V279', 2)}<path d="M180 219l4-8 4 8zM180 271l4 8 4-8z" fill="${INKT}"/>${streep('M184 279V360H110V384', 2)}<path d="M213 252H287" stroke="${INKT}" stroke-width="2.5" stroke-dasharray="6 5"/>${streep('M287 252H340V384', 2)}
-        ${tikmaat('waterslot', 14, 384, 168, naam(26, 403, 'minstens ' + INHOUD.regels.waterslot.maat) + tekst(26, 421, 'water (waterslot)', 13, `fill="${INKT}"`))}${tikmaat('drukgrens', 194, 384, 182, naam(206, 403, 'hoogstens ' + INHOUD.regels.drukgrens.maat) + tekst(206, 421, 'weggezogen', 13, `fill="${INKT}"`))}` : ''}</svg>`;
+        ${tikmaat('waterslot', 14, 384, 168, naam(26, 403, 'minimaal ' + INHOUD.regels.waterslot.maat) + tekst(26, 421, 'water (waterslot)', 13, `fill="${INKT}"`))}${tikmaat('drukgrens', 194, 384, 182, naam(206, 403, 'maximaal ' + INHOUD.regels.drukgrens.maat) + tekst(206, 421, 'weggezogen', 13, `fill="${INKT}"`))}` : ''}</svg>`;
   },
   beker() {
     return `<svg viewBox="0 0 390 400" role="img" aria-label="Bekersifon: een beker met water waar de buis in hangt"><rect width="390" height="400" fill="#E4F5EC"/><path d="M110 0H332L320 34q-6 20-28 20H150q-22 0-28-20z" fill="#fff" stroke="${INKT}" stroke-width="4"/>
@@ -238,8 +238,8 @@ const TEKENING = {
   dakmaten() {
     return `<svg viewBox="0 0 358 340" role="group" aria-label="Plat dak tegen een hogere gevel met een raam, met de maten van de ontluchting"><rect width="358" height="340" fill="#DCEFF7"/><rect y="226" width="358" height="114" fill="#F3F6F4"/><path d="M0 226H296" stroke="${INKT}" stroke-width="9"/><path d="M292 0H358V340H292z" fill="#fff" stroke="${INKT}" stroke-width="4"/><rect x="284" y="112" width="18" height="70" fill="#9CCFE6" stroke="${INKT}" stroke-width="3"/>
       ${hol('M70 132V340', 26)}${KAP(70, 128, 26)}${naam(310, 152, 'Raam')}${naam(120, 254, 'Plat dak')}
-      ${streep('M86 132H132M122 134V220')}<path d="M118 142l4-8 4 8zM118 212l4 8 4-8z" fill="${INKT}"/>${tikmaat('bovendak', 134, 160, 96, naam(144, 179, 'minstens', 13) + naam(144, 198, INHOUD.regels.bovendak.maat, 18))}
-      ${streep('M70 96V84M284 108V84M72 90H282')}<path d="M80 86l-8 4 8 4zM274 86l8 4-8 4z" fill="${INKT}"/>${tikmaat('zesmeter', 128, 30, 104, naam(138, 49, 'minstens', 13) + naam(138, 68, INHOUD.regels.zesmeter.maat, 18))}
+      ${streep('M86 132H132M122 134V220')}<path d="M118 142l4-8 4 8zM118 212l4 8 4-8z" fill="${INKT}"/>${tikmaat('bovendak', 134, 160, 96, naam(144, 179, 'minimaal', 13) + naam(144, 198, INHOUD.regels.bovendak.maat, 18))}
+      ${streep('M70 96V84M284 108V84M72 90H282')}<path d="M80 86l-8 4 8 4zM274 86l8 4-8 4z" fill="${INKT}"/>${tikmaat('zesmeter', 128, 30, 104, naam(138, 49, 'minimaal', 13) + naam(138, 68, INHOUD.regels.zesmeter.maat, 18))}
       ${streep('M70 290H120')}${tikmaat('doorlaat', 120, 268, 158, naam(130, 287, 'Opening kap even') + naam(130, 305, 'groot als de pijp'))}</svg>`;
   },
   tweepijpen() {
