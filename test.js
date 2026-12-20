@@ -1,7 +1,7 @@
 // Test de rekenregels van voortgang.js. Draai met: node test.js
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
 const lees = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
-const code = ['inhoud/bronnen.js', 'inhoud/regels.js', 'inhoud/kaartjes.js', 'inhoud/leerplan.js', ...fs.readdirSync(path.join(__dirname, 'inhoud/lessen')).map(f => 'inhoud/lessen/' + f), 'voortgang.js', 'tekeningen.js'].map(lees).join('\n') + '\n;V.alles = { INHOUD, TEKENING }; V';
+const code = ['inhoud/bronnen.js', 'inhoud/regels.js', 'inhoud/kaartjes.js', 'inhoud/leerplan.js', 'inhoud/naslag.js', ...fs.readdirSync(path.join(__dirname, 'inhoud/lessen')).map(f => 'inhoud/lessen/' + f), 'voortgang.js', 'tekeningen.js'].map(lees).join('\n') + '\n;V.alles = { INHOUD, TEKENING, zoekNaslag }; V';
 function start(doos = {}, nu = '2026-12-21') { // een maandag
   const V = vm.runInNewContext(code, { URLSearchParams, location: { search: '' }, localStorage: { getItem: k => doos[k] ?? null, setItem: (k, v) => { doos[k] = v; } } });
   V.zet = d => { nu = d; }; V.vandaag = () => nu; V.doos = doos;
@@ -85,7 +85,7 @@ V = start(); for (let i = 0; i < 10; i++) V.data.lessen['les-' + i] = '2026-12-2
 assert.equal(V.wilBackup(), true); V.backupKlaar(); assert.equal(V.wilBackup(), false);
 
 // Elke tekening moet te maken zijn, zonder ontbrekende waarden
-const { INHOUD, TEKENING } = V.alles, svgs = [];
+const { INHOUD, TEKENING, zoekNaslag } = V.alles, svgs = [];
 const teken = b => { const [n, v] = b.split(':'); assert.ok(TEKENING[n], 'tekening ontbreekt: ' + b); svgs.push([b, TEKENING[n](v)]); };
 for (const l of Object.values(INHOUD.lessen)) for (const s of l.stappen) {
   if (s.soort === 'route') s.delen.forEach((_, i) => svgs.push(['route ' + i, TEKENING[s.beeld](i)]));
@@ -93,8 +93,17 @@ for (const l of Object.values(INHOUD.lessen)) for (const s of l.stappen) {
   if (s.soort === 'zoekfout') for (const k of s.keuzes) assert.ok(svgs.at(-1)[1].includes(`data-keuze="${k.letter}"`));
 }
 for (const k of Object.values(INHOUD.kaartjes)) svgs.push(['kaartje', TEKENING.kaartje(k.beeld, '#fff')]);
+for (const g of Object.values(INHOUD.naslag)) for (const i of g.items) svgs.push(['naslag ' + i.titel, TEKENING.los(i.beeld, 52, '#fff')]);
 const delen = Object.values(INHOUD.lessen).map(l => l.huis);
 svgs.push(['huis', TEKENING.huis()], ['huis vol', TEKENING.huis({ ligt: delen })]);
 for (const d of delen) svgs.push([d, TEKENING.huis({ ligt: [d], feest: d })], [d, TEKENING.huis({ volgende: d, les: 'x' })]);
 for (const [n, s] of svgs) assert.ok(s.includes('<svg') && !/undefined|NaN|\[object/.test(s), 'fout in tekening ' + n);
+// Zoeken in de naslag
+const vind = t => Array.from(zoekNaslag(t, 'Afvoer'), i => i.groep + '/' + i.titel);
+assert.equal(vind('').length, INHOUD.naslag.Afvoer.items.length);
+assert.ok(vind('').every(t => t.startsWith('Afvoer/')));                    // niets getypt: alleen het gekozen onderwerp
+for (const [t, w] of [['wastafel', 'Hoogtes/Wastafel'], ['WASTAFEL afvoer', 'Afvoer/Wastafel of fontein'], ['toilet', 'Afvoer/Wc, 7 liter of meer'], ['lavabo hoogte', 'Hoogtes/Wastafel'],
+  ['geberit', 'Hoogtes/Hangende wc'], ['110', 'Afvoer/Wc, 7 liter of meer'], ['verval', 'Afschot/Afschot'], ['vaatwasser 45', 'Hoogtes/Vaatwasser'], ['leiding', 'Afvoer/Standleiding']]) assert.ok(vind(t).includes(w), `"${t}" vindt ${w} niet: ${vind(t)}`);
+assert.equal(vind('xyz').length, 0); assert.ok(!vind('bad').includes('Hoogtes/Wastafel'));
+const ids = zoekNaslag('e', 'Afvoer').map(i => i.id); assert.equal(new Set(ids).size, ids.length);
 console.log('Goed: alle tests geslaagd.');

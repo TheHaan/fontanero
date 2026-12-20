@@ -21,5 +21,60 @@ INHOUD.bronnen = {
     kort: 'gemeente Geldrop-Mierlo',
     naam: 'Gemeente Geldrop-Mierlo, Veel voorkomende rioolproblemen',
     link: 'https://www.geldrop-mierlo.nl/_flysystem/media/1548944814Veel_voorkomende_rioolproblemen.pdf'
+  },
+  GEB: {
+    kort: 'Geberit',
+    naam: 'Geberit, montagehandleiding Duofix voor een hangende wc, 112 cm (Duits, 2012)',
+    link: 'https://media.hornbach.at/hb/technicaldatasheet/as.46875981.pdf'
+  },
+  GEB13: {
+    kort: 'Geberit',
+    naam: 'Geberit, montagehandleiding Duofix voor een hangende wc, 112 cm, breedte verstelbaar (Duits, 2013)',
+    link: 'https://www.4bad.de/WebRoot/Store7/Shops/62996023/5166/D8EF/6426/B0D3/AE8E/C0A8/28BA/A706/W_966.249.00.0_00.pdf'
+  },
+  INK: {
+    kort: 'INK',
+    naam: 'INK Badkamermeubelen, montagehandleiding 2026.1',
+    link: 'https://inkbadkamermeubelen.nl/wp-content/uploads/INK-Montagehandleiding-2026.1.pdf'
+  },
+  ELX: {
+    kort: 'Electrolux',
+    naam: 'Electrolux, gebruiksaanwijzing wasmachine EFI61X84G',
+    link: 'https://media.storageservice.be/upload/prod-manual/1749914093-135951170-usermanual-240717eosi.pdf'
+  },
+  MIE: {
+    kort: 'Miele',
+    naam: 'Miele, gebruiksaanwijzing wasmachine (nr. 12 984 591)',
+    link: 'https://media.miele.com/downloads/90/8f/00_C7F12828F9521FE199C6AE6B8FC7908F.pdf'
+  },
+  NUV: {
+    kort: 'Nuva Keukens',
+    naam: 'Nuva Keukens, installatietekening voor een nieuwbouwproject (2023)',
+    link: 'https://www.nieuwbouw-nieuwabsbroek.nl/media/dmtb2nvr/keukeninformatie_type_g_i.pdf'
+  },
+  PMG: {
+    kort: 'Dobbit',
+    naam: 'Dobbit, Hoe bereid je sanitaire aansluitpunten voor? (Belgisch klusblad, 2026)',
+    link: 'https://pmg.pmg.be/nl/dossier/EDBbe2106W01_09'
+  },
+  SAN: {
+    kort: 'Sanitino',
+    naam: 'Sanitino (webwinkel), hoogte van afvoeren in de badkamer (2026)',
+    link: 'https://www.sanitino.nl/hoe-legt-u-de-afvoeren-in-de-badkamer-aan-en-wat-is-de-juiste-hoogte'
+  },
+  SANK: {
+    kort: 'Sanitino',
+    naam: 'Sanitino (webwinkel), hoogte van de afvoer voor de spoelbak (2026)',
+    link: 'https://www.sanitino.nl/de-juiste-hoogte-van-de-afvoer-voor-de-spoelbak'
+  },
+  TD: {
+    kort: 'Toilet Direct',
+    naam: 'Toilet Direct (webwinkel), fontein voor het toilet (2026)',
+    link: 'https://www.toilet-direct.nl/fontein-toilet/'
+  },
+  BE: {
+    kort: 'Badkamereend',
+    naam: 'Badkamereend (klussite), toilet plaatsen',
+    link: 'https://badkamereend.nl/uitvoeren/toilet-plaatsen/'
   }
 };

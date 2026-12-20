@@ -5,8 +5,9 @@ const blad = document.getElementById('blad');
 // Alleen voor dit moment. Wat bewaard blijft, staat in voortgang.js.
 // antwoord: wat er binnen een stap al is gekozen, zodat Terug eerst naar de vraag gaat.
 // ronde: de kaartjes die je nu oefent.
+// naslag: gekozen onderwerp, zoektekst en wat er is uitgeklapt.
 // les: de code van de les die open is.
-const stand = { les: '', stap: 0, antwoord: undefined, ronde: null, plek: 'huis' };
+const stand = { les: '', stap: 0, antwoord: undefined, ronde: null, plek: 'huis', naslag: { groep: 'Afvoer', zoek: '', open: '' } };
 
 /* ---------- hulpjes ---------- */
 const vul = t => t.replace(/\{(\w+)\}/g, (_, id) => INHOUD.regels[id].maat);
@@ -82,8 +83,31 @@ function toonKaartjes() {
 
 function toonNaslag() {
   stand.plek = 'naslag'; stand.ronde = null;
-  toon(`<div class="inhoud leeg">${icoon('naslag')}${kop('Naslag')}<p>Hier zoek je straks snel een maat op, met de bron erbij. Dit komt in bouwstap 4.</p></div>${tabs('naslag')}`);
+  toon(`<main class="inhoud naslag">${kop('Naslag')}
+      <div class="zoek">${icoon('naslag')}<input id="zoek" type="search" placeholder="Zoek toestel of maat" aria-label="Zoek toestel of maat" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button class="rond" data-doe="zoekleeg" aria-label="Zoektekst wissen" hidden>${icoon('sluit')}</button></div>
+      <div class="chips" role="group" aria-label="Onderwerp">${Object.keys(INHOUD.naslag).map(g => `<button data-doe="groep" data-groep="${g}">${g}</button>`).join('')}</div>
+      <p class="hint" id="gevonden" role="status"></p><div id="treffers"></div></main>${tabs('naslag')}`);
+  document.getElementById('zoek').value = stand.naslag.zoek;
+  toonTreffers();
 }
+
+// Alleen de lijst verversen, zodat het toetsenbord tijdens het typen open blijft.
+function toonTreffers() {
+  const n = stand.naslag, zoekt = !!n.zoek.trim(), rij = zoekNaslag(n.zoek, n.groep);
+  scherm.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', !zoekt && b.dataset.groep === n.groep));
+  scherm.querySelector('.zoek button').hidden = !n.zoek;
+  document.getElementById('gevonden').textContent = !zoekt ? INHOUD.naslag[n.groep].uitleg
+    : rij.length ? `${rij.length} gevonden in alle onderwerpen` : 'Niets gevonden. Probeer een ander woord, zoals wc, douche of afschot.';
+  document.getElementById('treffers').innerHTML = rij.map(i => {
+    const open = n.open === i.id, r = INHOUD.regels[i.regels[0][1]];
+    return `<div class="vak"><button class="toestel" data-doe="klap" data-id="${i.id}" aria-expanded="${open}">${TEKENING.los(i.beeld, 52, '#E4F5EC')}<span><b>${i.titel}</b><small>${zoekt ? i.groep + ': ' : ''}${i.regels[0][0]}</small></span><span class="maat">${r.maat || ''}</span></button>${open ? uitklap(i, r) : ''}</div>`;
+  }).join('');
+}
+
+const uitklap = (i, r) => `<div class="uit"><p>${r.uitleg}</p>${r.letop ? `<p class="letop"><b>Let op:</b> ${r.letop}</p>` : ''}
+  <p><b>Waarom?</b> ${r.waarom}<br><b>Anders:</b> ${r.anders}</p>${bronlabels(i.regels[0][1])}
+  ${i.regels.slice(1).map(([naam, id]) => `<button class="meer" data-regel="${id}"><span>${naam}</span><b>${INHOUD.regels[id].maat || 'uitleg'}</b></button>`).join('')}
+  ${(i.onbekend || []).map(t => `<p class="onbekend"><span>${t}</span><b>NIET BEVESTIGD</b></p>`).join('')}</div>`;
 
 /* ---------- herhaalkaartjes ---------- */
 // Een kaartje dat je niet wist, komt één keer terug aan het eind van de ronde.
@@ -258,7 +282,7 @@ const bericht = (titel, tekst, knoppen = sluiten) => toonBlad(`<h2 id="bladkop">
 
 function toonRegel(id) {
   const r = INHOUD.regels[id];
-  toonBlad(`<h2 id="bladkop">${r.titel}</h2><p>${r.uitleg}</p><p><b>Waarom?</b> ${r.waarom}<br><b>Anders:</b> ${r.anders}</p>
+  toonBlad(`<h2 id="bladkop">${r.titel}</h2><p>${r.uitleg}</p>${r.letop ? `<p class="letop"><b>Let op:</b> ${r.letop}</p>` : ''}<p><b>Waarom?</b> ${r.waarom}<br><b>Anders:</b> ${r.anders}</p>
     ${r.bronnen.map(b => `<dl><dt>Soort</dt><dd>${b.soort}</dd><dt>Bron</dt><dd><a href="${INHOUD.bronnen[b.bron].link}" target="_blank" rel="noopener noreferrer">${INHOUD.bronnen[b.bron].naam}</a>, ${b.plek}</dd></dl>`).join('')}
     <dl><dt>Gecontroleerd</dt><dd>${datum(r.gecontroleerd)}</dd></dl>${navigator.onLine === false ? '<p class="kleintjes">Je hebt nu geen internet. De link naar de bron werkt pas weer als je internet hebt.</p>' : ''}${sluiten}`);
 }
@@ -365,6 +389,15 @@ const DOE = {
   huis: toonHuis,
   kaartjes: toonKaartjes,
   naslag: toonNaslag,
+  groep(el) { Object.assign(stand.naslag, { groep: el.dataset.groep, zoek: '', open: '' }); document.getElementById('zoek').value = ''; toonTreffers(); },
+  zoekleeg() { Object.assign(stand.naslag, { zoek: '', open: '' }); const z = document.getElementById('zoek'); z.value = ''; toonTreffers(); z.focus(); },
+  klap(el) {
+    const id = el.dataset.id;
+    stand.naslag.open = stand.naslag.open === id ? '' : id;
+    toonTreffers();
+    const rij = scherm.querySelector(`[data-id="${id}"]`);
+    rij.focus({ preventScroll: true }); rij.scrollIntoView({ block: 'nearest' });
+  },
   voortgang: toonVoortgang,
   instellingen: toonInstellingen,
   geluid() { V.data.geluid = !V.data.geluid; V.bewaar(); GELUID.speel('goed'); toonInstellingen(); blad.querySelector('.schakel').focus(); },
@@ -410,6 +443,12 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   const el = e.target.closest?.('.tikmaat');
   if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toonRegel(el.dataset.regel); }
+});
+
+document.addEventListener('input', e => {
+  if (e.target.id !== 'zoek') return;
+  Object.assign(stand.naslag, { zoek: e.target.value, open: '' });
+  toonTreffers();
 });
 
 document.getElementById('bestand').addEventListener('change', e => { if (e.target.files[0]) leesBestand(e.target.files[0]); });

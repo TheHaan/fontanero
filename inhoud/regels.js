@@ -1,6 +1,6 @@
 // Eén lijst met maten en regels. Lessen en tekeningen halen hun maten hieruit.
 // Verplicht per regel: titel, uitleg, waarom, anders, bronnen (met soort en plek) en gecontroleerd.
-// "maat" alleen invullen als er een getal bij hoort.
+// "maat" alleen invullen als er een getal bij hoort. "letop" is een waarschuwing bij de maat, niet verplicht.
 INHOUD.regels = {
   waterslot: {
     maat: '50 mm',
@@ -235,6 +235,511 @@ INHOUD.regels = {
     anders: 'er komt te weinig lucht bij en sifons worden leeggezogen.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 22' },
       { soort: 'Norm', bron: 'TN', plek: 'blz. 6 en 7' }],
+    gecontroleerd: '2026-12-20'
+  },
+
+  // Naslag: diameters
+  buis50: {
+    maat: '50 mm',
+    titel: 'Toestelleiding 50 mm',
+    uitleg: 'Voor een wastafel, fontein, bidet of inloopdouche zonder opstaande rand.',
+    waarom: 'Een te dunne buis loopt trager leeg en kan de sifon leegzuigen.',
+    anders: 'je sifon raakt leeg en het kan gaan stinken.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 12 en 13' }],
+    gecontroleerd: '2026-12-20'
+  },
+  buis75: {
+    maat: '75 mm',
+    titel: 'Toestelleiding 75 mm',
+    uitleg: 'Voor een gootsteen, vaatwasser, wasmachine, bad of douchebak. Dit geldt voor pvc. Bij PE is het 63 mm.',
+    waarom: 'Een te dunne buis loopt trager leeg en kan de sifon leegzuigen.',
+    anders: 'je sifon raakt leeg en het kan gaan stinken.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 12 en 13' }],
+    gecontroleerd: '2026-12-20'
+  },
+  muur40: {
+    maat: '40 mm',
+    titel: 'Muurbuis mag 40 mm zijn',
+    uitleg: 'Alleen het eerste stuk vanaf de sifon, en alleen bij een korte leiding. Zie "Wanneer mag de muurbuis dunner?".',
+    waarom: 'Alleen bij een korte leiding mag het eerste stuk dunner zijn. Een te dunne buis loopt trager leeg en kan de sifon leegzuigen.',
+    anders: 'je sifon raakt leeg en het kan gaan stinken.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 12 en 13' }],
+    gecontroleerd: '2026-12-20'
+  },
+  muur50: {
+    maat: '50 mm',
+    titel: 'Muurbuis mag 50 mm zijn',
+    uitleg: 'Alleen het eerste stuk vanaf de sifon, en alleen bij een korte leiding. Zie "Wanneer mag de muurbuis dunner?".',
+    waarom: 'Alleen bij een korte leiding mag het eerste stuk dunner zijn. Een te dunne buis loopt trager leeg en kan de sifon leegzuigen.',
+    anders: 'je sifon raakt leeg en het kan gaan stinken.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 12 en 13' }],
+    gecontroleerd: '2026-12-20'
+  },
+  sifon32: {
+    maat: '32 mm',
+    titel: 'Sifon 32 mm',
+    uitleg: 'De maat van een buissifon bij een wastafel, fontein, bidet of inloopdouche.',
+    waarom: 'De sifon moet het water van dit toestel kunnen verwerken.',
+    anders: 'het toestel loopt te langzaam leeg.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 11 en 13' }],
+    gecontroleerd: '2026-12-20'
+  },
+  sifon40: {
+    maat: '40 mm',
+    titel: 'Sifon 40 mm',
+    uitleg: 'De maat van een buissifon bij een gootsteen, vaatwasser, wasmachine, bad of douchebak.',
+    waarom: 'De sifon moet het water van dit toestel kunnen verwerken.',
+    anders: 'het toestel loopt te langzaam leeg.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 11 en 13' }],
+    gecontroleerd: '2026-12-20'
+  },
+  dunner: {
+    maat: '3,5 m',
+    titel: 'Wanneer mag de muurbuis dunner?',
+    uitleg: 'Alleen als dit allemaal klopt: de hele toestelleiding is hoogstens 3,5 m, het liggende stuk uit de muur hoogstens 0,5 m, en er is maar één staand stuk van hoogstens 1,5 m.',
+    waarom: 'Een te dunne buis loopt trager leeg en kan de sifon leegzuigen.',
+    anders: 'je sifon raakt leeg en het kan gaan stinken.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 12 en 13' }],
+    gecontroleerd: '2026-12-20'
+  },
+  wc110: {
+    maat: '110 mm',
+    titel: 'Wc, 7 liter of meer',
+    uitleg: 'De afvoer is overal 110 mm, ook het stuk in de muur.',
+    waarom: 'Een wc loost in korte tijd veel water met vuil. Dat moet in één keer door de liggende buis.',
+    anders: 'vuil blijft liggen en de buis raakt verstopt.',
+    letop: 'Wavin noemt op blz. 13 bij 110 mm "minder dan 7 liter". Op blz. 15 staat 110 mm juist bij 7 liter of meer, en 90 mm bij 6 tot 7 liter. De app volgt blz. 15. Spoelt de wc met minder dan 6 liter? Dat staat niet in deze tabel.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 12, 13 en 15' }],
+    gecontroleerd: '2026-12-20'
+  },
+  wc90: {
+    maat: '90 mm',
+    titel: 'Wc, 6 tot 7 liter',
+    uitleg: 'De afvoer is overal 90 mm, ook het stuk in de muur. De waterhoeveelheid staat in de handleiding van het reservoir.',
+    waarom: 'Een wc loost in korte tijd veel water met vuil. Dat moet in één keer door de liggende buis.',
+    anders: 'vuil blijft liggen en de buis raakt verstopt.',
+    letop: 'Wavin noemt op blz. 13 bij 110 mm "minder dan 7 liter". Op blz. 15 staat 110 mm juist bij 7 liter of meer, en 90 mm bij 6 tot 7 liter. De app volgt blz. 15. Spoelt de wc met minder dan 6 liter? Dat staat niet in deze tabel.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 12, 13 en 15' }],
+    gecontroleerd: '2026-12-20'
+  },
+  vloerput: {
+    maat: '50 tot 110 mm',
+    titel: 'Vloerput',
+    uitleg: 'Kijk naar de maat van de put.<br>Put 32 mm: buis 50 mm.<br>Put 40 of 50 mm: buis 75 mm, bij PE 63 mm.<br>Put 70 mm: buis 75 mm.<br>Put 100 mm: buis 110 mm.',
+    waarom: 'Een te dunne buis loopt trager leeg en kan de sifon leegzuigen.',
+    anders: 'je sifon raakt leeg en het kan gaan stinken.',
+    letop: 'Wavin schrijft bij een put van 40 en 50 mm "63/75". De app leest dat als PE en pvc, zoals bij de andere toestellen.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 12 en 13' }],
+    gecontroleerd: '2026-12-20'
+  },
+  verzameldik: {
+    maat: '50 tot 110 mm',
+    titel: 'Verzamelleiding: tel op',
+    uitleg: 'Elk toestel heeft een getal (liter per seconde).<br>Wastafel, fontein, inloopdouche: 0,5.<br>Gootsteen, vaatwasser, wasmachine: 0,75.<br>Bad, douchebak: 1.<br>Wc van 6 tot 7 liter: 1,75. Grotere wc: 2.<br><br>Tel op wat op de buis uitkomt.<br>Tot 1: 50 mm.<br>Tot 2,5: 63 mm.<br>Tot 7,8: 75 mm.<br>Tot 21: 90 mm.<br>Tot 54: 110 mm.<br><br>Na een wc altijd minstens 90 mm. De buis wordt nooit dunner in de richting van het water.',
+    waarom: 'Boven het water moet lucht vrij kunnen stromen.',
+    anders: 'de buis loopt vol en zuigt sifons leeg.',
+    letop: 'De optelgrenzen zijn zelf uitgerekend met de formule en tabel van Wavin, voor een woning en 1 cm afschot per meter. Bij minder afschot of veel bochten is een dikkere buis nodig.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 6, 12, 13, 14 en 46' }],
+    gecontroleerd: '2026-12-20'
+  },
+  standdik: {
+    maat: '75 tot 110 mm',
+    titel: 'Standleiding',
+    uitleg: 'Tel de getallen van alle toestellen op, net als bij de verzamelleiding.<br>Tot 27: 75 mm.<br>Tot 60: 90 mm.<br>Tot 125: 110 mm.<br><br>Nooit dunner dan de dikste buis die erop uitkomt. Met een wc dus minstens 90 mm. Over de hele hoogte even dik.',
+    waarom: 'Vallend water neemt veel lucht mee. Die moet er vrij door kunnen.',
+    anders: 'sifons worden leeggezogen.',
+    letop: 'De optelgrenzen zijn zelf uitgerekend met de formule en tabel van Wavin, voor een woning en een standleiding korter dan 10 m.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 11, 17, 18 en 46' }],
+    gecontroleerd: '2026-12-20'
+  },
+
+  // Naslag: afschot en lengte
+  afschot: {
+    maat: '1 cm per meter',
+    titel: 'Gewoon afschot: 1 cm per meter',
+    uitleg: 'Dit heet ook 1:100. Deze maat wordt meestal gekozen.',
+    waarom: 'Het water moet snel genoeg stromen om vuil mee te nemen.',
+    anders: 'vuil blijft liggen en de buis raakt verstopt.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 11' }],
+    gecontroleerd: '2026-12-20'
+  },
+  afschotmin: {
+    maat: '0,5 cm per meter',
+    titel: 'Minstens 0,5 cm per meter',
+    uitleg: 'Dit heet ook 1:200.',
+    waarom: 'Het water moet snel genoeg stromen om vuil mee te nemen.',
+    anders: 'vuil blijft liggen en de buis raakt verstopt.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 11' }],
+    gecontroleerd: '2026-12-20'
+  },
+  afschotmax: {
+    maat: '2 cm per meter',
+    titel: 'Hoogstens 2 cm per meter',
+    uitleg: 'Dit heet ook 1:50. Maak het afschot bij veel bochten liever niet groot.',
+    waarom: 'Bij te veel afschot kan het water de buis afsluiten. Dan kan er geen lucht meer door.',
+    anders: 'sifons kunnen worden leeggezogen.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 11 en 14' }],
+    gecontroleerd: '2026-12-20'
+  },
+  toestellengte: {
+    maat: '3,5 m',
+    titel: 'Toestelleiding: hoogstens 3,5 m',
+    uitleg: 'Gemeten vanaf de sifon, met het stuk in de muur en vloer erbij. Is hij langer? Dan gelden voor de rest de regels van een verzamelleiding.',
+    waarom: 'Een lange volle buis kan zijn eigen sifon leegzuigen.',
+    anders: 'je sifon raakt leeg en het kan gaan stinken.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 12' }],
+    gecontroleerd: '2026-12-20'
+  },
+  staandstuk: {
+    maat: '1,5 m',
+    titel: 'Staand stuk: hoogstens 1,5 m',
+    uitleg: 'Het rechtopstaande stuk in de leiding van één toestel.',
+    waarom: 'Een staand stuk voert snel af. Is het te lang, dan trekt het water de sifon leeg.',
+    anders: 'je sifon raakt leeg en het kan gaan stinken.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 11 en 13' }],
+    gecontroleerd: '2026-12-20'
+  },
+  wclang: {
+    maat: '5 tot 12 m',
+    titel: 'Lange leiding met een wc',
+    uitleg: 'Voor een liggende buis met één wc en één klein toestel, zoals een fontein.<br><br>110 mm, wc van 7 liter of meer:<br>5 m bij 0,5 cm per meter.<br>8 m bij 1 cm per meter.<br>12 m bij 2 cm per meter.<br><br>90 mm, wc van 6 tot 7 liter:<br>5 m bij 0,5 cm per meter.<br>8 m bij 0,75 cm per meter.<br>12 m bij 1 cm per meter.<br><br>De bochten zijn samen hoogstens 135 graden. Bij 90 mm mag 180 graden vanaf 0,75 cm per meter.',
+    waarom: 'Een lange buis met weinig water raakt snel verstopt.',
+    anders: 'vuil blijft halverwege liggen.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 14 en 15' }],
+    gecontroleerd: '2026-12-20'
+  },
+  keukenlang: {
+    maat: '5 m',
+    titel: 'Lange leiding van een keuken',
+    uitleg: 'Voor één keukenblok: 75 mm, hoogstens 5 m, met 0,5 cm afschot per meter. De bochten zijn samen hoogstens 135 graden.',
+    waarom: 'Een lange buis met weinig water raakt snel verstopt.',
+    anders: 'vuil blijft in de buis liggen.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 14 en 15' }],
+    gecontroleerd: '2026-12-20'
+  },
+
+  // Naslag: afstanden
+  vijfd: {
+    maat: '5 keer de buis',
+    titel: 'Tussen twee aansluitingen',
+    uitleg: 'Minstens 5 keer de dikte van de verzamelleiding. Bij 110 mm is dat 55 cm. Is die buis minstens 110 mm en is het toestel dat het verst van de standleiding zit klein, zoals een wastafel of gootsteen? Dan is 2 keer genoeg.',
+    waarom: 'Het water moet eerst weer rustig stromen, met lucht erboven.',
+    anders: 'aansluitingen hinderen elkaar.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 16' }],
+    gecontroleerd: '2026-12-20'
+  },
+  nawc: {
+    maat: '1 m',
+    titel: 'Na een wc: 1 m niets',
+    uitleg: 'Sluit in de eerste meter na een wc niets anders aan. Vóór de wc komen alleen andere wc\'s. Het mag wel als dat toestel een eigen ontspanningsleiding heeft.',
+    waarom: 'Het water van de wc moet eerst weer rustig stromen.',
+    anders: 'water van de wc kan in de andere leiding komen of de sifon verstoren.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 16 en 17' }],
+    gecontroleerd: '2026-12-20'
+  },
+  wcbocht: {
+    maat: '1 m',
+    titel: 'Na een wc: 1 m geen bocht',
+    uitleg: 'In de eerste meter van de liggende buis na een wc komt geen bocht. Zit er binnen 3 m een bocht? Sluit een volgend toestel dan pas 5 keer de buisdikte na die bocht aan.',
+    waarom: 'Het water moet eerst weer rustig stromen, met lucht erboven.',
+    anders: 'het water stuwt op in de bocht.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 16 en 17' }],
+    gecontroleerd: '2026-12-20'
+  },
+  voordouche: {
+    maat: '1 m',
+    titel: 'Vóór een douche: 1 m',
+    uitleg: 'Sluit in de laatste meter vóór een douche geen wc, wasmachine of vaatwasser aan.',
+    waarom: 'Wavin geeft hier geen reden bij.',
+    anders: 'vuil water kan in de douche omhoogkomen.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 17' }],
+    gecontroleerd: '2026-12-20'
+  },
+  bocht45: {
+    maat: '45 graden',
+    titel: 'Bochten en T-stukken',
+    uitleg: 'In een liggende verzamelleiding zijn bochten hoogstens 45 graden. Een aansluiting van opzij maak je met een T-stuk van 45 graden.',
+    waarom: 'Boven het water moet lucht vrij kunnen stromen en er mag geen vuil blijven liggen.',
+    anders: 'de buis vervuilt of raakt verstopt.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 12 en 15' }],
+    gecontroleerd: '2026-12-20'
+  },
+  bovenop: {
+    maat: '110 mm',
+    titel: 'Van bovenaf aansluiten',
+    uitleg: 'Liever niet. Het mag alleen als het niet anders kan, op een liggende buis van minstens 110 mm, en niet voor een wc.',
+    waarom: 'Water van boven verstoort de stroming en kan de buis afsluiten.',
+    anders: 'sifons kunnen worden leeggezogen.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 16' }],
+    gecontroleerd: '2026-12-20'
+  },
+  voet: {
+    maat: '25 cm',
+    titel: 'Voet van de standleiding',
+    uitleg: 'Ga onderaan naar de liggende buis met twee bochten van 45 graden en minstens 25 cm buis ertussen. Geen haakse bocht.',
+    waarom: 'Het vallende water stuwt hier op en geeft overdruk.',
+    anders: 'sifons onderin kunnen leeg worden geblazen.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 18 en 20' }],
+    gecontroleerd: '2026-12-20'
+  },
+  vrijezone: {
+    maat: '1 m',
+    titel: 'Onderaan 1 m niets aansluiten',
+    uitleg: 'Dit geldt in de standleiding en in de liggende buis erna. Is de standleiding hoger dan 10 m, dan wordt het 2 m.',
+    waarom: 'Het vallende water stuwt hier op en geeft overdruk.',
+    anders: 'sifons kunnen leeg worden geblazen.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 18 en 20' }],
+    gecontroleerd: '2026-12-20'
+  },
+  wcstand: {
+    maat: '10 cm',
+    titel: 'Wc direct op de standleiding',
+    uitleg: 'De bovenkant van het water in de wc ligt minstens 10 cm hoger dan de onderkant van de aansluiting op de standleiding.',
+    waarom: 'Zo stroomt vuil van een hogere verdieping niet je wc in.',
+    anders: 'je ziet vuil van boven in je wc.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 19' }],
+    gecontroleerd: '2026-12-20'
+  },
+
+  // Naslag: aansluithoogtes. Voorbeelden van fabrikanten en vuistregels, altijd met een waarschuwing (letop).
+  hwtafvoer: {
+    maat: '61 cm',
+    titel: 'Voorbeeld INK: afvoer op 61 cm',
+    uitleg: 'Wastafel met kast, Aspekt van 100 cm breed, bovenkant op 90 cm. Gemeten vanaf de afgewerkte vloer.',
+    waarom: 'De bron geeft geen reden bij deze maat.',
+    anders: 'sifon of kranen passen niet en je moet de wand weer openmaken.',
+    letop: 'Dit geldt alleen voor dit product. Kijk altijd in de tekening van jouw product.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'INK', plek: 'blz. 5' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hwtwater: {
+    maat: '68 cm',
+    titel: 'Voorbeeld INK: kranen op 68 cm',
+    uitleg: 'Koud en warm zitten elk 10 cm naast het midden. Dezelfde wastafel als bij de afvoer. Gemeten vanaf de afgewerkte vloer.',
+    waarom: 'De bron geeft geen reden bij deze maat.',
+    anders: 'sifon of kranen passen niet en je moet de wand weer openmaken.',
+    letop: 'Dit geldt alleen voor dit product. Kijk altijd in de tekening van jouw product.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'INK', plek: 'blz. 5' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hwtrand: {
+    maat: '90 cm',
+    titel: 'Voorbeeld INK: bovenkant op 90 cm',
+    uitleg: 'De bovenkant van de wastafel. Bij een losse waskom is het 95 cm. Gemeten vanaf de afgewerkte vloer.',
+    waarom: 'INK noemt dit de gemiddelde hoogte.',
+    anders: 'de wastafel hangt te hoog of te laag voor de gebruiker.',
+    letop: 'Dit geldt alleen voor dit product. Kijk altijd in de tekening van jouw product. Dobbit noemt 85 cm.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'INK', plek: 'blz. 5 en 6' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hwtafvoerv: {
+    maat: '50 tot 60 cm',
+    titel: 'Vuistregel: afvoer wastafel',
+    uitleg: 'Sanitino noemt 50 tot 60 cm, het liefst 55. Dobbit noemt 52 cm. Gemeten vanaf de afgewerkte vloer.',
+    waarom: 'Zit de afvoer te hoog, dan loopt de sifon niet goed leeg.',
+    anders: 'water blijft staan en de afvoer raakt sneller verstopt.',
+    letop: 'Dit is een vuistregel, geen voorschrift. De bron zegt niet waar het getal vandaan komt. Kijk altijd in de tekening van jouw product.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'SAN', plek: 'onder wastafel' }, { soort: 'Praktijkadvies', bron: 'PMG', plek: 'onder lavabo' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hwtwaterv: {
+    maat: '55 tot 65 cm',
+    titel: 'Vuistregel: kranen wastafel',
+    uitleg: 'De hoekstopkranen onder de wastafel. Gemeten vanaf de afgewerkte vloer.',
+    waarom: 'De bron geeft geen reden bij deze maat.',
+    anders: 'sifon of kranen passen niet en je moet de wand weer openmaken.',
+    letop: 'Dit is een vuistregel, geen voorschrift. De bron zegt niet waar het getal vandaan komt. Kijk altijd in de tekening van jouw product.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'SAN', plek: 'onder wastafel' }, { soort: 'Praktijkadvies', bron: 'PMG', plek: 'onder lavabo' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hfonafvoer: {
+    maat: '45 tot 65 cm',
+    titel: 'Vuistregel: afvoer fontein',
+    uitleg: 'Toilet Direct noemt 45 tot 60 cm, gemeten op het midden van de buis. Dobbit noemt 65 cm. Gemeten vanaf de afgewerkte vloer.',
+    waarom: 'De hoogte hangt af van de sifon.',
+    anders: 'sifon of kranen passen niet en je moet de wand weer openmaken.',
+    letop: 'De bronnen verschillen. Dit is een vuistregel, geen voorschrift. De bron zegt niet waar het getal vandaan komt. Kijk altijd in de tekening van jouw product.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'TD', plek: 'tabel met maten' }, { soort: 'Praktijkadvies', bron: 'PMG', plek: 'onder handwasbakje' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hfonwater: {
+    maat: '55 tot 65 cm',
+    titel: 'Vuistregel: kraan fontein',
+    uitleg: 'Toilet Direct noemt 55 tot 65 cm. Dobbit noemt 65 cm. Gemeten vanaf de afgewerkte vloer.',
+    waarom: 'De hoogte hangt af van de sifon.',
+    anders: 'sifon of kranen passen niet en je moet de wand weer openmaken.',
+    letop: 'Dit is een vuistregel, geen voorschrift. De bron zegt niet waar het getal vandaan komt. Kijk altijd in de tekening van jouw product.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'TD', plek: 'tabel met maten' }, { soort: 'Praktijkadvies', bron: 'PMG', plek: 'onder handwasbakje' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hfonrand: {
+    maat: '85 tot 90 cm',
+    titel: 'Vuistregel: bovenkant fontein',
+    uitleg: 'Met kleine kinderen in huis wordt 80 cm genoemd. Gemeten vanaf de afgewerkte vloer.',
+    waarom: 'Op deze hoogte was je je handen zonder te bukken.',
+    anders: 'de fontein hangt te hoog of te laag.',
+    letop: 'Dit is een vuistregel, geen voorschrift. De bron zegt niet waar het getal vandaan komt. Kijk altijd in de tekening van jouw product.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'TD', plek: 'tabel met maten' }, { soort: 'Praktijkadvies', bron: 'PMG', plek: 'onder handwasbakje' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hwcafvoer: {
+    maat: '23 cm',
+    titel: 'Voorbeeld Geberit: afvoer op 23 cm',
+    uitleg: 'Hangende wc op een Duofix-frame van 112 cm hoog, gemeten op het midden van de afvoer. Gemeten vanaf de afgewerkte vloer.',
+    waarom: 'De bron geeft geen reden bij deze maat.',
+    anders: 'de pot past niet op het frame.',
+    letop: 'Dit staat in twee oudere handleidingen (2012 en 2013). Kijk altijd in de handleiding van jouw frame.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'GEB', plek: 'blz. 2' }, { soort: 'Voorschrift fabrikant', bron: 'GEB13', plek: 'blz. 3' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hwcrand: {
+    maat: '41 cm',
+    titel: 'Voorbeeld Geberit: bovenkant pot op 41 cm',
+    uitleg: 'Zonder bril. Geberit geeft ruimte van 40 tot 43 cm. Gemeten vanaf de afgewerkte vloer.',
+    waarom: 'De bron geeft geen reden bij deze maat.',
+    anders: 'de wc zit te hoog of te laag.',
+    letop: 'Dit staat in twee oudere handleidingen (2012 en 2013). Kijk altijd in de handleiding van jouw frame. Dobbit noemt ook 40 tot 43 cm.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'GEB', plek: 'blz. 2' }, { soort: 'Voorschrift fabrikant', bron: 'GEB13', plek: 'blz. 3' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hwcwater: {
+    maat: '80 tot 100 cm',
+    titel: 'Vuistregel: water voor het frame',
+    uitleg: 'De wateraansluiting in het frame van een hangende wc. Gemeten vanaf de afgewerkte vloer.',
+    waarom: 'De hoogte hangt af van het frame.',
+    anders: 'de waterleiding komt niet goed uit bij het reservoir.',
+    letop: 'Dit is een vuistregel, geen voorschrift. De bron zegt niet waar het getal vandaan komt. Kijk altijd in de tekening van jouw product.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'PMG', plek: 'onder hangtoilet' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hstaand: {
+    maat: '18 cm',
+    titel: 'Vuistregel: afvoer staande wc',
+    uitleg: 'Voor een wc met een afvoer naar achteren (PK). Gemeten van de vloer tot het midden van de buis.',
+    waarom: 'De uitgang van de pot moet precies op de buis passen.',
+    anders: 'de wc sluit niet goed aan en kan lekken.',
+    letop: 'Dit is een vuistregel, geen voorschrift. De bron zegt niet waar het getal vandaan komt. Kijk altijd in de tekening van jouw product.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'BE', plek: 'onder PK' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hstaandwater: {
+    maat: '20 tot 30 cm',
+    titel: 'Vuistregel: kraan staande wc',
+    uitleg: 'Koud water voor een staande wc. Gemeten vanaf de afgewerkte vloer.',
+    waarom: 'De bron geeft geen reden bij deze maat.',
+    anders: 'de slang naar het reservoir past niet.',
+    letop: 'Dit is een vuistregel, geen voorschrift. De bron zegt niet waar het getal vandaan komt. Kijk altijd in de tekening van jouw product.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'PMG', plek: 'onder staand toilet' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hdouche: {
+    maat: '115 cm',
+    titel: 'Vuistregel: douchekraan',
+    uitleg: 'De aansluitpunten in de muur, 15,3 cm uit elkaar. Gemeten vanaf de afgewerkte vloer.',
+    waarom: 'Zo kun je de kraan makkelijk bedienen.',
+    anders: 'de kraan zit te hoog of te laag.',
+    letop: 'Dit is een vuistregel, geen voorschrift. De bron zegt niet waar het getal vandaan komt. Kijk altijd in de tekening van jouw product.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'PMG', plek: 'onder douche' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hdouchekop: {
+    maat: '200 tot 220 cm',
+    titel: 'Vuistregel: vaste douchekop',
+    uitleg: 'Sanitino noemt 200 cm. Dobbit noemt ongeveer 220 cm. Gemeten vanaf de afgewerkte vloer.',
+    waarom: 'Je moet er makkelijk onder kunnen staan.',
+    anders: 'je stoot je hoofd.',
+    letop: 'De bronnen verschillen. Dit is een vuistregel, geen voorschrift. De bron zegt niet waar het getal vandaan komt. Kijk altijd in de tekening van jouw product.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'SAN', plek: 'onder douche' }, { soort: 'Praktijkadvies', bron: 'PMG', plek: 'onder douche' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hbad: {
+    maat: '15 cm',
+    titel: 'Vuistregel: badkraan aan de wand',
+    uitleg: 'De aansluitpunten zitten ongeveer 15 cm boven de rand van het bad en 15,3 cm uit elkaar. Meet vanaf de badrand, niet vanaf de vloer. Sanitino meet wel vanaf de vloer: 65 tot 95 cm.',
+    waarom: 'Baden verschillen in hoogte.',
+    anders: 'de kraan hangt te dicht op de rand of te hoog.',
+    letop: 'Dit is een vuistregel, geen voorschrift. De bron zegt niet waar het getal vandaan komt. Kijk altijd in de tekening van jouw product.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'PMG', plek: 'onder bad' }, { soort: 'Praktijkadvies', bron: 'SAN', plek: 'onder bad' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hkeukafvoer: {
+    maat: '55 cm',
+    titel: 'Voorbeeld Nuva: afvoer gootsteen',
+    uitleg: 'Uit een tekening voor een keuken met eiland. Gemeten vanaf de vloer.',
+    waarom: 'De bron geeft geen reden bij deze maat.',
+    anders: 'de sifon of de kast past niet.',
+    letop: 'Deze tekening hoort bij één nieuwbouwproject en is volgens Nuva niet bindend. Kijk altijd op de tekening van jouw keuken.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'NUV', plek: 'blz. 28' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hkeukwater: {
+    maat: '65 cm',
+    titel: 'Voorbeeld Nuva: water keukenkraan',
+    uitleg: 'Koud en warm water. Gemeten vanaf de vloer.',
+    waarom: 'De bron geeft geen reden bij deze maat.',
+    anders: 'je kunt niet goed bij de kranen.',
+    letop: 'Deze tekening hoort bij één nieuwbouwproject en is volgens Nuva niet bindend. Kijk altijd op de tekening van jouw keuken.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'NUV', plek: 'blz. 28' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hkeukv: {
+    maat: '45 tot 60 cm',
+    titel: 'Vuistregel: gootsteen',
+    uitleg: 'Dobbit noemt 45 tot 60 cm, voor afvoer en water. Sanitino noemt voor de afvoer 45 tot 50 cm, en lager bij een diepe spoelbak. Gemeten vanaf de afgewerkte vloer.',
+    waarom: 'Er moet ruimte zijn voor de sifon en voor afschot.',
+    anders: 'de sifon past niet of de buis krijgt te weinig afschot.',
+    letop: 'Dit is een vuistregel, geen voorschrift. De bron zegt niet waar het getal vandaan komt. Kijk altijd in de tekening van jouw product.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'PMG', plek: 'onder spoelbak' }, { soort: 'Praktijkadvies', bron: 'SANK', plek: 'eerste deel' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hvaatafvoer: {
+    maat: '45 cm',
+    titel: 'Voorbeeld Nuva: afvoer vaatwasser',
+    uitleg: 'Uit een tekening voor een keuken met eiland. Gemeten vanaf de vloer.',
+    waarom: 'De bron geeft geen reden bij deze maat.',
+    anders: 'de slang past niet goed.',
+    letop: 'Deze tekening hoort bij één nieuwbouwproject en is volgens Nuva niet bindend. Kijk altijd op de tekening van jouw keuken.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'NUV', plek: 'blz. 28' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hvaatwater: {
+    maat: '55 cm',
+    titel: 'Voorbeeld Nuva: water vaatwasser',
+    uitleg: 'Koud water. Gemeten vanaf de vloer. Zet de kraan niet achter de vaatwasser.',
+    waarom: 'Je moet erbij kunnen zonder het apparaat eruit te halen.',
+    anders: 'bij een lek kun je de kraan niet snel dichtdraaien.',
+    letop: 'Deze tekening hoort bij één nieuwbouwproject en is volgens Nuva niet bindend. Kijk altijd op de tekening van jouw keuken.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'NUV', plek: 'blz. 25 en 28' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hvaatv: {
+    maat: '40 tot 60 cm',
+    titel: 'Vuistregel: afvoer vaatwasser',
+    uitleg: 'Niet hoger dan de vaatwasser zelf. Gemeten vanaf de afgewerkte vloer.',
+    waarom: 'Dan pompt de machine het water makkelijk weg.',
+    anders: 'de pomp krijgt het water niet goed weg.',
+    letop: 'Dit is een vuistregel, geen voorschrift. De bron zegt niet waar het getal vandaan komt. Kijk altijd in de tekening van jouw product.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'PMG', plek: 'onder vaatwasser' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hwas: {
+    maat: '60 tot 100 cm',
+    titel: 'Voorbeeld Electrolux: afvoer wasmachine',
+    uitleg: 'De hoogte van de afvoerslang bij model EFI61X84G. De buis is vanbinnen minstens 38 mm en er moet lucht bij de slang kunnen.',
+    waarom: 'Electrolux geeft geen reden voor de hoogte. Volgens Sanitino loopt de machine te laag vanzelf leeg en krijgt de pomp het te hoog zwaar.',
+    anders: 'de machine stopt met een storing.',
+    letop: 'Dit geldt alleen voor dit product. Kijk altijd in de handleiding van jouw wasmachine. Dobbit noemt minstens 65 cm.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'ELX', plek: 'blz. 10' }, { soort: 'Praktijkadvies', bron: 'SAN', plek: 'onder wasmachine' }],
+    gecontroleerd: '2026-12-20'
+  },
+  hwasmax: {
+    maat: '100 cm',
+    titel: 'Voorbeeld Miele: hoogstens 100 cm',
+    uitleg: 'Zo hoog kan de pomp het water wegpompen. Voor hoger heeft Miele een andere pomp.',
+    waarom: 'De pomp kan het water niet hoger krijgen.',
+    anders: 'het water wordt niet goed weggepompt.',
+    letop: 'Dit geldt alleen voor dit product. Kijk altijd in de handleiding van jouw wasmachine.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'MIE', plek: 'blz. 26 en 27' }],
     gecontroleerd: '2026-12-20'
   }
 };

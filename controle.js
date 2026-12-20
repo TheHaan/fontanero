@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const lees = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
 const lessen = fs.readdirSync(path.join(__dirname, 'inhoud/lessen')).filter(f => f.endsWith('.js')).map(f => 'inhoud/lessen/' + f);
-const INHOUD = vm.runInNewContext([...['inhoud/bronnen.js', 'inhoud/regels.js', 'inhoud/kaartjes.js', 'inhoud/leerplan.js'], ...lessen].map(lees).join('\n') + '\nINHOUD');
+const INHOUD = vm.runInNewContext([...['inhoud/bronnen.js', 'inhoud/regels.js', 'inhoud/kaartjes.js', 'inhoud/leerplan.js', 'inhoud/naslag.js'], ...lessen].map(lees).join('\n') + '\nINHOUD');
 const SOORTEN = ['Wettelijke eis', 'Norm', 'Voorschrift fabrikant', 'Praktijkadvies'];
 const fouten = [];
 
@@ -41,6 +41,17 @@ for (const [id, k] of Object.entries(INHOUD.kaartjes)) {
   for (const v of ['beeld', 'vraag', 'antwoord', 'uitleg']) if (!k[v]) fouten.push(`kaartje ${id}: "${v}" ontbreekt`);
   if (!k.regels?.length) fouten.push(`kaartje ${id}: regel ontbreekt`);
   loop(k, 'kaartje ' + id, '');
+}
+
+// Naslag: elke maat staat in regels.js en elke vuistregel heeft een waarschuwing.
+const inNaslag = new Set();
+for (const [groep, g] of Object.entries(INHOUD.naslag)) for (const i of g.items) {
+  if (!i.titel || !i.beeld || !i.regels?.length) fouten.push(`naslag ${groep}: "${i.titel}" is niet compleet`);
+  for (const [naam, id] of i.regels) { inNaslag.add(id); if (!naam || !INHOUD.regels[id]) fouten.push(`naslag ${i.titel}: regel "${id}" bestaat niet`); }
+}
+for (const [id, r] of Object.entries(INHOUD.regels)) {
+  if (r.maat && !inNaslag.has(id) && !['drukgrens', 'wetbestaand'].includes(id)) fouten.push(`regel ${id}: maat staat niet in de naslag`);
+  if (/^(Vuistregel|Voorbeeld)/.test(r.titel) && !r.letop) fouten.push(`regel ${id}: waarschuwing ontbreekt`);
 }
 
 if (fouten.length) { console.error('Niet goed:\n- ' + fouten.join('\n- ')); process.exit(1); }

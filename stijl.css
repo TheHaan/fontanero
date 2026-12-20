@@ -126,3 +126,16 @@ button:focus-visible,a:focus-visible,.tikmaat:focus-visible{outline:3px solid #1
 .schakel{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;font-weight:600;text-align:left}.schakel span{flex:1}.schakel em{font-style:normal;color:var(--zacht)}
 .schakel i{position:relative;width:52px;height:32px;border-radius:16px;background:#8FA39A;transition:background .15s}.schakel i:after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s}
 .schakel[aria-checked=true] i{background:var(--hoofd)}.schakel[aria-checked=true] i:after{transform:translateX(20px)}
+
+/* naslag */
+.zoek{display:flex;align-items:center;gap:10px;height:54px;border-radius:16px;background:#F0F5F2;padding:0 6px 0 16px;color:var(--zacht)}.zoek:focus-within{outline:3px solid #1E78D6}.zoek>.icoon{flex:none;width:22px;height:22px}
+.zoek input{flex:1;min-width:0;height:100%;border:0;background:none;font:inherit;font-size:17px;color:var(--ink);outline:0;-webkit-appearance:none;appearance:none}.zoek input::placeholder{color:var(--zacht)}.zoek input::-webkit-search-cancel-button{display:none}
+[hidden]{display:none!important}
+.chips{display:flex;gap:8px;margin:12px 0 10px}.chips button{flex:1 1 auto;min-height:44px;padding:0 10px;border-radius:99px;background:#F0F5F2;font-size:14px;font-weight:600}.chips [aria-pressed=true]{background:var(--hoofd);color:#fff}
+.naslag .hint{font-size:14px;margin-bottom:4px}
+.vak{border-bottom:1px solid var(--lijn)}.vak:last-child{border:0}
+.toestel{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;width:100%;min-height:68px;padding:8px 0;text-align:left;line-height:1.25}
+.toestel b{font-size:17px;display:block}.toestel small{font-size:13px;color:var(--zacht)}.maat{font-size:20px;font-weight:700;text-align:right;line-height:1.15;max-width:128px}
+.uit{background:var(--licht);border-radius:16px;padding:12px 14px;margin-bottom:10px;font-size:15px}.uit p{margin-bottom:8px}
+.letop{background:#FFEFC4;border-radius:12px;padding:8px 12px;font-size:14.5px}
+.meer,.uit .onbekend{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;margin:0;border-top:1px solid #B9D8CA;text-align:left}.meer b{font-size:17px;text-align:right;color:var(--donker)}.onbekend b{font-size:13px;text-align:right;color:#6B3F00}

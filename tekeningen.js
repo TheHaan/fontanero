@@ -13,6 +13,13 @@ const TOESTEL = {
   wastafel: '<path d="M6 22h48l-5 13q-2 6-8 6H19q-6 0-8-6z"/><path d="M30 22V9h11v5" fill="none"/><path d="M30 41v6a5 5 0 0 0 10 0v-3h10" fill="none"/>',
   wastafelkaal: '<path d="M6 22h48l-5 13q-2 6-8 6H19q-6 0-8-6z"/><path d="M30 22V9h11v5" fill="none"/>',
   bad: '<path d="M4 26h52v6q0 18-15 18H19Q4 50 4 32z"/><path d="M15 50v5M45 50v5M46 26V13h-9v4" fill="none"/>',
+  douche: '<path d="M50 54V8H24v6" fill="none"/><path d="M14 18q1-6 10-6t10 6z"/><path d="M18 25l-2 8M24 25v10M30 25l2 8" fill="none"/><rect x="5" y="50" width="50" height="6" rx="2"/>',
+  wasmachine: '<rect x="9" y="5" width="42" height="50" rx="5"/><circle cx="30" cy="34" r="12"/><path d="M15 13h12M41 13h4" fill="none"/>',
+  vaatwasser: '<rect x="9" y="5" width="42" height="50" rx="3"/><path d="M9 17h42M22 11h16M17 45h26M20 45V29M27 45V29M34 45V29M41 45V29" fill="none"/>',
+  put: '<rect x="8" y="14" width="44" height="32" rx="4"/><path d="M17 22v16M26 22v16M35 22v16M44 22v16" fill="none"/>',
+  liggend: '<path d="M4 18L56 26V42L4 34z"/>',
+  staand: '<path d="M21 4h18v52H21z"/><path d="M39 22h16v12H39" />',
+  dak: '<path d="M25 30V6h12v24z"/><path d="M4 48L30 24 56 48" fill="none" stroke-width="5"/>',
   gootsteen: '<path d="M13 25v12q0 6 6 6h22q6 0 6-6V25"/><path d="M3 25h54" stroke-width="5"/><path d="M27 23V11q0-6 6-6t6 6v3" fill="none"/>'
 };
 const toestel = (naam, x, y, maat = 60, vul = '#fff', dikte = 2.6) =>
