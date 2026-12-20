@@ -13,12 +13,12 @@ INHOUD.naslag = {
     { titel: 'Vaatwasser', beeld: 'vaatwasser', woorden: 'keuken afwasmachine vaatwasmachine', regels: [['Toestelleiding', 'buis75'], ['Muurbuis, korte leiding', 'muur50'], ['Dunner mag bij maximaal', 'dunner'], ['Sifon', 'sifon40']] },
     { titel: 'Wasmachine', beeld: 'wasmachine', woorden: 'wasautomaat', regels: [['Toestelleiding', 'buis75'], ['Muurbuis, korte leiding', 'muur50'], ['Dunner mag bij maximaal', 'dunner'], ['Sifon', 'sifon40']] },
     { titel: 'Vloerput', beeld: 'put', woorden: 'doucheput schrobput putje', regels: [['Hangt af van de put', 'vloerput']] },
-    { titel: 'Verzamelleiding', beeld: 'liggend', woorden: 'meer toestellen basisafvoer berekenen', regels: [['Tel de toestellen op', 'verzameldik']] },
+    { titel: 'Verzamelleiding', beeld: 'liggend', woorden: 'meer toestellen basisafvoer berekenen', regels: [['Tel de toestellen op', 'verzameldik'], ['Samen tot 1', 'verz50'], ['Met bad of keuken, pvc', 'verz75'], ['Na een wc minimaal', 'verzwc'], ['Verderop dunner?', 'nooitdunner'], ['Verloopstuk', 'verloop']] },
     { titel: 'Standleiding', beeld: 'staand', woorden: 'ontspanningsleiding basisafvoer berekenen', regels: [['Tel de toestellen op', 'standdik'], ['Ontspanningsleiding', 'evendik']] }
   ] },
   Afschot: { uitleg: 'Hoe schuin en hoe lang mag een buis zijn?', items: [
     { titel: 'Afschot', beeld: 'liggend', woorden: 'verval helling schuin 1:100 1:50 1:200', regels: [['Gewoon', 'afschot'], ['Minimaal', 'afschotmin'], ['Maximaal', 'afschotmax']] },
-    { titel: 'Toestelleiding', beeld: 'wastafel', woorden: 'lengte lang muurbuis', regels: [['Maximale lengte', 'toestellengte'], ['Staand stuk', 'staandstuk']] },
+    { titel: 'Toestelleiding', beeld: 'wastafel', woorden: 'lengte lang muurbuis', regels: [['Maximale lengte', 'toestellengte'], ['Staand stuk', 'staandstuk'], ['Muurbuis', 'muurstuk'], ['Plat op de standleiding?', 'geenstaand']] },
     { titel: 'Lange leiding met een wc', beeld: 'wc', woorden: 'toilet lengte verzamelleiding', regels: [['Hangt af van het afschot', 'wclang']] },
     { titel: 'Lange leiding van een keuken', beeld: 'gootsteen', woorden: 'lengte keukenblok', regels: [['Maximale lengte', 'keukenlang']] }
   ] },

@@ -139,3 +139,7 @@ button:focus-visible,a:focus-visible,.tikmaat:focus-visible{outline:3px solid #1
 .uit{background:var(--licht);border-radius:16px;padding:12px 14px;margin-bottom:10px;font-size:15px}.uit p{margin-bottom:8px}
 .letop{background:#FFEFC4;border-radius:12px;padding:8px 12px;font-size:14.5px}
 .meer,.uit .onbekend{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;margin:0;border-top:1px solid #B9D8CA;text-align:left}.meer b{font-size:17px;text-align:right;color:var(--donker)}.onbekend b{font-size:13px;text-align:right;color:#6B3F00}
+
+/* schuifje in een les */
+#schuif{width:100%;height:44px;margin:0;accent-color:var(--hoofd);cursor:pointer;touch-action:pan-y}#schuif:focus-visible{outline:3px solid #1E78D6;outline-offset:2px;border-radius:12px}
+.schuifnaam{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--zacht);margin-bottom:6px}

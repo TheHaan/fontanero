@@ -89,6 +89,7 @@ const { INHOUD, TEKENING, zoekNaslag } = V.alles, svgs = [];
 const teken = b => { const [n, v] = b.split(':'); assert.ok(TEKENING[n], 'tekening ontbreekt: ' + b); svgs.push([b, TEKENING[n](v)]); };
 for (const l of Object.values(INHOUD.lessen)) for (const s of l.stappen) {
   if (s.soort === 'route') s.delen.forEach((_, i) => svgs.push(['route ' + i, TEKENING[s.beeld](i)]));
+  else if (s.soort === 'schuif') { assert.ok(s.standen.some(t => t.goed)); s.standen.forEach(t => teken(t.beeld)); }
   else for (const b of [s.beeld, s.zonder?.beeld, s.met?.beeld]) if (b) teken(b);
   if (s.soort === 'zoekfout') for (const k of s.keuzes) assert.ok(svgs.at(-1)[1].includes(`data-keuze="${k.letter}"`));
 }

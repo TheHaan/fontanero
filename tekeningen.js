@@ -70,12 +70,12 @@ const TEKENING = {
   // Het huis. ligt: wat de klare lessen hebben toegevoegd. volgende: waar het bolletje klopt. feest: wat er net bij kwam.
   huis({ ligt = [], volgende = '', les = '', feest = '' } = {}) {
     const heeft = d => ligt.includes(d);
-    const PLEK = { buizen: [204, 300], sifon: [168, 222], ontluchting: [204, 92], beluchter: [133, 192], dakdoorvoer: [204, 14] };
+    const PLEK = { buizen: [204, 300], sifon: [168, 222], ontluchting: [204, 92], beluchter: [133, 192], dakdoorvoer: [204, 14], afschot: [150, 242], aansluitpunten: [266, 338], badafvoer: [124, 226], verzamelleiding: [176, 243] };
     const nieuw = (d, inhoud) => heeft(d) ? `<g class="${feest === d ? 'feest' : ''}"><g class="erbij">${inhoud}</g></g>` : '';
     const stippel = (d, b) => lijn(d, AFVOER, b, 'stroke-dasharray="9 6"');
     const pijp = klas => `<g class="${klas}"><path class="groei" pathLength="1" d="M204.500 190V14" fill="none" stroke="${AFVOERRAND}" stroke-width="15"/><path class="groei" pathLength="1" d="M204.500 190V14" fill="none" stroke="${AFVOER}" stroke-width="11"/></g>`;
     const badge = (d, binnen, extra = '') => `<g transform="translate(${PLEK[d].join(' ')})" ${extra}><circle r="38" fill="transparent"/><g class="${feest ? 'plop' : 'klop'}"><circle r="25" fill="${GROEN}" stroke="#fff" stroke-width="4"/><path d="${binnen}" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
-    const erin = [['buizen', 'de route van de buizen'], ['sifon', 'een sifon onder de wastafel'], ['ontluchting', 'de pijp door het dak'], ['beluchter', 'een extra beluchter'], ['dakdoorvoer', 'een dakdoorvoer met kap']].filter(([d]) => heeft(d)).map(([, t]) => t);
+    const erin = [['buizen', 'de route van de buizen'], ['sifon', 'een sifon onder de wastafel'], ['ontluchting', 'de pijp door het dak'], ['beluchter', 'een extra beluchter'], ['dakdoorvoer', 'een dakdoorvoer met kap'], ['afschot', 'een liggende afvoer met afschot'], ['aansluitpunten', 'de aansluitpunten'], ['badafvoer', 'de afvoer van het bad'], ['verzamelleiding', 'de verzamelleiding']].filter(([d]) => heeft(d)).map(([, t]) => t);
     return `<svg class="huis" viewBox="0 -34 390 490" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Huis in doorsnede. ${erin.length ? 'Erin ligt: ' + erin.join(', ') + '.' : 'Er liggen nog geen buizen in.'}">
       <circle cx="345" cy="62" r="22" fill="#FFD76A"/>
       <path d="M-800 372H1200V900H-800z" fill="#E9DFCB"/><path d="M-800 372H1200" stroke="#4FA36F" stroke-width="7"/>
@@ -89,8 +89,10 @@ const TEKENING = {
       ${heeft('ontluchting') ? pijp(feest === 'ontluchting' ? 'feest' : '') : ''}
       ${nieuw('dakdoorvoer', `<path d="M184 54L228 54L222 40H190z" fill="#B9CDC4" stroke="${INKT}" stroke-width="3" stroke-linejoin="round"/>${heeft('ontluchting') ? lijn('M204.500 44V14', AFVOER, 11) : stippel('M204.500 40V14', 6)}${KAP(204.5, 14, 16)}`)}
       ${nieuw('beluchter', `${lijn('M133 241V210', AFVOERRAND, 9)}${lijn('M133 241V210', AFVOER, 6)}<g transform="translate(133 210) scale(.62)">${BELUCHTER(0, 0)}</g>`)}
+      ${nieuw('afschot', buis('M110 240L204 244', 5))}${nieuw('verzamelleiding', `${buis('M150 241.500L204 244', 8)}${lijn('M186 224V242', AFVOERRAND, 8)}${lijn('M186 224V242', AFVOER, 5)}`)}
       ${toestel('bad', 62, 187, 62)}${toestel('wastafelkaal', 142, 174, 52)}${toestel('wc', 136, 304, 62)}${toestel('gootsteen', 236, 298, 62)}
       ${nieuw('sifon', lijn('M168 209V216a5 5 0 0 0 10 0V213H186V224', AFVOERRAND, 8) + lijn('M168 209V216a5 5 0 0 0 10 0V213H186V224', AFVOER, 4.5) + lijn('M168 214V216a5 5 0 0 0 10 0V214', WATER, 4.5))}
+      ${nieuw('badafvoer', lijn('M124 218V236q0 5 6 5', AFVOERRAND, 8) + lijn('M124 218V236q0 5 6 5', AFVOER, 5))}${nieuw('aansluitpunten', [[186, 228], [124, 240], [266, 338], [194, 346]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5.500" fill="#fff" stroke="${GROEN}" stroke-width="3.500"/>`).join(''))}
       <g font-weight="600" fill="${INKT}">${tekst(66, 164, 'Badkamer')}${tekst(224, 236, 'Slaapkamer', 14, 'fill="#587067"')}${tekst(66, 278, 'Toilet')}${tekst(224, 278, 'Keuken')}${heeft('buizen') ? tekst(20, 424, 'Naar het riool in de straat', 13) : ''}${heeft('buizen') || heeft('ontluchting') ? tekst(236, 133, 'Ontluchting', 14, `fill="${GROEN}"`) : ''}</g>
       ${volgende && !feest ? badge(volgende, 'M0 11V-10M-8-2 0-10 8-2', `data-doe="start" data-les="${les}" class="tikhuis"`) : ''}
       ${feest ? `<g class="feest">${badge(feest, 'M-11 1l8 8 14-16')}<g class="plop"><circle cx="70" cy="52" r="6" fill="#FFD76A"/><circle cx="118" cy="18" r="5" fill="${GROEN}"/><path d="M34 88l12 6M96 66l10-8M276 18l12 5" stroke="${AFVOER}" stroke-width="6" stroke-linecap="round"/><circle cx="290" cy="52" r="5" fill="#9FD3BA"/></g></g>` : ''}</svg>`;
@@ -250,5 +252,99 @@ const TEKENING = {
       <rect x="173" y="146" width="14" height="46" fill="#9CCFE6" stroke="${INKT}" stroke-width="3"/>${streep('M16 214V184H60M30 184V214M46 184V214M60 184V214', 3)}${naam(22, 244, 'Dakterras')}${naam(194, 174, 'Raam')}
       ${buis('M262 296V168L304 140V36', 12)}${KAP(304, 36, 16)}${lijn('M262 226H366', AFVOER, 10, 'stroke-dasharray="9 6"')}${lijn('M262 270H130V176', AFVOER, 10, 'stroke-dasharray="9 6"')}${KAP(130, 176, 16)}
       ${bol(130, 140, 'A')}${bol(366, 200, 'B')}${bol(344, 46, 'C')}</svg>`;
+  },
+
+  /* ---------- les 6 ---------- */
+  // Buis van dichtbij, van 0 (vlak) tot 4 (te steil). Schuiner getekend dan in het echt.
+  afschot(v) {
+    const n = +v, zak = [0, 16, 32, 58, 112][n], y = 92, d = h => `M-20 ${y + h}L378 ${y + h + zak}`, op = x => y + zak * (x + 20) / 398;
+    return `<svg viewBox="0 0 358 250" role="img" aria-label="${['Vlakke buis: vuil blijft liggen', 'Buis met het minimale afschot: water en vuil stromen', 'Buis met gewoon afschot: water en vuil stromen', 'Buis met het maximale afschot: water en vuil stromen', 'Te steile buis: het water vult de hele buis'][n]}"><rect width="358" height="250" fill="#EEF7F2"/>
+      ${lijn(d(0), AFVOERRAND, 76)}${lijn(d(0), BINNEN, 68)}${n === 4 ? lijn(d(0), WATER, 68) : lijn(d(17), WATER, 34)}
+      ${(n ? [90, 190, 290] : [120, 146, 170, 198]).map(x => `<circle cx="${x}" cy="${op(x) + 25}" r="9" fill="#8A6A3B" stroke="${INKT}" stroke-width="2"/>`).join('')}
+      ${n ? `<g transform="translate(0 ${n === 4 ? 0 : 6})">${[130, 230].map(x => pijl(`M${x} ${op(x)}L${x + 30} ${op(x + 30)}M${x + 20} ${op(x + 20) - 9}L${x + 30} ${op(x + 30)}L${x + 18} ${op(x + 18) + 9}`)).join('')}</g>` : ''}
+      ${naam(16, 34, ['Vuil blijft liggen', 'Lucht boven het water', 'Lucht boven het water', 'Lucht boven het water', 'Geen plaats voor lucht'][n], 16)}</svg>`;
+  },
+  steil() {
+    return `<svg viewBox="0 0 350 300" role="img" aria-label="Wc met een heel steile afvoer onder de vloer"><rect width="350" height="300" fill="#CDEEDD"/><rect y="112" width="350" height="188" fill="#F3F6F4"/><path d="M0 284H350V300H0z" fill="#E9DFCB"/>${buis('M82 96V142L322 262', 20)}<path d="M0 108H350" stroke="${INKT}" stroke-width="10"/>${buis('M322 0V300', 24)}${toestel('wc', 38, 30, 74)}${naam(24, 224, 'Extra schuin', 16)}${streep('M130 212L170 192')}</svg>`;
+  },
+  kiesafschot() {
+    return `<svg viewBox="0 0 390 290" role="img" aria-label="Een buis van vier meter met drie mogelijke uiteinden: A bijna vlak, B een beetje lager, C veel lager"><rect width="390" height="290" fill="#EEF7F2"/><path d="M0 34H390" stroke="${INKT}" stroke-width="8"/>${naam(14, 22, 'Vloer')}
+      ${streep('M40 62H310M40 56v12M310 56v12')}${naam(136, 54, 'vier meter', 15)}<path d="M40 100H310" stroke="${INKT}" stroke-width="2" stroke-dasharray="5 6"/>
+      ${lijn('M40 100L310 236', AFVOER, 12, 'opacity=".6"')}${lijn('M40 100L310 148', AFVOER, 12, 'opacity=".6"')}${lijn('M40 100L310 104', AFVOER, 12, 'opacity=".6"')}<circle cx="40" cy="100" r="11" fill="${AFVOER}" stroke="${AFVOERRAND}" stroke-width="3"/>
+      ${bol(344, 100, 'A')}${bol(344, 154, 'B')}${bol(344, 240, 'C')}${naam(16, 272, 'Niet op schaal getekend', 13)}</svg>`;
+  },
+
+  /* ---------- les 7 ---------- */
+  // Toestellen met de buis van voren gezien, op verhouding.
+  maatbuis(n) {
+    const rond = (x, id) => { const r = parseInt(INHOUD.regels[id].maat) * .62; return `<circle cx="${x}" cy="198" r="${r}" fill="${BINNEN}" stroke="${AFVOERRAND}" stroke-width="9"/><circle cx="${x}" cy="198" r="${r}" fill="none" stroke="${AFVOER}" stroke-width="5"/>${naam(x, 204, INHOUD.regels[id].maat, r < 40 ? 14 : 17, 'text-anchor="middle"')}`; };
+    const rij = [['wastafel', 'douche'], ['gootsteen', 'bad', 'wasmachine'], ['wc']][n], b = 358 / rij.length;
+    return `<svg viewBox="0 0 358 290" role="img" aria-label="${['Wastafel en inloopdouche met een dunne buis', 'Gootsteen, bad en wasmachine met een dikkere buis', 'Wc met de twee dikste buizen'][n]}"><rect width="358" height="290" fill="#EEF7F2"/>${rij.map((t, i) => toestel(t, b * (i + .5) - 38, 18, 76)).join('')}${[rond(179, 'buis50'), rond(179, 'buis75'), rond(96, 'wc90') + rond(252, 'wc110')][n]}</svg>`;
+  },
+  buismaten() {
+    const vak = (regel, x, y) => tikmaat(regel, x, y, 100, naam(x + 50, y + 30, INHOUD.regels[regel].maat, 18, 'text-anchor="middle"'));
+    return `<svg viewBox="0 0 358 336" role="group" aria-label="Toestellen met de dikte van hun afvoer"><rect width="358" height="336" fill="#EEF7F2"/><path d="M0 190H358M119 0V190M239 0V190" stroke="#BCD3C8" stroke-width="2"/>
+      ${toestel('wastafel', 24, 14, 70)}${toestel('gootsteen', 144, 14, 70)}${toestel('bad', 264, 14, 70)}${naam(60, 110, 'Wastafel', 14, 'text-anchor="middle"')}${naam(179, 110, 'Keuken', 14, 'text-anchor="middle"')}${naam(299, 110, 'Bad', 14, 'text-anchor="middle"')}
+      ${vak('buis50', 10, 128)}${vak('buis75', 129, 128)}${vak('buis75', 249, 128)}${toestel('wc', 16, 220, 86)}${naam(132, 222, '6 tot 7 liter')}${naam(246, 222, '7 liter of meer')}${vak('wc90', 128, 236)}${vak('wc110', 244, 236)}${naam(128, 312, 'Water per spoeling', 13)}</svg>`;
+  },
+  wcoud() {
+    return `<svg viewBox="0 0 350 300" role="img" aria-label="Nieuwe wc met een afvoer onder de vloer naar de standleiding"><rect width="350" height="300" fill="#CDEEDD"/><rect y="178" width="350" height="122" fill="#F3F6F4"/>${buis('M110 160V222L300 230', 26)}<path d="M0 174H350" stroke="${INKT}" stroke-width="10"/>${buis('M300 0V300', 30)}${toestel('wc', 50, 72, 100)}${naam(150, 270, 'Afvoer ' + INHOUD.regels.wc90.maat, 17)}${naam(172, 116, 'Spoelt met', 15)}${naam(172, 136, 'zes liter', 15)}</svg>`;
+  },
+  keurbuis() {
+    const rij = (y, t, dik, regel, l) => `${buis(`M66 ${y + 30}V${y + 62}L330 ${y + 68}`, dik)}<path d="M0 ${y + 88}H312" stroke="${INKT}" stroke-width="4"/>${toestel(t, 34, y - 12, 62)}${naam(120, y + 42, INHOUD.regels[regel].maat, 17)}${bol(246, y + 30, l)}`;
+    return `<svg viewBox="0 0 390 310" role="img" aria-label="A: wastafel op een dunne buis. B: douchebak op een dunne buis. C: wc op een dikke buis"><rect width="390" height="310" fill="#EEF7F2"/>${rij(16, 'wastafelkaal', 9, 'buis50', 'A')}${rij(116, 'douche', 9, 'buis50', 'B')}${rij(214, 'wc', 20, 'wc110', 'C')}${buis('M338 0V310', 22)}</svg>`;
+  },
+
+  /* ---------- les 8 ---------- */
+  // Wastafel met een staand stuk. vorm: 'lang' of 'kort'.
+  zelfzuig(vorm) {
+    const lang = vorm === 'lang', onder = lang ? 286 : 186, sifon = 'M72 52V116a18 18 0 0 0 36 0V108a14 14 0 0 1 14-14H168';
+    return `<svg viewBox="0 0 358 326" role="img" aria-label="${lang ? 'Lang staand stuk vol water, de sifon is bijna leeg' : 'Kort staand stuk, de sifon blijft vol'}"><rect width="358" height="326" fill="#EEF7F2"/>
+      ${hol('M322 0V326', 34)}${hol(`${sifon}V${onder}L324 ${onder + 8}`, 20)}${lijn('M308 ' + (onder + 7.5) + 'H330', BINNEN, 20)}<clipPath id="zz"><rect y="${lang ? 124 : 104}" width="140" height="60"/></clipPath>${lijn('M72 90V116a18 18 0 0 0 36 0V96', WATER, 20, 'clip-path="url(#zz)"')}
+      ${lang ? lijn(`M168 108V${onder}L262 ${onder + 5}`, WATER, 20) + pijl('M168 150V236M158 224l10 13 10-13') : lijn(`M168 ${onder + 4}L306 ${onder + 11}`, WATER, 9)}
+      <path d="M20 22H124L114 44q-4 9-14 9H44q-10 0-14-9z" fill="#fff" stroke="${INKT}" stroke-width="3" stroke-linejoin="round"/><path d="M72 22V5H90V12" fill="none" stroke="${INKT}" stroke-width="3"/>
+      ${lang ? naam(16, 172, 'Sifon bijna', 15) + naam(16, 191, 'leeg', 15) + naam(190, 190, 'Water zuigt', 15) + naam(190, 209, 'de sifon leeg', 15) : naam(16, 172, 'Sifon blijft', 15) + naam(16, 191, 'vol', 15) + naam(188, 140, 'Kort staand', 15) + naam(188, 159, 'stuk', 15)}</svg>`;
+  },
+  toestelmaten() {
+    const M = id => INHOUD.regels[id].maat;
+    return `<svg viewBox="0 0 358 350" role="group" aria-label="Wastafel met toestelleiding en de maximale maten"><rect width="358" height="350" fill="#EEF7F2"/>${hol('M332 0V350', 30)}${hol('M62 62V128a16 16 0 0 0 32 0V120a14 14 0 0 1 14-14H168V246L334 252', 18)}${lijn('M320 251.500H340', BINNEN, 18)}<clipPath id="tm"><rect y="115" width="130" height="60"/></clipPath>${lijn('M62 100V128a16 16 0 0 0 32 0V108', WATER, 18, 'clip-path="url(#tm)"')}
+      <path d="M14 32H110L100 54q-4 8-13 8H37q-9 0-13-8z" fill="#fff" stroke="${INKT}" stroke-width="3" stroke-linejoin="round"/><path d="M62 32V14H80V22" fill="none" stroke="${INKT}" stroke-width="3"/>
+      ${streep('M100 84H168M100 78v12M168 78v12')}${tikmaat('muurstuk', 120, 28, 122, naam(130, 46, 'Muurbuis max.', 13) + naam(130, 66, M('muurstuk'), 18))}
+      ${streep('M190 106V246M184 106h12M184 238h12')}${tikmaat('staandstuk', 202, 146, 108, naam(212, 164, 'Staand max.', 13) + naam(212, 184, M('staandstuk'), 18))}
+      ${streep('M62 168V290H314V268')}${tikmaat('toestellengte', 92, 290, 190, naam(102, 308, 'Alles samen maximaal', 13) + naam(102, 328, M('toestellengte'), 18))}</svg>`;
+  },
+  verwastafel() {
+    return `<svg viewBox="0 0 350 300" role="img" aria-label="Wastafel met een lange leiding naar de standleiding. Een stippellijn toont waar de toestelleiding ophoudt"><rect width="350" height="300" fill="#CDEEDD"/><rect y="154" width="350" height="146" fill="#F3F6F4"/>${buis('M62 110V192L316 202', 14)}<path d="M0 150H350" stroke="${INKT}" stroke-width="9"/>${buis('M316 0V300', 24)}${toestel('wastafelkaal', 22, 60, 80)}
+      <path d="M208 166V262" stroke="${INKT}" stroke-width="3" stroke-dasharray="7 6"/>${naam(66, 232, 'Toestelleiding', 15)}${naam(66, 252, 'tot ' + INHOUD.regels.toestellengte.maat, 15)}${naam(218, 232, 'De rest', 15)}</svg>`;
+  },
+  kiestoestel() {
+    const een = (x, d, l, t) => `${hol(`M${x + 112} 0V262`, 18)}${hol(`M${x + 34} 62V80a9 9 0 0 0 18 0V78a8 8 0 0 1 8-8${d}`, 8)}<path d="M${x + 8} 44H${x + 60}L${x + 54} 56q-2 6-8 6H${x + 22}q-6 0-8-6z" fill="#fff" stroke="${INKT}" stroke-width="2.500" stroke-linejoin="round"/>${naam(x + 60, 24, t, 13, 'text-anchor="middle"')}${bol(x + 52, 282, l)}`;
+    return `<svg viewBox="0 0 390 310" role="img" aria-label="Drie wastafels op een standleiding. A: plat aangesloten. B: met een kort staand stuk. C: met een heel lang staand stuk"><rect width="390" height="310" fill="#EEF7F2"/>${een(0, 'H112', 'A', 'Plat')}${een(130, 'H204V118L242 120', 'B', 'Kort')}${een(260, 'H334V234L372 236', 'C', 'Lang')}<path d="M130 0V262M260 0V262" stroke="#BCD3C8" stroke-width="2"/></svg>`;
+  },
+
+  /* ---------- les 9 ---------- */
+  // Steeds een toestel erbij op dezelfde buis. n is 0, 1 of 2.
+  optel(n) {
+    const rij = [[['wastafel', 40], ['douche', 150]], [['wastafel', 14], ['douche', 104], ['bad', 194]], [['wc', 14], ['bad', 104], ['wastafel', 194]]][n];
+    const val = rij.map(([t, x]) => `M${x + 34} 140V206`), maat = (x, id) => naam(x, 258, INHOUD.regels[id].maat, 18);
+    return `<svg viewBox="0 0 358 290" role="img" aria-label="${['Wastafel en douche samen op een dunne buis', 'Na het bad wordt de buis dikker', 'De wc staat vooraan en de hele buis is dik'][n]}"><rect width="358" height="290" fill="#EEF7F2"/><rect y="156" width="358" height="134" fill="#F3F6F4"/>
+      ${n === 0 ? buis(val[1], 10) + buis('M74 140V206L322 214', 10) + maat(200, 'verz50') : n === 1 ? buis(val[1], 10) + buis(val[2], 17) + buis('M48 140V203L236 209', 10) + buis('M224 211L322 215', 17) + maat(112, 'verz50') + maat(244, 'verz75') : buis(val[1], 17) + buis(val[2], 10) + buis('M48 140V204L322 214', 21) + maat(150, 'verzwc')}
+      <path d="M0 152H358" stroke="${INKT}" stroke-width="8"/>${rij.map(([t, x]) => toestel(t, x, 78, 70)).join('')}${buis('M328 0V290', 24)}${pijl('M80 276H110M101 268l10 8-10 8')}${naam(16, 281, 'Water', 14)}</svg>`;
+  },
+  // Van een dunne naar een dikke buis. vorm: 'midden' of 'boven'.
+  verloop(vorm) {
+    const boven = vorm === 'boven', y = boven ? 70 : 100;
+    return `<svg viewBox="0 0 358 260" role="img" aria-label="${boven ? 'De bovenkanten liggen gelijk, het water blijft in de dikke buis' : 'De middens liggen gelijk, het water stroomt terug in de dunne buis'}"><rect width="358" height="260" fill="#EEF7F2"/>
+      <path d="M-10 ${y}H150L184 70H370V190H184L150 ${y + 60}H-10z" fill="${BINNEN}"/><clipPath id="vl"><path d="M-10 ${y}H150L184 70H370V190H184L150 ${y + 60}H-10z"/></clipPath><path d="${boven ? 'M-10 112H150Q170 114 182 142H370V200H-10z' : 'M-10 138H370V200H-10z'}" fill="${WATER}" clip-path="url(#vl)"/>
+      <path d="M-10 ${y}H150L184 70H370M-10 ${y + 60}H150L184 190H370" fill="none" stroke="${AFVOERRAND}" stroke-width="7" stroke-linejoin="round"/>
+      ${boven ? `<path d="M0 54H358" stroke="${GROEN}" stroke-width="3" stroke-dasharray="8 6"/>${naam(16, 40, 'Bovenkant op één lijn', 16)}${pijl('M70 92H210M198 82l13 10-13 10')}${naam(228, 98, 'Lucht', 16)}` : `${naam(16, 40, 'Midden op één lijn', 16)}${pijl('M120 149H50M62 139l-13 10 13 10', INKT)}${naam(16, 214, 'Stroomt terug', 16)}`}</svg>`;
+  },
+  keukenblok() {
+    return `<svg viewBox="0 0 350 300" role="img" aria-label="Gootsteen en vaatwasser samen op één buis naar de standleiding"><rect width="350" height="300" fill="#FFEFC4"/><rect y="184" width="350" height="116" fill="#F3F6F4"/>${buis('M186 160V226', 18)}${buis('M70 130V220L316 230', 18)}<path d="M0 180H350" stroke="${INKT}" stroke-width="9"/><rect x="22" y="92" width="98" height="84" fill="#fff" stroke="${INKT}" stroke-width="3"/>${toestel('gootsteen', 26, 52, 88)}${toestel('vaatwasser', 130, 72, 108)}${buis('M316 0V300', 24)}${naam(130, 272, INHOUD.regels.verz75.maat, 18)}</svg>`;
+  },
+  keurverzamel() {
+    const M = id => INHOUD.regels[id].maat;
+    return `<svg viewBox="0 0 390 290" role="img" aria-label="Wc, bad en wastafel op één buis. A is het stuk na de wc, B het stuk na het bad, C het stuk na de wastafel"><rect width="390" height="290" fill="#EEF7F2"/><rect y="126" width="390" height="164" fill="#F3F6F4"/>${buis('M146 110V180', 17)}${buis('M246 110V184', 10)}${buis('M256 187L356 191', 13)}${buis('M44 110V176L258 186', 21)}<path d="M0 122H390" stroke="${INKT}" stroke-width="8"/>${toestel('wc', 12, 50, 68)}${toestel('bad', 112, 50, 68)}${toestel('wastafel', 212, 50, 68)}${buis('M358 0V290', 24)}
+      ${naam(94, 222, M('verzwc'), 15, 'text-anchor="middle"')}${naam(200, 222, M('verzwc'), 15, 'text-anchor="middle"')}${naam(298, 222, M('verz75'), 15, 'text-anchor="middle"')}${bol(94, 254, 'A')}${bol(200, 254, 'B')}${bol(298, 254, 'C')}</svg>`;
   }
 };

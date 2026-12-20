@@ -741,5 +741,75 @@ INHOUD.regels = {
     letop: 'Dit geldt alleen voor dit product. Kijk altijd in de handleiding van jouw wasmachine.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'MIE', plek: 'blz. 26 en 27' }],
     gecontroleerd: '2026-12-20'
+  },
+  basisafvoer: {
+    titel: 'Elk toestel heeft een getal',
+    uitleg: 'Dat getal heet de basisafvoer: hoeveel liter per seconde een toestel maximaal moet kunnen lozen. Een wastafel is 0,5, een gootsteen 0,75 en een bad 1.',
+    waarom: 'Uit dit getal volgt hoe dik de buis moet zijn.',
+    anders: 'je kiest een te dunne buis.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 11, 13 en 14' }],
+    gecontroleerd: '2026-12-20'
+  },
+  verz50: {
+    maat: '50 mm',
+    titel: 'Samen tot 1: 50 mm',
+    uitleg: 'Bijvoorbeeld een wastafel (0,5) en een inloopdouche (0,5) op één verzamelleiding.',
+    waarom: 'Boven het water moet lucht vrij kunnen stromen.',
+    anders: 'de buis loopt vol en zuigt sifons leeg.',
+    letop: 'De optelgrens is zelf uitgerekend met de formule en tabel van Wavin, voor een woning en 1 cm afschot per meter. Bij minder afschot of veel bochten is een dikkere buis nodig.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 13, 14 en 46' }],
+    gecontroleerd: '2026-12-20'
+  },
+  verz75: {
+    maat: '75 mm',
+    titel: 'Met een bad of keuken: 75 mm',
+    uitleg: 'Samen tot 2,5 geeft de tabel 63 mm. Maar de toestelleiding van een bad, douchebak, gootsteen of machine is in pvc al 75 mm, en een afvoer wordt nooit dunner. Dus 75 mm. Dat is genoeg tot samen 7,8, zolang er geen wc op zit.',
+    waarom: 'Boven het water moet lucht vrij kunnen stromen.',
+    anders: 'de buis loopt vol en zuigt sifons leeg.',
+    letop: 'De optelgrens is zelf uitgerekend met de formule en tabel van Wavin, voor een woning en 1 cm afschot per meter. Bij minder afschot of veel bochten is een dikkere buis nodig.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 6, 13, 14 en 46' }],
+    gecontroleerd: '2026-12-20'
+  },
+  verzwc: {
+    maat: '90 mm',
+    titel: 'Na een wc: minimaal 90 mm',
+    uitleg: 'Ook als je met optellen op een dunnere buis uitkomt. Is de afvoer van de wc zelf 110 mm? Dan blijft de buis erna ook 110 mm.',
+    waarom: 'Een wc loost in korte tijd veel water met vuil. Dat moet in één keer door de liggende buis.',
+    anders: 'vuil blijft liggen en de buis raakt verstopt.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 6, 12 en 46' }],
+    gecontroleerd: '2026-12-20'
+  },
+  nooitdunner: {
+    titel: 'Nooit dunner',
+    uitleg: 'Een afvoer wordt in de richting van het water nooit dunner.',
+    waarom: 'Vernauwingen zijn volgens Wavin niet toegestaan. Een reden staat er niet bij.',
+    anders: 'vuil kan blijven hangen en de buis raakt verstopt.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 6' }],
+    gecontroleerd: '2026-12-20'
+  },
+  verloop: {
+    titel: 'Bovenkant gelijk',
+    uitleg: 'Wordt een liggende buis dikker, gebruik dan een excentrisch verloopstuk. De bovenkant van beide buizen ligt op één hoogte.',
+    waarom: 'Zo kan lucht blijven stromen en stroomt vuil niet terug.',
+    anders: 'de lucht kan er niet goed langs en vuil stroomt terug in de dunne buis.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 6, 12 en 15' }],
+    gecontroleerd: '2026-12-20'
+  },
+  geenstaand: {
+    titel: 'Niet plat op de standleiding',
+    uitleg: 'Sluit een toestel niet zonder staand stuk op de standleiding aan. Wavin raadt dat af.',
+    waarom: 'Vuil uit de standleiding kan de liggende leiding en de sifon in komen.',
+    anders: 'je leiding en sifon vervuilen.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 11 en 12' }],
+    gecontroleerd: '2026-12-20'
+  },
+  muurstuk: {
+    maat: '0,5 m',
+    titel: 'Muurbuis: maximaal 0,5 m',
+    uitleg: 'Het liggende stuk vanaf de sifon, tot aan het staande stuk.',
+    waarom: 'Een dunne of lange volle buis kan zijn eigen sifon leegzuigen.',
+    anders: 'je sifon raakt leeg en het kan gaan stinken.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 11, 12 en 13' }],
+    gecontroleerd: '2026-12-20'
   }
 };

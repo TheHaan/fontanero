@@ -176,6 +176,15 @@ const STAP = {
     lesscherm(s, `${kop(d.titel)}<div class="beeld">${TEKENING[s.beeld](n)}</div><p>${d.tekst}</p>${bronlabels(d.regel)}`, knop(laatste ? 'verder' : 'volgdeel', laatste ? 'Verder' : s.knop));
   },
 
+  // Een schuifje. Tijdens het schuiven verandert alleen het deel eromheen, zodat je vinger het schuifje vasthoudt.
+  schuif(s) {
+    lesscherm(s, `${kop(s.standen[0].titel)}<div class="beeld" id="schuifbeeld"></div>
+      <input type="range" id="schuif" min="0" max="${s.standen.length - 1}" step="1" value="0" aria-label="${s.uitleg}">
+      <div class="schuifnaam" aria-hidden="true"><span>${s.links}</span><span>${s.rechts}</span></div><p class="hint">${s.uitleg}</p><div id="schuiftekst" aria-live="polite"></div><p class="kleintjes">${s.klein}</p>`,
+      '<button class="cta" data-doe="verder" disabled>Verder</button>');
+    zetSchuif(0);
+  },
+
   vergelijk(s, met) {
     const t = met ? s.met : s.zonder;
     lesscherm(s, `${kop(t.titel)}<div class="beeld">${beeld(t.beeld)}</div>
@@ -191,7 +200,7 @@ const STAP = {
 
   waarom(s) {
     lesscherm(s, kop(s.titel) + s.blokken.map(b => { const r = INHOUD.regels[b.regel];
-      return blok(b.kop || r.titel, r.waarom, b.regel, `<p class="mis"><b>Anders:</b> ${r.anders}</p>`); }).join('') + (s.klein ? `<p class="kleintjes">${s.klein}</p>` : ''), knop('verder', 'Verder'));
+      return blok(b.kop || r.titel, r.waarom, b.regel, `<p class="mis"><b>Anders:</b> ${r.anders}</p>`); }).join('') + (s.klein ? `<p class="kleintjes">${vul(s.klein)}</p>` : ''), knop('verder', 'Verder'));
   },
 
   wet(s) {
@@ -201,20 +210,20 @@ const STAP = {
 
   magdit(s, keuze) {
     if (keuze === undefined) {
-      lesscherm(s, `${kop('Mag dit?', 'reus')}<div class="situatie">${beeld(s.beeld)}<div><p class="vet">${s.situatie}</p><p>${s.woord || ''}</p></div></div>`,
+      lesscherm(s, `${kop('Mag dit?', 'reus')}<div class="situatie">${beeld(s.beeld)}<div><p class="vet">${vul(s.situatie)}</p><p>${s.woord || ''}</p></div></div>`,
         `<div class="duo"><button class="nee" data-doe="magniet">× &nbsp;Mag niet</button><button class="wel" data-doe="magwel">✓ &nbsp;Mag wel</button></div>`);
       return;
     }
     const goed = keuze === s.mag, a = goed ? s.goed : s.fout;
-    lesscherm(s, `<div class="uitslag ${goed ? 'goed' : 'fout'}">${kop(a.titel)}<p>${a.tekst}</p>${a.regel ? bronlabels(a.regel) : ''}</div>
+    lesscherm(s, `<div class="uitslag ${goed ? 'goed' : 'fout'}">${kop(a.titel)}<p>${vul(a.tekst)}</p>${a.regel ? bronlabels(a.regel) : ''}</div>
       ${a.kleppen ? `<div class="kant"><div>${TEKENING.klep(true)}<b>Lucht erin: ja</b></div><div>${TEKENING.klep(false)}<b>Lucht eruit: nee</b></div></div>` : ''}
       ${a.blokken.map(b => blok(b.kop, b.tekst, b.regel)).join('')}`, knop('verder', 'Volgende situatie'));
   },
 
   zoekfout(s) {
     lesscherm(s, `${kop(s.titel, 'kleiner')}<div class="beeld smal">${beeld(s.beeld)}</div><p class="hint" aria-live="polite" id="oordeel">Tik op A, B of C.</p>
-      ${s.keuzes.map(k => `<div class="keuze" data-vak="${k.letter}"><button class="keus" data-keuze="${k.letter}" aria-expanded="false"><span class="ltr">${k.letter}</span><span>${k.tekst}</span><em></em></button>
-        <div class="uitleg" hidden><p>${k.uitleg}</p>${k.regel ? bronlabels(k.regel) : ''}</div></div>`).join('')}`,
+      ${s.keuzes.map(k => `<div class="keuze" data-vak="${k.letter}"><button class="keus" data-keuze="${k.letter}" aria-expanded="false"><span class="ltr">${k.letter}</span><span>${vul(k.tekst)}</span><em></em></button>
+        <div class="uitleg" hidden><p>${vul(k.uitleg)}</p>${k.regel ? bronlabels(k.regel) : ''}</div></div>`).join('')}`,
       `<button class="cta" data-doe="verder" disabled>Verder</button>`);
   },
 
@@ -232,6 +241,15 @@ const STAP = {
         ? start(n, 'Volgende les') + '<button class="stil" data-doe="huis">Terug naar je huis</button>' : knop('huis', 'Terug naar je huis')}</section>`, 'thuis');
   }
 };
+
+function zetSchuif(n) {
+  const t = huidige().standen[n];
+  scherm.querySelector('h1').innerHTML = vul(t.titel);
+  document.getElementById('schuifbeeld').innerHTML = beeld(t.beeld);
+  document.getElementById('schuiftekst').innerHTML = `<p>${vul(t.tekst)}</p>${bronlabels(t.regel)}`;
+  document.getElementById('schuif').setAttribute('aria-valuetext', t.naam);
+  if (t.goed) scherm.querySelector('.onder .cta').disabled = false;
+}
 
 const huidige = () => INHOUD.lessen[stand.les].stappen[stand.stap];
 const toonStap = antwoord => { stand.antwoord = antwoord; STAP[huidige().soort](huidige(), antwoord); };
@@ -364,7 +382,7 @@ function kies(letter) {
   scherm.querySelector(`[data-vak="${juist.letter}"]`).classList.add('ok');
   scherm.querySelector(`.bol[data-keuze="${juist.letter}"]`).classList.add('ok');
   s.keuzes.forEach(k => scherm.querySelector(`[data-vak="${k.letter}"] em`).textContent = k.goed ? 'goed' : 'waarom niet?');
-  document.getElementById('oordeel').innerHTML = keuze.goed ? `<b>${s.goedzin || 'Goed gezien.'}</b>` : `<b>Niet ${letter}, maar ${juist.letter}.</b> ${keuze.uitleg}`;
+  document.getElementById('oordeel').innerHTML = keuze.goed ? `<b>${s.goedzin || 'Goed gezien.'}</b>` : `<b>Niet ${letter}, maar ${juist.letter}.</b> ${vul(keuze.uitleg)}`;
   scherm.querySelector('.onder .cta').disabled = false;
 }
 
@@ -449,6 +467,7 @@ document.addEventListener('keydown', e => {
 });
 
 document.addEventListener('input', e => {
+  if (e.target.id === 'schuif') return zetSchuif(+e.target.value);
   if (e.target.id !== 'zoek') return;
   Object.assign(stand.naslag, { zoek: e.target.value, open: '' });
   toonTreffers();
