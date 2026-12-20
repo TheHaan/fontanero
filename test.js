@@ -52,6 +52,38 @@ assert.equal(W.data.halverwege[LES], 5);                                    // o
 W = start({ fontanero: JSON.stringify({ versie: 1, lessen: {}, dagen: [], kaartjes: {}, bezig: { les: 'bestaat-niet', stap: 5 } }) });
 assert.equal(W.bezig(), undefined);
 
+// Back-up
+const gooit = (v, tekst, stukje) => assert.throws(() => v.leesBackup(tekst), e => e.message.includes(stukje));
+V = start(); V.lesKlaar(LES); V.onthoud('de-sifon', 3); V.data.geluid = true;
+const kopie = V.maakBackup();
+W = start(); W.lesKlaar('door-het-dak'); const ervoor = JSON.stringify(W.data);
+const gelezen = W.leesBackup(kopie);
+assert.equal(JSON.stringify(W.data), ervoor);                               // lezen verandert niets
+assert.ok(W.zetTerug(gelezen));
+for (const k of ['lessen', 'kaartjes', 'halverwege', 'bezig', 'dagen']) assert.equal(JSON.stringify(W.data[k]), JSON.stringify(V.data[k]));
+assert.equal(W.data.geluid, false);                                         // geluid blijft van dit apparaat
+assert.equal(JSON.stringify(start(W.doos).data.lessen), JSON.stringify(V.data.lessen)); // ook na sluiten
+assert.ok(W.ongedaan()); assert.equal(JSON.stringify(W.data), ervoor);
+gooit(W, 'hallo', 'geen back-up'); gooit(W, '{}', 'geen back-up'); gooit(W, 'null', 'geen back-up');
+const anders = doe => { const b = JSON.parse(kopie); doe(b); return JSON.stringify(b); };
+gooit(W, anders(b => { b.versie = 2; }), 'nieuwere'); gooit(W, anders(b => { b.test = true; }), 'testversie');
+for (const doe of [b => { delete b.data; }, b => { b.gemaakt = '2026-02-31'; }, b => { b.data.dagen = ['gisteren']; }, b => { b.data.lessen['<b>'] = '2026-12-20'; },
+  b => { b.data.kaartjes[ID].op = 5; }, b => { b.data.kaartjes[ID].trap = 99; }, b => { b.data.bezig = { les: 5 }; }]) gooit(W, anders(doe), 'beschadigd');
+assert.equal(JSON.stringify(W.data), ervoor);
+// Geheugen vol: niets kwijt, wel een melding. Daarna gaat de melding weer weg.
+const zet = W.bewaar; W.bewaar = () => false;
+assert.equal(W.zetTerug(gelezen), false); assert.equal(JSON.stringify(W.data), ervoor); W.bewaar = zet;
+
+// Vraag om een back-up: na 30 dagen of 10 lessen, niet zonder nieuwe activiteit
+V = start(); assert.equal(V.wilBackup(), false);
+V.lesKlaar(LES); assert.equal(V.wilBackup(), false);
+V.zet('2027-01-19'); assert.equal(V.wilBackup(), false); V.zet('2027-01-20'); assert.equal(V.wilBackup(), true);
+V.data.backupLater = '2027-01-27'; assert.equal(V.wilBackup(), false); V.zet('2027-01-27'); assert.equal(V.wilBackup(), true);
+V.backupKlaar(); V.zet('2027-04-01'); assert.equal(V.wilBackup(), false);   // sindsdien niets gedaan
+V.telVandaag(); assert.equal(V.wilBackup(), true);
+V = start(); for (let i = 0; i < 10; i++) V.data.lessen['les-' + i] = '2026-12-21'; V.telVandaag();
+assert.equal(V.wilBackup(), true); V.backupKlaar(); assert.equal(V.wilBackup(), false);
+
 // Elke tekening moet te maken zijn, zonder ontbrekende waarden
 const { INHOUD, TEKENING } = V.alles, svgs = [];
 const teken = b => { const [n, v] = b.split(':'); assert.ok(TEKENING[n], 'tekening ontbreekt: ' + b); svgs.push([b, TEKENING[n](v)]); };

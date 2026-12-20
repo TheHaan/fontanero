@@ -24,6 +24,7 @@ const ICOON = {
   naslag: '<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',
   sluit: '<path d="M5 5l14 14M19 5L5 19"/>',
   terug: '<path d="M15 5l-7 7 7 7"/>',
+  tandwiel: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100L7 17M17 7l2.100-2.100"/>',
   vink: '<path d="M5 13l4 4L19 7"/>',
   goed: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'
 };

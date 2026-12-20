@@ -6,8 +6,9 @@ const TUSSENPOOS = [1, 3, 7, 14, 30, 60]; // dagen
 
 const V = {
   melding: '',
-  // lessen: {code: datum klaar}, bezig: {les, stap} (laatst geopend), halverwege: {code: stap}, kaartjes: {code: {trap, op}}, dagen: [datum], verder: testdagen vooruit
-  leeg: () => ({ versie: 1, lessen: {}, bezig: null, halverwege: {}, kaartjes: {}, dagen: [], verder: 0 }),
+  // lessen: {code: datum klaar}, bezig: {les, stap} (laatst geopend), halverwege: {code: stap}, kaartjes: {code: {trap, op}}, dagen: [datum], verder: testdagen vooruit,
+  // geluid: aan of uit, backup: {op, lessen} van de laatste back-up, backupLater: tot die dag niet vragen
+  leeg: () => ({ versie: 1, lessen: {}, bezig: null, halverwege: {}, kaartjes: {}, dagen: [], verder: 0, geluid: false, backup: null, backupLater: '' }),
   data: null,
 
   /* ---------- bewaren ---------- */
@@ -29,8 +30,52 @@ const V = {
     }
   },
   bewaar() {
-    try { localStorage.setItem(SLEUTEL, JSON.stringify(V.data)); }
-    catch { V.melding = 'Bewaren lukt nu niet. Na sluiten kan je voortgang weg zijn.'; }
+    const fout = 'Bewaren lukt nu niet. Na sluiten kan je voortgang weg zijn. Maak een back-up via het tandwiel.';
+    try { localStorage.setItem(SLEUTEL, JSON.stringify(V.data)); if (V.melding === fout) V.melding = ''; return true; }
+    catch { V.melding = fout; return false; }
+  },
+
+  /* ---------- back-up ---------- */
+  isDatum: t => typeof t === 'string' && /^\d{4}-\d\d-\d\d$/.test(t) && V.schrijf(V.lees(t)) === t,
+  maakBackup() {
+    const { lessen, bezig, halverwege, kaartjes, dagen } = V.data;
+    return JSON.stringify({ app: 'fontanero', versie: 1, test: TEST, gemaakt: V.vandaag(), data: { lessen, bezig, halverwege, kaartjes, dagen } }, null, 1);
+  },
+  backupKlaar() { V.data.backup = { op: V.vandaag(), lessen: Object.keys(V.data.lessen).length }; V.data.backupLater = ''; V.bewaar(); },
+  // Leest een back-up en geeft {gemaakt, data}. Klopt het bestand niet, dan een fout met uitleg in gewone taal.
+  // Verandert nog niets aan je voortgang.
+  leesBackup(tekst) {
+    const ding = x => x && typeof x === 'object' && !Array.isArray(x), stuk = () => { throw Error('Deze back-up is beschadigd.'); };
+    let b;
+    try { b = JSON.parse(tekst); } catch { throw Error('Dit is geen back-up van Fontanero.'); }
+    if (!ding(b) || b.app !== 'fontanero') throw Error('Dit is geen back-up van Fontanero.');
+    if (!(b.versie <= 1)) throw Error('Deze back-up komt uit een nieuwere versie van de app. Sluit de app, open hem opnieuw en probeer het nog eens.');
+    if (!!b.test !== TEST) throw Error(b.test ? 'Deze back-up komt uit de testversie.' : 'Dit is een echte back-up. Die kan niet in de testversie.');
+    const d = b.data, code = c => /^[a-z0-9-]+$/.test(c), stap = n => Number.isInteger(n) && n >= 0;
+    if (!V.isDatum(b.gemaakt) || !ding(d) || !ding(d.lessen) || !ding(d.kaartjes) || !ding(d.halverwege) || !Array.isArray(d.dagen)) stuk();
+    if (!Object.entries(d.lessen).every(([c, t]) => code(c) && V.isDatum(t))) stuk();
+    if (!Object.entries(d.halverwege).every(([c, n]) => code(c) && stap(n))) stuk();
+    if (!Object.entries(d.kaartjes).every(([c, k]) => code(c) && ding(k) && stap(k.trap) && k.trap < TUSSENPOOS.length && V.isDatum(k.op))) stuk();
+    if (!d.dagen.every(V.isDatum)) stuk();
+    if (d.bezig !== null && !(ding(d.bezig) && typeof d.bezig.les === 'string' && code(d.bezig.les) && stap(d.bezig.stap))) stuk();
+    return { gemaakt: b.gemaakt, data: { lessen: d.lessen, bezig: d.bezig, halverwege: d.halverwege, kaartjes: d.kaartjes, dagen: [...new Set(d.dagen)] } };
+  },
+  // Geeft true als het ook echt bewaard is. Lukt bewaren niet, dan blijft alles zoals het was.
+  zetTerug({ gemaakt, data }) {
+    const oud = V.data;
+    V.data = { ...V.leeg(), verder: oud.verder, geluid: oud.geluid, ...data, backup: { op: gemaakt, lessen: Object.keys(data.lessen).length } };
+    if (V.bewaar()) { V.vorige = oud; return true; }
+    V.data = oud;
+    return false;
+  },
+  ongedaan() { if (!V.vorige) return false; V.data = V.vorige; V.vorige = null; return V.bewaar(); },
+  // Vraag na 10 lessen of 30 dagen om een back-up, maar alleen als er sindsdien iets is gedaan.
+  wilBackup() {
+    const { backup, backupLater, dagen, lessen } = V.data, nu = V.vandaag();
+    if (backupLater > nu) return false;
+    const sinds = backup?.op || [...dagen].sort()[0];
+    if (!sinds || (backup && !dagen.some(d => d > sinds))) return false;
+    return Object.keys(lessen).length - (backup?.lessen || 0) >= 10 || V.plus(sinds, 30) <= nu;
   },
 
   /* ---------- datums, als tekst: 2026-12-20 ---------- */

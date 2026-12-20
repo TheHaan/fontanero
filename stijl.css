@@ -116,3 +116,13 @@ button:focus-visible,a:focus-visible,.tikmaat:focus-visible{outline:3px solid #1
 .naast{display:flex}
 @keyframes erbij{from{opacity:0}}
 .feest .erbij{animation:erbij .9s .3s ease-out both}
+
+/* instellingen, back-up en meldingen */
+.rechts{display:flex;align-items:center;gap:2px;margin-right:-12px}
+.laden{margin:auto;padding:24px;text-align:center;color:var(--zacht)}
+.vraag div{display:flex;gap:20px}.vraag button{min-height:44px;font-weight:700;color:var(--donker)}
+.rand{display:block;width:100%;min-height:54px;margin:14px 0 24px;border:2px solid var(--hoofd);border-radius:18px;font-weight:700;color:var(--hoofd)}
+.bronblad .cta+.stil,.schakel+.stil{margin:14px 0 0}
+.schakel{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;font-weight:600;text-align:left}.schakel span{flex:1}.schakel em{font-style:normal;color:var(--zacht)}
+.schakel i{position:relative;width:52px;height:32px;border-radius:16px;background:#8FA39A;transition:background .15s}.schakel i:after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s}
+.schakel[aria-checked=true] i{background:var(--hoofd)}.schakel[aria-checked=true] i:after{transform:translateX(20px)}

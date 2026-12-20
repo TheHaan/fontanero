@@ -37,6 +37,7 @@ const staatKlaar = n => `${kaartjes(n)} ${n === 1 ? 'staat' : 'staan'} klaar`;
 const dagteller = () => `<button class="dagen" data-doe="voortgang" aria-label="${dagen(V.reeks())} op rij, bekijk je voortgang">${V.week().map(d =>
   `<i class="${d.gedaan ? 'v' : ''} ${d.vandaag ? 'nu' : ''}"></i>`).join('')}<span>${dagen(V.reeks())}</span></button>`;
 const melding = () => V.melding ? `<p class="melding" role="alert">${V.melding}</p>` : '';
+const backupVraag = () => V.wilBackup() ? `<div class="melding vraag"><p><b>Tijd voor een back-up.</b> Dan raak je je voortgang niet kwijt.</p><div><button data-doe="instellingen">Maak back-up</button><button data-doe="backuplater">Later</button></div></div>` : '';
 
 // Wat al in je huis ligt, komt uit de lessen die klaar zijn.
 const ligt = () => Object.keys(V.data.lessen).filter(c => INHOUD.lessen[c]).map(c => INHOUD.lessen[c].huis);
@@ -50,7 +51,7 @@ function toonHuis() {
   else if (volgende) b = [`Les ${V.nummer(volgende)}, ongeveer 10 minuten`, V.titel(volgende), start(volgende, INHOUD.lessen[volgende].startknop) + (beurt ? `<div class="naast">${oefen}${lijst}</div>` : lijst)];
   else b = ['Je bent bij', beurt ? staatKlaar(beurt) : 'De volgende les wordt nog gemaakt', beurt ? knop('oefen', 'Oefen kaartjes') + lijst : knop('lessen', 'Alle lessen')];
   const nu = bezig || volgende;
-  toon(`<header class="balk"><h1 class="merk" tabindex="-1">Fontanero</h1>${dagteller()}</header>${melding()}
+  toon(`<header class="balk"><h1 class="merk" tabindex="-1">Fontanero</h1><span class="rechts">${dagteller()}<button class="rond" data-doe="instellingen" aria-label="Instellingen en back-up">${icoon('tandwiel')}</button></span></header>${melding()}${backupVraag()}
     <div class="huisvak">${TEKENING.huis({ ligt: ligt(), volgende: nu && !(nu in V.data.lessen) ? INHOUD.lessen[nu].huis : '', les: nu })}</div>
     <section class="kaartblad"><p class="klein-groen">${b[0]}</p><h2>${b[1]}</h2>${b[2]}</section>${tabs('huis')}`, 'thuis');
 }
@@ -118,6 +119,7 @@ function beoordeel(wist) {
   stand.ronde = null;
   if (stand.plek !== 'oefenen') return DOE.verder();
   V.telVandaag();
+  GELUID.speel('klaar');
   toon(`<header class="balk"><span></span>${dagteller()}</header>${melding()}<div class="inhoud leeg">${icoon('goed')}${kop('Kaartjes klaar!')}<p>De volgende kaartjes komen ${wanneer(V.data.kaartjes[V.opVolgorde()[0]].op)}.</p></div>
     <div class="onder los">${knop('huis', 'Terug naar je huis')}</div>${tabs('kaartjes')}`);
 }
@@ -199,6 +201,7 @@ const STAP = {
   klaar(s) {
     const code = stand.les;
     V.lesKlaar(code);
+    GELUID.speel('klaar');
     const n = V.aanbevolen();
     toon(`<header class="balk"><h1 class="merk" tabindex="-1">Les klaar!</h1>${dagteller()}</header>${melding()}<div class="huisvak">${TEKENING.huis({ ligt: ligt(), feest: INHOUD.lessen[code].huis })}</div>
       <section class="kaartblad"><h2>${s.titel}</h2><p>Les ${V.nummer(code)} van ${INHOUD.leerplan.length} is klaar. ${s.tekst || ''}${n ? ` Hierna: ${V.titel(n)}` : ' De volgende les wordt nog gemaakt.'}</p>${n
@@ -244,28 +247,87 @@ function spoel(knopje) {
   laatVallen(() => setTimeout(() => peil.isConnected && DOE.verder(), rustig() ? 0 : 500));
 }
 
-/* ---------- bronblad ---------- */
+/* ---------- bladen van onderen ---------- */
+const sluiten = '<button class="cta" data-doe="dicht">Sluiten</button>';
+function toonBlad(html) {
+  blad.innerHTML = html;
+  if (!blad.open) blad.showModal();
+  blad.scrollTop = 0;
+}
+const bericht = (titel, tekst, knoppen = sluiten) => toonBlad(`<h2 id="bladkop">${titel}</h2><p role="status">${tekst}</p>${knoppen}`);
+
 function toonRegel(id) {
   const r = INHOUD.regels[id];
-  blad.innerHTML = `<h2 id="bladkop">${r.titel}</h2><p>${r.uitleg}</p><p><b>Waarom?</b> ${r.waarom}<br><b>Anders:</b> ${r.anders}</p>
+  toonBlad(`<h2 id="bladkop">${r.titel}</h2><p>${r.uitleg}</p><p><b>Waarom?</b> ${r.waarom}<br><b>Anders:</b> ${r.anders}</p>
     ${r.bronnen.map(b => `<dl><dt>Soort</dt><dd>${b.soort}</dd><dt>Bron</dt><dd><a href="${INHOUD.bronnen[b.bron].link}" target="_blank" rel="noopener noreferrer">${INHOUD.bronnen[b.bron].naam}</a>, ${b.plek}</dd></dl>`).join('')}
-    <dl><dt>Gecontroleerd</dt><dd>${datum(r.gecontroleerd)}</dd></dl><button class="cta" data-doe="dicht">Sluiten</button>`;
-  blad.showModal();
-  blad.scrollTop = 0;
+    <dl><dt>Gecontroleerd</dt><dd>${datum(r.gecontroleerd)}</dd></dl>${navigator.onLine === false ? '<p class="kleintjes">Je hebt nu geen internet. De link naar de bron werkt pas weer als je internet hebt.</p>' : ''}${sluiten}`);
 }
 
 function toonVoortgang() {
   const n = ligt().length, van = INHOUD.leerplan.length;
-  blad.innerHTML = `<h2 id="bladkop">${dagen(V.reeks())} op rij</h2><p>Een les of een rondje kaartjes telt als een dag.</p><p>De bolletjes zijn maandag tot en met zondag. Eén gemiste dag per week kost niets.</p>
+  toonBlad(`<h2 id="bladkop">${dagen(V.reeks())} op rij</h2><p>Een les of een rondje kaartjes telt als een dag.</p><p>De bolletjes zijn maandag tot en met zondag. Eén gemiste dag per week kost niets.</p>
     <dl><dt>Module 1</dt><dd>${n} van ${van} lessen<span class="meter"><i style="width:${100 * n / van}%"></i></span></dd><dt>Kaartjes</dt><dd>${V.opVolgorde().length} in je stapel</dd></dl>
-    <button class="cta" data-doe="dicht">Sluiten</button>`;
-  blad.showModal();
+    ${sluiten}`);
+}
+
+/* ---------- instellingen en back-up ---------- */
+const lessenTekst = n => n === 1 ? '1 les' : `${n} lessen`;
+
+function toonInstellingen() {
+  const b = V.data.backup;
+  toonBlad(`<h2 id="bladkop">Back-up</h2><p>Je voortgang staat alleen op dit apparaat. Met een back-up bewaar je een kopie.</p>
+    <p class="kleintjes">${b ? `Laatste back-up: ${datum(b.op)}.` : 'Je hebt nog geen back-up.'}</p>
+    <button class="cta" data-doe="backup">Maak een back-up</button><button class="rand" data-doe="kiesbackup">Zet een back-up terug</button>
+    <h2>Geluid</h2><button class="schakel" role="switch" aria-checked="${V.data.geluid}" data-doe="geluid"><span>Korte geluidjes</span><em>${V.data.geluid ? 'aan' : 'uit'}</em><i></i></button>
+    <button class="stil" data-doe="dicht">Sluiten</button>`);
+}
+
+async function maakBackup() {
+  const naam = `fontanero-${TEST ? 'test-' : ''}back-up-${V.vandaag()}.json`;
+  const bestand = new File([V.maakBackup()], naam, { type: 'application/json' });
+  // iPhone: het deelvenster, met "Bewaar in Bestanden". Mac: gewoon een download.
+  if (navigator.maxTouchPoints > 0 && navigator.canShare?.({ files: [bestand] })) {
+    try { await navigator.share({ files: [bestand] }); }
+    catch (fout) {
+      if (fout.name === 'AbortError') return bericht('Geen back-up gemaakt', 'Je hebt het venster gesloten. Je voortgang is niet veranderd.');
+      return download(bestand);
+    }
+    V.backupKlaar(); ververs();
+    return bericht('Back-up gemaakt', 'Heb je "Bewaar in Bestanden" gekozen? Dan vind je hem terug in de app Bestanden.');
+  }
+  download(bestand);
+}
+
+function download(bestand) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(bestand); a.download = bestand.name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  V.backupKlaar(); ververs();
+  bericht('Back-up gedownload', `Kijk of <b>${bestand.name}</b> bij je downloads staat. Bewaar hem op een plek waar je hem terugvindt.`);
+}
+
+let gekozen = null; // de gelezen back-up, tot je kiest of je hem terugzet
+async function leesBestand(bestand) {
+  gekozen = null;
+  const opnieuw = '<button class="cta" data-doe="kiesbackup">Kies een ander bestand</button><button class="stil" data-doe="dicht">Sluiten</button>';
+  try {
+    if (bestand.size > 2e6) throw Error('Dit is geen back-up van Fontanero.');
+    let tekst;
+    try { tekst = await bestand.text(); } catch { throw Error('Het bestand is niet te openen. Staat het in iCloud, open het dan eerst in de app Bestanden.'); }
+    gekozen = V.leesBackup(tekst);
+  } catch (fout) { return bericht('Dit lukt niet', `${fout.message} Je voortgang is niet veranderd.`, opnieuw); }
+  const tel = d => `${lessenTekst(Object.keys(d.lessen).length)} klaar, ${kaartjes(Object.keys(d.kaartjes).length)}`;
+  toonBlad(`<h2 id="bladkop">Deze back-up terugzetten?</h2><p>Dit vervangt je voortgang van nu.</p>
+    <dl><dt>Back-up</dt><dd>${datum(gekozen.gemaakt)}<br>${tel(gekozen.data)}</dd><dt>Nu</dt><dd>${tel(V.data)}</dd></dl>
+    <button class="cta" data-doe="zetterug">Zet terug</button><button class="stil" data-doe="dicht">Niet doen</button>`);
 }
 
 /* ---------- foutzoeken ---------- */
 function kies(letter) {
   const s = huidige(), keuze = s.keuzes.find(k => k.letter === letter);
   const eerste = !scherm.querySelector('[data-gekozen]');
+  if (eerste) GELUID.speel(keuze.goed ? 'goed' : 'fout');
   const openen = l => {
     const vak = scherm.querySelector(`[data-vak="${l}"]`);
     vak.querySelector('.uitleg').hidden = false;
@@ -283,6 +345,8 @@ function kies(letter) {
 }
 
 /* ---------- knoppen ---------- */
+const antwoord = mag => { GELUID.speel(mag === huidige().mag ? 'goed' : 'fout'); toonStap(mag); };
+
 const DOE = {
   start(el) {
     stand.les = el.dataset.les; stand.plek = 'les'; stand.ronde = null;
@@ -302,6 +366,22 @@ const DOE = {
   kaartjes: toonKaartjes,
   naslag: toonNaslag,
   voortgang: toonVoortgang,
+  instellingen: toonInstellingen,
+  geluid() { V.data.geluid = !V.data.geluid; V.bewaar(); GELUID.speel('goed'); toonInstellingen(); blad.querySelector('.schakel').focus(); },
+  backup: maakBackup,
+  backuplater() { V.data.backupLater = V.plus(V.vandaag(), 7); V.bewaar(); toonHuis(); },
+  kiesbackup() { const b = document.getElementById('bestand'); b.value = ''; b.click(); },
+  zetterug() {
+    if (!gekozen) return;
+    const gelukt = V.zetTerug(gekozen); gekozen = null; toonHuis();
+    if (gelukt) bericht('Je voortgang staat terug', `${lessenTekst(ligt().length)} klaar. Was dit niet de bedoeling? Dan kun je het nu nog terugdraaien.`, sluiten + '<button class="stil" data-doe="ongedaan">Maak ongedaan</button>');
+    else bericht('Terugzetten lukt niet', 'Je browser kan nu niets bewaren. Je voortgang is niet veranderd.');
+  },
+  ongedaan() {
+    const gelukt = V.ongedaan(); toonHuis();
+    if (gelukt) bericht('Teruggedraaid', 'Je hebt weer de voortgang van daarnet.');
+    else bericht('Terugdraaien lukt niet', 'Bewaren lukt nu niet. Zet je back-up opnieuw terug.');
+  },
   oefen() {
     const beurt = V.aanDeBeurt(), rij = beurt.length ? beurt : V.opVolgorde().slice(0, 10);
     if (!rij.length) return toonKaartjes();
@@ -309,12 +389,12 @@ const DOE = {
     toonOefenen();
   },
   draai() { stand.ronde.om = true; toonRonde(); },
-  geweten: () => beoordeel(true),
+  geweten() { GELUID.speel('goed'); beoordeel(true); },
   nietgeweten: () => beoordeel(false),
   zonder: () => toonStap(),
   met: () => toonStap(true),
-  magniet: () => toonStap(false),
-  magwel: () => toonStap(true),
+  magniet: () => antwoord(false),
+  magwel: () => antwoord(true),
   spoel,
   dicht: () => blad.close()
 };
@@ -332,6 +412,15 @@ document.addEventListener('keydown', e => {
   if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toonRegel(el.dataset.regel); }
 });
 
+document.getElementById('bestand').addEventListener('change', e => { if (e.target.files[0]) leesBestand(e.target.files[0]); });
+
+// Gaat er toch iets mis, dan een gewone uitleg in plaats van een scherm dat niets doet.
+const misgegaan = () => { try { bericht('Er ging iets mis', 'Sluit de app en open hem opnieuw. Wat je al had gedaan, is bewaard.'); } catch {} };
+addEventListener('error', misgegaan);
+addEventListener('unhandledrejection', misgegaan);
+// Vraag de browser om de voortgang niet zelf op te ruimen.
+navigator.storage?.persist?.().catch(() => {});
+
 // Nieuwe dag of een tweede venster: ververs de rustige schermen.
 const ververs = () => { if (stand.plek === 'huis') toonHuis(); else if (stand.plek === 'kaartjes') toonKaartjes(); else if (stand.plek === 'lessen') toonLessen(); };
 let laatsteDag = V.vandaag();
@@ -345,8 +434,9 @@ addEventListener('storage', e => { if (e.key === SLEUTEL) { V.laad(); ververs();
 if (TEST) {
   const strook = document.body.appendChild(document.createElement('aside'));
   strook.className = 'test';
-  const teken = () => strook.innerHTML = `<b>Testen</b><span>${V.lees(V.vandaag()).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })}</span><button data-doe="dagverder">Een dag verder</button><button data-doe="wis">Test opnieuw beginnen</button>`;
+  const teken = () => strook.innerHTML = `<b>Testen</b><span>${V.lees(V.vandaag()).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })}</span><button data-doe="dagverder">Een dag verder</button><button data-doe="maandverder">30 dagen verder</button><button data-doe="wis">Test opnieuw beginnen</button>`;
   DOE.dagverder = () => { V.data.verder++; V.bewaar(); teken(); toonHuis(); };
+  DOE.maandverder = () => { V.data.verder += 30; V.bewaar(); teken(); toonHuis(); };
   DOE.wis = () => { V.data = V.leeg(); V.bewaar(); teken(); toonHuis(); };
   teken();
 }
