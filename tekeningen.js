@@ -22,12 +22,20 @@ const ICOON = {
   kaartjes: '<rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/>',
   naslag: '<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',
   sluit: '<path d="M5 5l14 14M19 5L5 19"/>',
-  terug: '<path d="M15 5l-7 7 7 7"/>'
+  terug: '<path d="M15 5l-7 7 7 7"/>',
+  goed: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'
 };
 const icoon = naam => `<svg class="icoon" viewBox="0 0 24 24" aria-hidden="true">${ICOON[naam]}</svg>`;
 
 const TEKENING = {
   los: (naam, maat, vul) => `<svg width="${maat}" height="${maat}" viewBox="-3 0 66 60" aria-hidden="true">${toestel(naam, 0, 0, 60, vul)}</svg>`,
+
+  // Beeld op een herhaalkaartje.
+  kaartje(naam, vul) {
+    if (naam === 'klep') return TEKENING.klep(true);
+    if (naam === 'dak') return `<svg width="150" height="118" viewBox="0 0 150 118" aria-hidden="true">${buis('M75 118V24', 20)}<path d="M6 92L63 54M87 54L144 92" fill="none" stroke="${INKT}" stroke-width="7" stroke-linecap="round"/><path d="M57 18q18-18 36 0z" fill="#fff" stroke="${INKT}" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
+    return TEKENING.los(naam, 130, vul);
+  },
 
   // Het huis. klaar: ontluchting ligt erin. feest: laat de buis omhoog schuiven.
   huis({ klaar = false, feest = false } = {}) {

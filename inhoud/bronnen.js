@@ -1,5 +1,5 @@
 // Alle bronnen. "kort" staat op het labeltje, "naam" op het bronblad.
-const INHOUD = { bronnen: {}, regels: {}, lessen: {} };
+const INHOUD = { bronnen: {}, regels: {}, kaartjes: {}, lessen: {} };
 
 INHOUD.bronnen = {
   W26: {

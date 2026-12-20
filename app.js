@@ -1,11 +1,13 @@
 // De app: startscherm en les. De teksten en maten staan in de map "inhoud".
 const scherm = document.getElementById('scherm');
 const blad = document.getElementById('blad');
-const les = INHOUD.lessen['waarom-borrelt-de-wastafel'];
+const LESCODE = 'waarom-borrelt-de-wastafel';
+const les = INHOUD.lessen[LESCODE];
 
-// Nog niet bewaard na sluiten: dat komt in bouwstap 2.
+// Alleen voor dit moment. Wat bewaard blijft, staat in voortgang.js.
 // antwoord: wat er binnen een stap al is gekozen, zodat Terug eerst naar de vraag gaat.
-const stand = { stap: 0, antwoord: undefined, bezig: false, klaar: false };
+// ronde: de kaartjes die je nu oefent.
+const stand = { stap: 0, antwoord: undefined, ronde: null, plek: 'huis' };
 
 /* ---------- hulpjes ---------- */
 const vul = t => t.replace(/\{(\w+)\}/g, (_, id) => INHOUD.regels[id].maat);
@@ -27,36 +29,95 @@ const tabs = nu => `<nav class="tab" aria-label="Menu">${[['huis', 'Huis'], ['ka
   `<button data-doe="${id}" ${id === nu ? 'aria-current="page"' : ''}>${icoon(id)}${naam}</button>`).join('')}</nav>`;
 
 /* ---------- startscherm en lege schermen ---------- */
+const dagen = n => n === 1 ? '1 dag' : `${n} dagen`;
+const kaartjes = n => n === 1 ? '1 kaartje' : `${n} kaartjes`;
+const staatKlaar = n => `${kaartjes(n)} ${n === 1 ? 'staat' : 'staan'} klaar`;
+const dagteller = () => `<button class="dagen" data-doe="voortgang" aria-label="${dagen(V.reeks())} op rij, bekijk je voortgang">${V.week().map(d =>
+  `<i class="${d.gedaan ? 'v' : ''} ${d.vandaag ? 'nu' : ''}"></i>`).join('')}<span>${dagen(V.reeks())}</span></button>`;
+const melding = () => V.melding ? `<p class="melding" role="alert">${V.melding}</p>` : '';
+
 function toonHuis() {
-  const b = stand.klaar
-    ? ['Les 3 van 18 is klaar', 'Je ontluchting ligt erin', stand.bezig ? 'Ga verder' : 'Doe de les nog eens']
-    : [stand.bezig ? 'Je was al begonnen' : 'Vandaag, ongeveer 10 minuten', les.titel, stand.bezig ? 'Ga verder' : les.startknop];
-  toon(`<header class="balk"><h1 class="merk" tabindex="-1">Fontanero</h1></header>
-    <div class="huisvak">${TEKENING.huis({ klaar: stand.klaar })}</div>
-    <section class="kaartblad"><p class="klein-groen">${b[0]}</p><h2>${b[1]}</h2>${knop('start', b[2])}</section>${tabs('huis')}`, 'thuis');
+  stand.plek = 'huis'; stand.ronde = null;
+  const klaar = LESCODE in V.data.lessen, bezig = V.data.bezig, beurt = V.aanDeBeurt().length;
+  let b;
+  if (bezig) b = ['Je was al begonnen', les.titel, knop('start', 'Ga verder')];
+  else if (!klaar) b = ['Vandaag, ongeveer 10 minuten', les.titel, knop('start', les.startknop)];
+  else if (beurt) b = ['Vandaag', staatKlaar(beurt), knop('oefen', 'Oefen kaartjes') + '<button class="stil" data-doe="start">Doe de les nog eens</button>'];
+  else b = [`Les ${les.nummer} van ${les.van} is klaar`, 'Je ontluchting ligt erin', knop('start', 'Doe de les nog eens')];
+  toon(`<header class="balk"><h1 class="merk" tabindex="-1">Fontanero</h1>${dagteller()}</header>${melding()}
+    <div class="huisvak">${TEKENING.huis({ klaar })}</div>
+    <section class="kaartblad"><p class="klein-groen">${b[0]}</p><h2>${b[1]}</h2>${b[2]}</section>${tabs('huis')}`, 'thuis');
 }
 
-function toonLeeg(id) {
-  const t = id === 'kaartjes'
-    ? ['Kaartjes', 'Hier oefen je straks met korte vragen uit je lessen. Dit komt in bouwstap 2.']
-    : ['Naslag', 'Hier zoek je straks snel een maat op, met de bron erbij. Dit komt in bouwstap 4.'];
-  toon(`<div class="inhoud leeg">${icoon(id)}${kop(t[0])}<p>${t[1]}</p></div>${tabs(id)}`);
+const wanneer = t => t === V.plus(V.vandaag(), 1) ? 'morgen' : 'op ' + V.lees(t).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
+
+function toonKaartjes() {
+  stand.plek = 'kaartjes'; stand.ronde = null;
+  const beurt = V.aanDeBeurt().length, alle = V.opVolgorde();
+  const t = !alle.length ? ['Kaartjes', 'Hier oefen je met korte vragen uit je lessen. Doe eerst een les, dan komen hier kaartjes.', knop('huis', 'Naar je huis')]
+    : beurt ? [staatKlaar(beurt), 'Wat je weet, komt steeds later terug. Wat je niet weet, zie je snel weer.', knop('oefen', 'Start')]
+    : ['Je bent bij', `De volgende kaartjes komen ${wanneer(V.data.kaartjes[alle[0]].op)}. Oefenen mag altijd.`, knop('oefen', 'Toch oefenen')];
+  toon(`<div class="inhoud leeg">${icoon('kaartjes')}${kop(t[0])}<p>${t[1]}</p></div><div class="onder los">${t[2]}</div>${tabs('kaartjes')}`);
+}
+
+function toonNaslag() {
+  stand.plek = 'naslag'; stand.ronde = null;
+  toon(`<div class="inhoud leeg">${icoon('naslag')}${kop('Naslag')}<p>Hier zoek je straks snel een maat op, met de bron erbij. Dit komt in bouwstap 4.</p></div>${tabs('naslag')}`);
+}
+
+/* ---------- herhaalkaartjes ---------- */
+// Een kaartje dat je niet wist, komt één keer terug aan het eind van de ronde.
+const nieuweRonde = rij => ({ rij: [...rij], nu: 0, om: false, terug: new Set() });
+
+function kaart() {
+  const r = stand.ronde, k = INHOUD.kaartjes[r.rij[r.nu]];
+  return {
+    inhoud: `<p class="klein-groen">Even opfrissen, kaartje ${r.nu + 1} van ${r.rij.length}</p>
+      <div class="krt ${r.om ? 'om' : ''}">${TEKENING.kaartje(k.beeld, r.om ? '#fff' : '#E4F5EC')}${r.om
+        ? `${kop(k.antwoord, 'groot')}<p>${vul(k.uitleg)}</p><p><b>Waarom?</b> ${INHOUD.regels[k.regels[0]].waarom}</p><div>${k.regels.map(bronlabels).join('')}</div>`
+        : kop(k.vraag)}</div>`,
+    onder: r.om ? `<div class="duo"><button class="nee" data-doe="nietgeweten">Nog niet</button><button class="wel" data-doe="geweten">Wist ik</button></div>` : knop('draai', 'Draai om')
+  };
+}
+
+function toonOefenen() {
+  stand.plek = 'oefenen';
+  const r = stand.ronde, k = kaart();
+  toon(`<header class="balk les"><button class="rond" data-doe="kaartjes" aria-label="Stoppen met oefenen">${icoon('sluit')}</button>
+    <span class="voort" aria-hidden="true"><i class="vol"><b style="width:${100 * r.nu / r.rij.length}%"></b></i></span><span class="rond"></span></header>
+    <main class="inhoud">${k.inhoud}</main><footer class="onder">${k.onder}</footer>`);
+}
+
+const toonRonde = () => stand.plek === 'oefenen' ? toonOefenen() : toonStap();
+
+function beoordeel(wist) {
+  const r = stand.ronde, id = r.rij[r.nu];
+  V.beoordeel(id, wist);
+  if (!wist && !r.terug.has(id)) { r.terug.add(id); r.rij.push(id); }
+  r.nu++; r.om = false;
+  if (r.nu < r.rij.length) return toonRonde();
+  stand.ronde = null;
+  if (stand.plek !== 'oefenen') return DOE.verder();
+  V.telVandaag();
+  toon(`<header class="balk"><span></span>${dagteller()}</header>${melding()}<div class="inhoud leeg">${icoon('goed')}${kop('Kaartjes klaar!')}<p>De volgende kaartjes komen ${wanneer(V.data.kaartjes[V.opVolgorde()[0]].op)}.</p></div>
+    <div class="onder los">${knop('huis', 'Terug naar je huis')}</div>${tabs('kaartjes')}`);
 }
 
 /* ---------- de les ---------- */
 const lesscherm = (stap, inhoud, onder) => toon(`<header class="balk les">
     <button class="rond" data-doe="huis" aria-label="Les sluiten">${icoon('sluit')}</button>
     <span class="voort" role="img" aria-label="Deel ${stap.deel} van 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= stap.deel ? 'v' : ''}"></i>`).join('')}</span>
-    <button class="rond" data-doe="terug" aria-label="Vorig scherm" ${stand.stap || stand.antwoord !== undefined ? '' : 'disabled'}>${icoon('terug')}</button></header>
+    <button class="rond" data-doe="terug" aria-label="Vorig scherm" ${stand.stap > 1 || stand.antwoord !== undefined || stand.ronde?.om ? '' : 'disabled'}>${icoon('terug')}</button></header>
   <main class="inhoud">${inhoud}</main><footer class="onder">${onder}</footer>`);
 
 const STAP = {
-  kaart(s, om) {
-    const r = INHOUD.regels[s.regel];
-    lesscherm(s, `<p class="klein-groen">Even opfrissen</p><div class="krt ${om ? 'om' : ''}">${TEKENING.los(s.beeld, 130, om ? '#fff' : '#E4F5EC')}${om
-      ? `${kop(s.antwoord, 'groot')}<p>${s.uitleg}</p><p><b>Waarom?</b> ${r.waarom}</p>${bronlabels(s.regel)}`
-      : kop(s.vraag)}</div>`,
-      om ? `<div class="duo"><button class="nee" data-doe="verder">Nog niet</button><button class="wel" data-doe="verder">Wist ik</button></div>` : knop('draai', 'Draai om'));
+  kaartjes(s) {
+    if (!stand.ronde) {
+      const beurt = V.aanDeBeurt().slice(0, 4);
+      stand.ronde = nieuweRonde(beurt.length ? beurt : s.anders);
+    }
+    const k = kaart();
+    lesscherm(s, k.inhoud, k.onder);
   },
 
   proef(s) {
@@ -106,18 +167,25 @@ const STAP = {
   },
 
   onthouden(s) {
-    lesscherm(s, `${kop(s.titel)}<ol class="ont">${s.punten.map(p => `<li><span>${vul(p)}</span></li>`).join('')}</ol>`, knop('verder', s.knop));
+    lesscherm(s, `${kop(s.titel)}<ol class="ont">${s.punten.map(p => `<li><span>${vul(p)}</span></li>`).join('')}</ol><p class="kleintjes">${s.klein}</p>`, knop('verder', s.knop));
   },
 
   klaar(s) {
-    stand.klaar = true; stand.bezig = false;
-    toon(`<header class="balk"><h1 class="merk" tabindex="-1">Les klaar!</h1></header><div class="huisvak">${TEKENING.huis({ klaar: true, feest: true })}</div>
+    V.lesKlaar(LESCODE);
+    toon(`<header class="balk"><h1 class="merk" tabindex="-1">Les klaar!</h1>${dagteller()}</header>${melding()}<div class="huisvak">${TEKENING.huis({ klaar: true, feest: true })}</div>
       <section class="kaartblad"><h2>${s.titel}</h2><p>${s.tekst}</p>${knop('huis', 'Terug naar je huis')}</section>`, 'thuis');
   }
 };
 
 const huidige = () => les.stappen[stand.stap];
 const toonStap = antwoord => { stand.antwoord = antwoord; STAP[huidige().soort](huidige(), antwoord); };
+
+function naarStap(n) {
+  stand.stap = n;
+  V.data.bezig = { les: LESCODE, stap: n };
+  V.bewaar();
+  toonStap();
+}
 
 /* ---------- kleine animaties ---------- */
 // Roept doe(0..1) aan tijdens de animatie. Stopt vanzelf als het scherm wisselt.
@@ -158,6 +226,14 @@ function toonRegel(id) {
   blad.scrollTop = 0;
 }
 
+function toonVoortgang() {
+  const n = Object.keys(V.data.lessen).filter(l => INHOUD.lessen[l]).length;
+  blad.innerHTML = `<h2 id="bladkop">${dagen(V.reeks())} op rij</h2><p>Een les of een rondje kaartjes telt als een dag.</p><p>De bolletjes zijn maandag tot en met zondag. Eén gemiste dag per week kost niets.</p>
+    <dl><dt>Module 1</dt><dd>${n} van ${les.van} lessen<span class="meter"><i style="width:${100 * n / les.van}%"></i></span></dd><dt>Kaartjes</dt><dd>${V.opVolgorde().length} in je stapel</dd></dl>
+    <button class="cta" data-doe="dicht">Sluiten</button>`;
+  blad.showModal();
+}
+
 /* ---------- foutzoeken ---------- */
 function kies(letter) {
   const s = huidige(), keuze = s.keuzes.find(k => k.letter === letter);
@@ -180,13 +256,31 @@ function kies(letter) {
 
 /* ---------- knoppen ---------- */
 const DOE = {
-  start() { if (!stand.bezig) stand.stap = 0; stand.bezig = true; toonStap(); },
-  verder() { stand.stap++; toonStap(); },
-  terug() { if (stand.antwoord === undefined && stand.stap) stand.stap--; toonStap(); },
+  start() {
+    stand.plek = 'les'; stand.ronde = null;
+    // De laatste stap is het feestje. Daar hervat je nooit.
+    stand.stap = Math.min(V.data.bezig?.stap || 0, les.stappen.length - 2);
+    naarStap(stand.stap);
+  },
+  verder() { naarStap(stand.stap + 1); },
+  terug() {
+    if (stand.ronde) { stand.ronde.om = false; return toonStap(); }
+    if (stand.antwoord !== undefined) return toonStap();
+    if (stand.stap > 1) naarStap(stand.stap - 1);
+  },
   huis: toonHuis,
-  kaartjes: () => toonLeeg('kaartjes'),
-  naslag: () => toonLeeg('naslag'),
-  draai: () => toonStap(true),
+  kaartjes: toonKaartjes,
+  naslag: toonNaslag,
+  voortgang: toonVoortgang,
+  oefen() {
+    const beurt = V.aanDeBeurt(), rij = beurt.length ? beurt : V.opVolgorde().slice(0, 10);
+    if (!rij.length) return toonKaartjes();
+    stand.ronde = nieuweRonde(rij);
+    toonOefenen();
+  },
+  draai() { stand.ronde.om = true; toonRonde(); },
+  geweten: () => beoordeel(true),
+  nietgeweten: () => beoordeel(false),
   zonder: () => toonStap(),
   met: () => toonStap(true),
   magniet: () => toonStap(false),
@@ -207,5 +301,24 @@ document.addEventListener('keydown', e => {
   const el = e.target.closest?.('.tikmaat');
   if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toonRegel(el.dataset.regel); }
 });
+
+// Nieuwe dag of een tweede venster: ververs de rustige schermen.
+const ververs = () => { if (stand.plek === 'huis') toonHuis(); else if (stand.plek === 'kaartjes') toonKaartjes(); };
+let laatsteDag = V.vandaag();
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || laatsteDag === V.vandaag()) return;
+  laatsteDag = V.vandaag(); ververs();
+});
+addEventListener('storage', e => { if (e.key === SLEUTEL) { V.laad(); ververs(); } });
+
+// Testen: index.html?test. Eigen voortgang, los van de echte.
+if (TEST) {
+  const strook = document.body.appendChild(document.createElement('aside'));
+  strook.className = 'test';
+  const teken = () => strook.innerHTML = `<b>Testen</b><span>${V.lees(V.vandaag()).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })}</span><button data-doe="dagverder">Een dag verder</button><button data-doe="wis">Test opnieuw beginnen</button>`;
+  DOE.dagverder = () => { V.data.verder++; V.bewaar(); teken(); toonHuis(); };
+  DOE.wis = () => { V.data = V.leeg(); V.bewaar(); teken(); toonHuis(); };
+  teken();
+}
 
 toonHuis();

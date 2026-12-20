@@ -92,3 +92,16 @@ button:focus-visible,a:focus-visible,.tikmaat:focus-visible{outline:3px solid #1
   #scherm{padding-top:14px}
   .bronblad{width:390px;margin:auto auto max(15px,calc((100dvh - 844px)/2));border-radius:26px 26px 40px 40px}
 }
+
+/* dagteller, kaartjes en voortgang */
+.balk{justify-content:space-between}
+.dagen{display:flex;gap:5px;align-items:center;min-height:44px;font-weight:600;font-size:14px}.dagen span{margin-left:4px}
+.dagen i{width:11px;height:11px;border-radius:50%;border:2px solid #B9CDC4}.dagen i.nu{border-color:var(--hoofd)}.dagen i.v{background:var(--hoofd);border-color:var(--hoofd)}
+.melding{flex:none;margin:0 20px 8px;padding:10px 14px;border-radius:14px;background:#FFEFC4;font-size:15px;position:relative;z-index:1}
+.stil{display:block;width:100%;min-height:44px;margin:8px 0 -12px;font-weight:600;color:var(--hoofd)}
+.onder.los{padding-bottom:20px}.leeg .cta{margin-top:20px}
+.voort i.vol{overflow:hidden}.vol b{display:block;height:100%;border-radius:5px;background:var(--hoofd)}
+.krt .brn{justify-content:center}.krt>div{display:grid;justify-items:center}
+.meter{display:block;height:9px;margin-top:6px;border-radius:5px;background:var(--lijn);overflow:hidden}.meter i{display:block;height:100%;background:var(--hoofd)}
+.test{position:fixed;left:16px;top:16px;z-index:5;display:grid;gap:8px;width:200px;padding:14px;border-radius:16px;background:#FFEFC4;font-size:15px}.test button{min-height:40px;border-radius:10px;background:#fff;font-weight:600}
+@media(max-width:820px){.test{left:8px;right:8px;top:auto;bottom:90px;width:auto}}

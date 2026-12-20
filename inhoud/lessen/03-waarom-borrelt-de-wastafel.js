@@ -6,11 +6,10 @@ INHOUD.lessen['waarom-borrelt-de-wastafel'] = {
   van: 18,
   titel: 'Waarom borrelt de wastafel?',
   startknop: 'Leg de ontluchting aan',
+  kaartjes: ['borrelen-oorzaak', 'ontspanning-boven-dak', 'beluchter-extra', 'verbouw-niet-slechter'],
   stappen: [
-    { soort: 'kaart', deel: 1, beeld: 'wastafel', regel: 'waterslot',
-      vraag: 'Hoe hoog moet het water in een sifon minstens staan?',
-      antwoord: 'Minstens {waterslot}',
-      uitleg: 'Dat heet het <b>waterslot</b>: het water dat in de sifon blijft staan en rioollucht tegenhoudt.' },
+    // Eerst kaartjes die aan de beurt zijn, hoogstens 4. Zijn die er niet, dan deze:
+    { soort: 'kaartjes', deel: 1, anders: ['sifon-waterslot'] },
 
     { soort: 'proef', deel: 2,
       titel: 'Deze standleiding is dicht. Trek de wc eens door.',
@@ -65,7 +64,7 @@ INHOUD.lessen['waarom-borrelt-de-wastafel'] = {
           uitleg: 'De sifon is het slachtoffer, niet de oorzaak.' }
       ] },
 
-    { soort: 'onthouden', deel: 5, titel: 'Dit moet je onthouden', knop: 'Leg de ontluchting aan',
+    { soort: 'onthouden', deel: 5, titel: 'Dit moet je onthouden', klein: 'Deze 4 punten komen morgen terug als kaartjes.', knop: 'Leg de ontluchting aan',
       punten: [
         'Borrelt een wastafel als je de wc doortrekt? Denk aan de ontluchting.',
         'De standleiding loopt even dik door tot boven het dak, minstens {bovendak} erboven.',
