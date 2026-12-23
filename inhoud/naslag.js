@@ -14,22 +14,32 @@ INHOUD.naslag = {
     { titel: 'Wasmachine', beeld: 'wasmachine', woorden: 'wasautomaat', regels: [['Toestelleiding', 'buis75'], ['Muurbuis, korte leiding', 'muur50'], ['Dunner mag bij maximaal', 'dunner'], ['Sifon', 'sifon40']] },
     { titel: 'Vloerput', beeld: 'put', woorden: 'doucheput schrobput putje', regels: [['Hangt af van de put', 'vloerput']] },
     { titel: 'Verzamelleiding', beeld: 'liggend', woorden: 'meer toestellen basisafvoer berekenen', regels: [['Tel de toestellen op', 'verzameldik'], ['Samen tot 1', 'verz50'], ['Met bad of keuken, pvc', 'verz75'], ['Na een wc minimaal', 'verzwc'], ['Verderop dunner?', 'nooitdunner'], ['Verloopstuk', 'verloop']] },
-    { titel: 'Standleiding', beeld: 'staand', woorden: 'ontspanningsleiding basisafvoer berekenen', regels: [['Tel de toestellen op', 'standdik'], ['Ontspanningsleiding', 'evendik']] }
+    { titel: 'Standleiding', beeld: 'staand', woorden: 'ontspanningsleiding basisafvoer berekenen', regels: [['Tel de toestellen op', 'standdik'], ['Ontspanningsleiding', 'evendik']] },
+    { titel: 'Regenpijp en goot', beeld: 'dak', woorden: 'regenwater dakgoot hemelwater hwa zink mastgoot bakgoot tapeind', regels: [['Pijp van 80 mm', 'regen80'], ['Twee pijpen vanaf', 'regentwee'], ['Goot per pijp maximaal', 'gootlang'], ['Koper en zink', 'koperzink'], ['Samen met vuil water?', 'regenbuiten']] },
+    { titel: 'Buitenleiding', beeld: 'liggend', woorden: 'tuin erfgrens riool straat gemengd gescheiden huisaansluiting', regels: [['Vraag het de gemeente', 'buitendik'], ['Welke kleur?', 'stelsel'], ['Regenpijp in de grond?', 'geenregenpijp']] }
   ] },
   Afschot: { uitleg: 'Hoe schuin en hoe lang mag een buis zijn?', items: [
     { titel: 'Afschot', beeld: 'liggend', woorden: 'verval helling schuin 1:100 1:50 1:200', regels: [['Gewoon', 'afschot'], ['Minimaal', 'afschotmin'], ['Maximaal', 'afschotmax']] },
     { titel: 'Toestelleiding', beeld: 'wastafel', woorden: 'lengte lang muurbuis', regels: [['Maximale lengte', 'toestellengte'], ['Staand stuk', 'staandstuk'], ['Muurbuis', 'muurstuk'], ['Plat op de standleiding?', 'geenstaand']] },
     { titel: 'Lange leiding met een wc', beeld: 'wc', woorden: 'toilet lengte verzamelleiding', regels: [['Hangt af van het afschot', 'wclang']] },
-    { titel: 'Lange leiding van een keuken', beeld: 'gootsteen', woorden: 'lengte keukenblok', regels: [['Maximale lengte', 'keukenlang']] }
+    { titel: 'Lange leiding van een keuken', beeld: 'gootsteen', woorden: 'lengte keukenblok', regels: [['Maximale lengte', 'keukenlang']] },
+    { titel: 'Zinken goot', beeld: 'dak', woorden: 'dakgoot regenwater verval', regels: [['Naar de regenpijp', 'gootafschot']] },
+    { titel: 'Buitenleiding die terugloopt', beeld: 'liggend', woorden: 'tegenschot zakken verzakking tuin', regels: [['Opnieuw leggen na', 'tegenschot']] }
   ] },
   Afstanden: { uitleg: 'Hoeveel ruimte moet ertussen?', items: [
     { titel: 'Tussen twee aansluitingen', beeld: 'liggend', woorden: 'verzamelleiding t-stuk 5d', regels: [['Minimaal', 'vijfd']] },
     { titel: 'Na een wc', beeld: 'wc', woorden: 'toilet volgorde bocht', regels: [['Niets anders aansluiten', 'nawc'], ['Geen bocht', 'wcbocht']] },
     { titel: 'Vóór een douche', beeld: 'douche', woorden: 'volgorde wasmachine vaatwasser wc', regels: [['Geen wc of machine', 'voordouche']] },
-    { titel: 'Bochten en T-stukken', beeld: 'liggend', woorden: 'hoek bocht verzamelleiding', regels: [['Maximaal', 'bocht45'], ['Van bovenaf, buis minimaal', 'bovenop']] },
+    { titel: 'Bochten en T-stukken', beeld: 'liggend', woorden: 'hoek bocht verzamelleiding', regels: [['Maximaal', 'bocht45'], ['Van bovenaf, buis minimaal', 'bovenop'], ['Haakse bocht', 'bocht90'], ['Op de standleiding', 'tstand']] },
+    { titel: 'Beugels en uitzetten', beeld: 'liggend', woorden: 'pvc ophangen beugelafstand expansie krimp lijmen manchet', regels: [['Liggende buis', 'beugel'], ['Staande buis', 'beugelstaand'], ['Uitzetten bij 10 m', 'expansie'], ['Expansiemof', 'expansiemof'], ['Lijmen onder', 'lijmkou'], ['In de grond', 'manchetgrond']] },
     { titel: 'Onderaan de standleiding', beeld: 'staand', woorden: 'voet bocht aansluitvrije zone', regels: [['Stuk tussen twee bochten', 'voet'], ['Niets aansluiten', 'vrijezone']] },
+    { titel: 'Langs de standleiding', beeld: 'staand', woorden: 'versleping sprong tegenover elkaar verspringen', regels: [['Tussen links en rechts', 'tegenover'], ['Schuin stuk maximaal', 'versleping']] },
     { titel: 'Wc op de standleiding', beeld: 'wc', woorden: 'toilet waterslot', regels: [['Water hoger dan de aansluiting', 'wcstand']] },
-    { titel: 'Door het dak', beeld: 'dak', woorden: 'ontluchting ontspanningsleiding beluchter kap raam terras', regels: [['Boven het dak', 'bovendak'], ['Tot terras of raam', 'zesmeter'], ['Beluchter', 'beluchter']], onbekend: ['Afstand tot een dakraam in hetzelfde dak'] }
+    { titel: 'Door het dak', beeld: 'dak', woorden: 'ontluchting ontspanningsleiding beluchter kap raam terras', regels: [['Boven het dak', 'bovendak'], ['Tot terras of raam', 'zesmeter'], ['Beluchter', 'beluchter']], onbekend: ['Afstand tot een dakraam in hetzelfde dak'] },
+    { titel: 'Ontstoppingsstuk', beeld: 'put', woorden: 'verstopping deksel putje erfgrens veer', regels: [['Lange buis: elke', 'ontstoptien'], ['Ook bij de gevel vanaf', 'ontstopgevel'], ['Deksel tot de buis', 'dekselver'], ['Altijd', 'ontstopgrens'], ['In de grond', 'klemdeksel'], ['Droog of vol?', 'ontstopvol']] },
+    { titel: 'Regenpijp aan de muur', beeld: 'dak', woorden: 'dakgoot zink pvc beugel tapeind overloop ontlastconstructie stankafsluiter', regels: [['Beugels', 'pijpbeugel'], ['Uitloop in de pijp', 'tapeind'], ['Ruimte onder de goot', 'pijpruimte'], ['Overloop, lager dan toestellen', 'ontlast'], ['Water in de sifon', 'regenslot']] },
+    { titel: 'Buis in de tuin', beeld: 'liggend', woorden: 'graven diepte vorst gevel fundering pendelstuk zakken klic', regels: [['Grond erop', 'dekking'], ['Uit de fundering', 'gevelsteek'], ['Pendelstuk vangt op', 'pendel'], ['Melden vóór machinaal graven', 'klic'], ['Gat bij een reparatie', 'reparatie']], onbekend: ['Dikte van het zandbed onder pvc'] },
+    { titel: 'Gietijzer of gres', beeld: 'staand', woorden: 'oud werk oude buis overgang koppeling fernco keramisch asbest', regels: [['Gewicht gietijzer 110 mm', 'ijzersteun'], ['Koppeling kiezen', 'koppeling'], ['Gres afkorten', 'gresstof'], ['Twijfel?', 'asbest']], onbekend: ['Herkennen aan kleur of bouwjaar'] }
   ] },
   Hoogtes: { uitleg: 'Er is geen vaste norm gevonden. Kijk altijd in de tekening van jouw product.', items: [
     { titel: 'Wastafel', beeld: 'wastafel', woorden: 'lavabo hoogte kraan water afvoer', regels: [['Afvoer, vuistregel', 'hwtafvoerv'], ['Kranen, vuistregel', 'hwtwaterv'], ['Afvoer, voorbeeld INK', 'hwtafvoer'], ['Kranen, voorbeeld INK', 'hwtwater'], ['Bovenkant, voorbeeld INK', 'hwtrand']] },

@@ -1,7 +1,7 @@
 // Test de rekenregels van voortgang.js. Draai met: node test.js
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
 const lees = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
-const code = ['inhoud/bronnen.js', 'inhoud/regels.js', 'inhoud/kaartjes.js', 'inhoud/leerplan.js', 'inhoud/naslag.js', ...fs.readdirSync(path.join(__dirname, 'inhoud/lessen')).map(f => 'inhoud/lessen/' + f), 'voortgang.js', 'tekeningen.js'].map(lees).join('\n') + '\n;V.alles = { INHOUD, TEKENING, zoekNaslag }; V';
+const code = ['inhoud/bronnen.js', 'inhoud/regels.js', 'inhoud/kaartjes.js', 'inhoud/leerplan.js', 'inhoud/naslag.js', ...fs.readdirSync(path.join(__dirname, 'inhoud/lessen')).map(f => 'inhoud/lessen/' + f), 'voortgang.js', 'tekeningen.js', 'tekeningen2.js'].map(lees).join('\n') + '\n;V.alles = { INHOUD, TEKENING, zoekNaslag }; V';
 function start(doos = {}, nu = '2026-12-21') { // een maandag
   const V = vm.runInNewContext(code, { URLSearchParams, location: { search: '' }, localStorage: { getItem: k => doos[k] ?? null, setItem: (k, v) => { doos[k] = v; } } });
   V.zet = d => { nu = d; }; V.vandaag = () => nu; V.doos = doos;
@@ -92,6 +92,7 @@ for (const l of Object.values(INHOUD.lessen)) for (const s of l.stappen) {
   else if (s.soort === 'schuif') { assert.ok(s.standen.some(t => t.goed)); s.standen.forEach(t => teken(t.beeld)); }
   else for (const b of [s.beeld, s.zonder?.beeld, s.met?.beeld]) if (b) teken(b);
   if (s.soort === 'zoekfout') for (const k of s.keuzes) assert.ok(svgs.at(-1)[1].includes(`data-keuze="${k.letter}"`));
+  if (s.soort === 'keuring') { assert.ok(s.plekken.some(p => p.fout)); for (const p of s.plekken) assert.ok(svgs.at(-1)[1].includes(`data-plek="${p.nr}"`)); }
 }
 for (const k of Object.values(INHOUD.kaartjes)) svgs.push(['kaartje', TEKENING.kaartje(k.beeld, '#fff')]);
 for (const g of Object.values(INHOUD.naslag)) for (const i of g.items) svgs.push(['naslag ' + i.titel, TEKENING.los(i.beeld, 52, '#fff')]);

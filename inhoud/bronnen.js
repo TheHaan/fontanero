@@ -76,5 +76,55 @@ INHOUD.bronnen = {
     kort: 'Badkamereend',
     naam: 'Badkamereend (klussite), toilet plaatsen',
     link: 'https://badkamereend.nl/uitvoeren/toilet-plaatsen/'
+  },
+  HK: {
+    kort: 'Wavin huisaansluiting',
+    naam: 'Wavin, Handboek Huis- en kolkaansluitingen (2017)',
+    link: 'https://mediahub.wavin.com/m/5ed6f2a320567928/original/Handboek-huis-en-kolkaansluitingen.pdf'
+  },
+  RW: {
+    kort: 'Wavin regenwater',
+    naam: 'Wavin, Handboek Regenwaterafvoer',
+    link: 'https://mediahub.wavin.com/m/4baa613c4c814cf/original/Handboek-regenwaterafvoer.pdf'
+  },
+  NZ: {
+    kort: 'NedZink',
+    naam: 'NedZink, Technisch Adviesboek (2018)',
+    link: 'https://www.nedzink.com/wp-content/uploads/2019/04/nz-technisch-adviesboek-nl-2018-lr.pdf'
+  },
+  FLX: {
+    kort: 'Fernco Flex-Seal',
+    naam: 'Fernco en Flex-Seal, leveringsprogramma flexibele buiskoppelingen',
+    link: 'https://www.plastiekvw.be/Assets/Documents/Producten/Leidingen/4.1-Binnenriolering/4.1.4-Reducties-en-overgangskoppelingen/Doc-reducties-overgangskoppelingen/DOC-Fernco-Flexseal.pdf'
+  },
+  DUK: {
+    kort: 'Düker',
+    naam: 'Düker, SML gietijzeren afvoer, planning en montage (Duits)',
+    link: 'https://www.dueker.de/fileadmin/download/de/02_Abflusstechnik/GAT_Planungsunterlage_SML.pdf'
+  },
+  SWE: {
+    kort: 'Dyka, gres',
+    naam: 'Sweillem Ceramic, verleggingsvoorschriften voor gresbuizen (via Dyka België)',
+    link: 'https://cdn.dyka.be/media/documents/Buitenriolering-Gres-riolering-Verwerkingsvoorschrift-BE-nl.pdf'
+  },
+  VOL: {
+    kort: 'Volandis',
+    naam: 'Volandis, Veilig werken met kwartsstof, voor werknemers (2026)',
+    link: 'https://www.volandis.nl/media/udqm4q3i/260302_kwartsstof-werknemer.pdf'
+  },
+  IPLO: {
+    kort: 'IPLO',
+    naam: 'Informatiepunt Leefomgeving, asbestcement in leidingen en buizen',
+    link: 'https://iplo.nl/thema/asbest/wat-is-asbest/toepassing-in-nederland/voorbeelden-asbesttoepassingen/overzicht-asbesttoepassingen/asbestcement/leidingen-buizen/'
+  },
+  RO: {
+    kort: 'Rijksoverheid',
+    naam: 'Rijksoverheid, Wat moet ik doen als ik graafwerkzaamheden wil uitvoeren?',
+    link: 'https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bodem-en-ondergrond/wat-moet-ik-doen-als-ik-graafwerkzaamheden-wil-uitvoeren'
+  },
+  ZB: {
+    kort: 'gemeente Zaltbommel',
+    naam: 'Gemeente Zaltbommel, beleid rioolverstoppingen',
+    link: 'https://www.zaltbommel.nl/data/downloadables/1/4/4/1/beleid-rioolverstoppingen.pdf'
   }
 };

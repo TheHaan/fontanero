@@ -426,7 +426,7 @@ INHOUD.regels = {
     waarom: 'Het water moet eerst weer rustig stromen, met lucht erboven.',
     anders: 'aansluitingen hinderen elkaar.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 16' }],
-    gecontroleerd: '2026-12-20'
+    gecontroleerd: '2026-12-23'
   },
   nawc: {
     maat: '1 m',
@@ -435,7 +435,7 @@ INHOUD.regels = {
     waarom: 'Het water van de wc moet eerst weer rustig stromen.',
     anders: 'water van de wc kan in de andere leiding komen of de sifon verstoren.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 16 en 17' }],
-    gecontroleerd: '2026-12-20'
+    gecontroleerd: '2026-12-23'
   },
   wcbocht: {
     maat: '1 m',
@@ -444,7 +444,7 @@ INHOUD.regels = {
     waarom: 'Het water moet eerst weer rustig stromen, met lucht erboven.',
     anders: 'het water stuwt op in de bocht.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 16 en 17' }],
-    gecontroleerd: '2026-12-20'
+    gecontroleerd: '2026-12-23'
   },
   voordouche: {
     maat: '1 m',
@@ -453,7 +453,7 @@ INHOUD.regels = {
     waarom: 'Wavin geeft hier geen reden bij.',
     anders: 'vuil water kan in de douche omhoogkomen.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 17' }],
-    gecontroleerd: '2026-12-20'
+    gecontroleerd: '2026-12-23'
   },
   bocht45: {
     maat: '45 graden',
@@ -462,7 +462,7 @@ INHOUD.regels = {
     waarom: 'Boven het water moet lucht vrij kunnen stromen en er mag geen vuil blijven liggen.',
     anders: 'de buis vervuilt of raakt verstopt.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 12 en 15' }],
-    gecontroleerd: '2026-12-20'
+    gecontroleerd: '2026-12-23'
   },
   bovenop: {
     maat: '110 mm',
@@ -471,7 +471,7 @@ INHOUD.regels = {
     waarom: 'Water van boven verstoort de stroming en kan de buis afsluiten.',
     anders: 'sifons kunnen worden leeggezogen.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 16' }],
-    gecontroleerd: '2026-12-20'
+    gecontroleerd: '2026-12-23'
   },
   voet: {
     maat: '25 cm',
@@ -480,7 +480,7 @@ INHOUD.regels = {
     waarom: 'Het vallende water stuwt hier op en geeft overdruk.',
     anders: 'sifons onderin kunnen leeg worden geblazen.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 18 en 20' }],
-    gecontroleerd: '2026-12-20'
+    gecontroleerd: '2026-12-23'
   },
   vrijezone: {
     maat: '1 m',
@@ -489,7 +489,7 @@ INHOUD.regels = {
     waarom: 'Het vallende water stuwt hier op en geeft overdruk.',
     anders: 'sifons kunnen leeg worden geblazen.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 18 en 20' }],
-    gecontroleerd: '2026-12-20'
+    gecontroleerd: '2026-12-23'
   },
   wcstand: {
     maat: '10 cm',
@@ -498,7 +498,7 @@ INHOUD.regels = {
     waarom: 'Zo stroomt vuil van een hogere verdieping niet je wc in.',
     anders: 'je ziet vuil van boven in je wc.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 19' }],
-    gecontroleerd: '2026-12-20'
+    gecontroleerd: '2026-12-23'
   },
 
   // Naslag: aansluithoogtes. Voorbeelden van fabrikanten en vuistregels, altijd met een waarschuwing (letop).
@@ -811,5 +811,523 @@ INHOUD.regels = {
     anders: 'je sifon raakt leeg en het kan gaan stinken.',
     bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 11, 12 en 13' }],
     gecontroleerd: '2026-12-20'
+  },
+  bocht90: {
+    titel: 'Haakse bocht: liever niet',
+    uitleg: 'In een afvoer gebruik je bochten van 45 graden. Een bocht van 90 graden mag alleen als er echt geen ruimte is en er niet te veel water doorheen gaat.',
+    waarom: 'Een haakse bocht stuwt het water sterk op.',
+    anders: 'de lucht kan er niet meer langs.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 6' }],
+    gecontroleerd: '2026-12-23'
+  },
+  tstroom: {
+    titel: 'Met de stroom mee',
+    uitleg: 'Een T-stuk van 45 graden wijst altijd met de stroom mee.',
+    waarom: 'Het water uit de zijbuis stroomt dan dezelfde kant op.',
+    anders: 'Wavin noemt geen gevolg. Logisch is dat het water botst en opstuwt.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 6' }],
+    gecontroleerd: '2026-12-23'
+  },
+  tstand: {
+    titel: 'Op de standleiding: haaks',
+    uitleg: 'Een liggende buis sluit je haaks aan op de standleiding, met een T-stuk van 88 graden. Dat is net geen 90, zodat je buis op afschot kan liggen.',
+    waarom: 'Bij een schuine aansluiting kan het water de standleiding eerder afsluiten.',
+    anders: 'er komt geen lucht meer langs en sifons worden leeggezogen.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 6, 18 en 19' }],
+    gecontroleerd: '2026-12-23'
+  },
+  tegenover: {
+    maat: '50 cm',
+    titel: 'Niet recht tegenover elkaar',
+    uitleg: 'Komen er op één verdieping links en rechts buizen op de standleiding? Zet ze minimaal 50 cm in hoogte uit elkaar. Of gebruik een dubbel haaks T-stuk. Dat mag wel.',
+    waarom: 'Zo spoelt water van de ene buis niet in de andere.',
+    anders: 'er komt vuil water in de buis aan de overkant.',
+    letop: 'Wavin tekent dit voor een hoek van 90 tot 180 graden tussen de buizen. Is de hoek kleiner dan 90 graden, dan mogen ze op dezelfde hoogte.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 19 en 20' }],
+    gecontroleerd: '2026-12-23'
+  },
+  versleping: {
+    maat: '1,5 m',
+    titel: 'Versleping: maximaal 1,5 m',
+    uitleg: 'Verspringt de standleiding opzij? Voorkom dat als het kan. Moet het toch, dan is het schuine stuk maximaal 1,5 m en zijn de bochten maximaal 45 graden.',
+    waarom: 'Bij een sprong kan de lucht minder goed langs het water.',
+    anders: 'sifons worden leeggezogen of leeggeblazen.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 17 en 20' }],
+    gecontroleerd: '2026-12-23'
+  },
+  ontbramen: {
+    titel: 'Haaks zagen en ontbramen',
+    uitleg: 'Zaag de buis recht af. Haal daarna de bramen weg, binnen en buiten.',
+    waarom: 'Aan een braam blijft vuil hangen.',
+    anders: 'op die plek ontstaat een verstopping.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 27, 28 en 43' }],
+    gecontroleerd: '2026-12-23'
+  },
+  insteek: {
+    titel: 'Teken af hoe diep hij gaat',
+    uitleg: 'Zet een streep op de buis. Schuif hem tot die streep in de mof.',
+    waarom: 'Zo zie je of de buis ver genoeg in de mof zit.',
+    anders: 'de verbinding is te kort en kan lekken.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 28 en 29' }],
+    gecontroleerd: '2026-12-23'
+  },
+  lijmdik: {
+    titel: 'Lijm: buis dik, mof dun',
+    uitleg: 'Maak eerst beide delen schoon met reiniger. Smeer dan de buis dik in en de mof dun. Schuif ze snel in elkaar en veeg de lijmrand weg.',
+    waarom: 'Bij te veel lijm in de mof duwt de buis de lijm naar binnen.',
+    anders: 'de lijm verzwakt het hulpstuk of maakt een rand waar vuil aan blijft hangen.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 28 en 29' }],
+    gecontroleerd: '2026-12-23'
+  },
+  lijmkou: {
+    maat: '5 graden',
+    titel: 'Lijmen onder 5 graden',
+    uitleg: 'Onder 5 graden zijn extra maatregelen nodig. Ga dan ook heel voorzichtig met pvc om. Boven 25 graden moet je juist heel snel werken.',
+    waarom: 'Bij kou slaat er vocht neer op de buis. Pvc kan bij kou ook sneller breken.',
+    anders: 'de lijm hecht slecht of de buis barst.',
+    letop: 'Het gevolg staat niet zo in de bron. Dat is een eigen uitleg. De lijm droogt bij kou ook veel langzamer.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 27 tot en met 30' }],
+    gecontroleerd: '2026-12-23'
+  },
+  manchetgrond: {
+    titel: 'In de grond: manchet',
+    uitleg: 'Onder de grond gebruik je verbindingen met een rubber manchet. Lijmen raadt Wavin daar af.',
+    waarom: 'Grond zakt. Een manchet kan een beetje meebewegen, lijm niet.',
+    anders: 'de buis of de verbinding breekt.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 27 en 30' }],
+    gecontroleerd: '2026-12-23'
+  },
+  trekvast: {
+    titel: 'Een manchet houdt niet vast',
+    uitleg: 'Een lijmverbinding kan niet uit elkaar schuiven. Een manchet wel. Zet bij een manchet de buis daarom vast met klembeugels, vooral bij de bocht onderaan de standleiding.',
+    waarom: 'Stromend water, warmte en kou en een verstopping duwen de buis uit de mof.',
+    anders: 'de verbinding schiet los.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 27 en 32' }],
+    gecontroleerd: '2026-12-23'
+  },
+  beugel: {
+    maat: '15 keer de buis',
+    titel: 'Beugels, liggende buis',
+    uitleg: 'Om de 15 keer de dikte van de buis komt een beugel. Bij 50 mm is dat 75 cm en bij 110 mm ongeveer 1,65 m. Altijd minimaal 0,5 m en maximaal 2 m.',
+    waarom: 'Zo hangt de buis niet door en blijft hij op afschot.',
+    anders: 'er ontstaat een kuil waar vuil in blijft liggen.',
+    letop: 'Wavin geeft de afstand, maar geen reden. De reden en het gevolg zijn een eigen uitleg.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 32' }],
+    gecontroleerd: '2026-12-23'
+  },
+  beugelstaand: {
+    maat: '25 tot 30 keer de buis',
+    titel: 'Beugels, staande buis',
+    uitleg: 'Om de 25 tot 30 keer de dikte van de buis komt een beugel. Bij 75 mm is dat ongeveer 2 m. Altijd minimaal 0,5 m en maximaal 2,5 m.',
+    waarom: 'Een staande buis buigt minder snel door dan een liggende.',
+    anders: 'de buis komt los te staan.',
+    letop: 'Wavin geeft de afstand, maar geen reden. De reden en het gevolg zijn een eigen uitleg.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 32' }],
+    gecontroleerd: '2026-12-23'
+  },
+  expansie: {
+    maat: '10 mm',
+    titel: 'Pvc zet uit',
+    uitleg: 'Een buis van 10 m wordt ongeveer 10 mm langer als hij 20 graden warmer wordt. Laat daarom een paar mm ruimte bij bochten en T-stukken.',
+    waarom: 'Pvc is hard. Kan het geen kant op, dan ontstaan grote krachten.',
+    anders: 'buizen, beugels of verbindingen gaan stuk.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 24 en 31' }],
+    gecontroleerd: '2026-12-23'
+  },
+  expansiemof: {
+    titel: 'Expansiemof in de standleiding',
+    uitleg: 'Een lange mof waarin de buis kan schuiven. Alleen in een staande buis, met de open kant naar boven. Eronder zit een vaste beugel, erboven een beugel waarin de buis kan glijden.',
+    waarom: 'De buis kan dan langer en korter worden.',
+    anders: 'er komen grote krachten op de vloeren en de aansluitingen.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 31 en 32' }],
+    gecontroleerd: '2026-12-23'
+  },
+  oudijzer: {
+    titel: 'Gietijzer',
+    uitleg: 'IJzeren buis, zwaar en hard. Je vindt hem binnen als standleiding en onder de vloer.',
+    waarom: 'Je moet weten wat het is voordat je zaagt.',
+    anders: 'je kiest het verkeerde gereedschap of de verkeerde koppeling.',
+    letop: 'Waar je hem in huis vindt, is algemene vakkennis en geen maat uit een bron.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'DUK', plek: 'blz. 37 en 83' },
+      { soort: 'Voorschrift fabrikant', bron: 'HK', plek: 'blz. 12' }],
+    gecontroleerd: '2026-12-23'
+  },
+  oudgres: {
+    titel: 'Gres',
+    uitleg: 'Buis van gebakken klei, ook wel keramische buis. Je vindt hem vooral buiten in de grond.',
+    waarom: 'Gres is hard en breekt als steen.',
+    anders: 'er springt een stuk uit en de koppeling sluit niet.',
+    letop: 'Dat gres breekt als steen, is algemene vakkennis en geen maat uit een bron.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'SWE', plek: 'blz. 3 en 4' },
+      { soort: 'Voorschrift fabrikant', bron: 'HK', plek: 'blz. 12' }],
+    gecontroleerd: '2026-12-23'
+  },
+  asbest: {
+    titel: 'Twijfel je? Stop',
+    uitleg: 'Oude standleidingen en rioolbuizen kunnen van asbestcement zijn. Lijkt een buis op cement en weet je niet zeker wat het is? Zaag, boor en breek dan niet. Laat hem eerst onderzoeken.',
+    waarom: 'Asbestcement bevat asbestvezels.',
+    anders: 'je ademt asbest in.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'IPLO', plek: 'leidingen en buizen' }],
+    gecontroleerd: '2026-12-23'
+  },
+  koppeling: {
+    titel: 'Koppeling met klembanden',
+    uitleg: 'Een rubber mof met stalen klembanden verbindt twee buizen van verschillend materiaal of verschillende dikte. Meet van beide buizen de buitenkant en kies daar de koppeling bij.',
+    waarom: 'Oude buizen hebben andere buitenmaten dan pvc.',
+    anders: 'de koppeling past niet en gaat lekken.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'FLX', plek: 'blz. 4, 5 en 26' },
+      { soort: 'Voorschrift fabrikant', bron: 'HK', plek: 'blz. 12' }],
+    gecontroleerd: '2026-12-23'
+  },
+  koppelgrond: {
+    titel: 'In de grond: vul goed aan',
+    uitleg: 'Zet het midden van de koppeling op de naad. Draai de klembanden aan met de kracht die de fabrikant opgeeft. Vul de grond onder de buis zorgvuldig aan en stamp hem vast.',
+    waarom: 'De buizen moeten allebei goed steun hebben.',
+    anders: 'een buis zakt weg en de naad gaat open.',
+    letop: 'Het gevolg staat niet in de bron. Dat is een eigen uitleg.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'FLX', plek: 'blz. 23 en 26' }],
+    gecontroleerd: '2026-12-23'
+  },
+  onderkant: {
+    titel: 'Onderkant gelijk',
+    uitleg: 'Houd de binnenkant van beide buizen onderin zo veel mogelijk op één hoogte.',
+    waarom: 'Dan is er zo min mogelijk een drempel.',
+    anders: 'vuil blijft achter de rand hangen.',
+    letop: 'Dit is iets anders dan bij een pvc-verloopstuk in huis. Daar ligt de bovenkant gelijk.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'HK', plek: 'blz. 12' }],
+    gecontroleerd: '2026-12-23'
+  },
+  ijzersteun: {
+    maat: '8,5 kg per meter',
+    titel: 'Eerst steunen, dan zagen',
+    uitleg: 'Een gietijzeren buis van 110 mm weegt leeg ongeveer 8,5 kg per meter. Zorg dat het deel boven de zaagsnede vastzit voordat je zaagt.',
+    waarom: 'De steun onderaan draagt het gewicht van de hele standleiding.',
+    anders: 'het bovenste deel komt naar beneden.',
+    letop: 'Dit gewicht is van een nieuwe buis van Düker. Een oude buis kan een dikkere wand hebben en zwaarder zijn.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'DUK', plek: 'blz. 37 en 87' }],
+    gecontroleerd: '2026-12-23'
+  },
+  ijzerzaag: {
+    titel: 'Haaks afkorten',
+    uitleg: 'Kort gietijzer af met een buissnijder, een bandzaag of een buizenzaag. Een slijptol alleen met een geleider. Haal daarna de scherpe rand weg.',
+    waarom: 'De snede moet precies haaks op de buis staan.',
+    anders: 'de koppeling sluit niet goed aan.',
+    letop: 'Het gevolg staat niet in de bron. Dat is een eigen uitleg.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'DUK', plek: 'blz. 83 en 84' }],
+    gecontroleerd: '2026-12-23'
+  },
+  gresstof: {
+    titel: 'Nooit droog zagen',
+    uitleg: 'Kort gres af met een buizenkniptang of met een diamantzaag met water of afzuiging. Draag bij het zagen ook een masker met P2-filter.',
+    waarom: 'Bij het zagen van keramiek komt kwartsstof vrij. Dat komt diep in je longen.',
+    anders: 'je kunt er stoflongen of longkanker van krijgen.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'VOL', plek: 'blz. 2 en 3' },
+      { soort: 'Voorschrift fabrikant', bron: 'SWE', plek: 'blz. 13' }],
+    gecontroleerd: '2026-12-23'
+  },
+  ontstopgrens: {
+    titel: 'Altijd bij de erfgrens',
+    uitleg: 'Bij de erfgrens komt altijd een ontstoppingsstuk: een stuk buis met een deksel.',
+    waarom: 'Hier houdt jouw leiding op en begint die van de gemeente.',
+    anders: 'je kunt niet zien aan welke kant de verstopping zit.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 23' },
+      { soort: 'Praktijkadvies', bron: 'ZB', plek: 'blz. 1 en 2' }],
+    gecontroleerd: '2026-12-23'
+  },
+  ontstopgevel: {
+    maat: '5 m',
+    titel: 'Langer dan 5 m: ook bij de gevel',
+    uitleg: 'Is de leiding van de gevel tot de erfgrens langer dan 5 m? Dan komt er ook een ontstoppingsstuk direct buiten de gevel.',
+    waarom: 'Een veer of slang komt maar een beperkt aantal bochten door.',
+    anders: 'je kunt niet bij de verstopping.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 23' }],
+    gecontroleerd: '2026-12-23'
+  },
+  ontstoptien: {
+    maat: '10 m',
+    titel: 'Lange buis: elke 10 m',
+    uitleg: 'Zet in een lange liggende leiding elke 10 m een ontstoppingsstuk. Doe dat ook na veel bochten en vlak voordat de buis naar buiten gaat.',
+    waarom: 'Op die plekken blijft eerder iets hangen en komt een veer moeilijk door.',
+    anders: 'je moet de buis openzagen.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 43' }],
+    gecontroleerd: '2026-12-23'
+  },
+  dekselboven: {
+    titel: 'Deksel boven de buis',
+    uitleg: 'Zet het deksel hoger dan de liggende buis, het liefst ook hoger dan de afvoeren in huis.',
+    waarom: 'Bij een verstopping staat de hele buis vol.',
+    anders: 'als je het deksel losdraait, loopt alles eruit.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 23 en 43' }],
+    gecontroleerd: '2026-12-23'
+  },
+  dekselver: {
+    maat: '10 tot 15 cm',
+    titel: 'Deksel verder dan 10 tot 15 cm van de buis',
+    uitleg: 'Houd het stuk naar het deksel zo kort mogelijk. Is het langer dan 10 tot 15 cm, gebruik dan een hulpstuk van 45 graden.',
+    waarom: 'Een veer of slang moet de bocht de buis in kunnen maken.',
+    anders: 'je krijgt het gereedschap er niet in.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 6 en 43' }],
+    gecontroleerd: '2026-12-23'
+  },
+  klemdeksel: {
+    titel: 'In de grond: klemdeksel',
+    uitleg: 'Onder de grond gebruik je een ontstoppingsstuk met klemdeksel of een putje. Geen schroefdeksel van binnen.',
+    waarom: 'Een schroefdeksel zit in de grond al na korte tijd vast.',
+    anders: 'je krijgt hem niet meer open als het nodig is.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'HK', plek: 'blz. 11' }],
+    gecontroleerd: '2026-12-23'
+  },
+  ontstopmiddel: {
+    titel: 'Hoe ontstop je?',
+    uitleg: 'Hogedruk met een spuitkop of een gewone waterslang werkt het best. Een veer mag ook, maar pas op in bochten. Wavin raadt chemische middelen en explosiepatronen af.',
+    waarom: 'Een veer kan een bocht beschadigen. Bij chemische middelen kunnen gevaarlijke gassen ontstaan.',
+    anders: 'je maakt de leiding stuk of brengt jezelf in gevaar.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 43' }],
+    gecontroleerd: '2026-12-23'
+  },
+  terugkeer: {
+    titel: 'Steeds weer verstopt?',
+    uitleg: 'Dat wijst vaak op een fout in de aanleg: geen goed afschot, bouwvuil, bramen of een lange buis die weinig wordt gebruikt.',
+    waarom: 'Op zulke plekken blijft steeds opnieuw vuil hangen.',
+    anders: 'je blijft ontstoppen zonder dat het helpt.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 43' }],
+    gecontroleerd: '2026-12-23'
+  },
+  regen80: {
+    maat: '65 m²',
+    titel: 'Regenpijp 80 mm: tot 65 m² dak',
+    uitleg: 'Voor een schuin dak tot 45 graden met een gewone zinken goot van type 37. Meet het dak langs de schuine kant. Een pijp van 100 mm kan ongeveer 115 m² aan, met een goot van type 44.',
+    waarom: 'Bij een zware bui moet al het water weg kunnen.',
+    anders: 'de goot loopt over.',
+    letop: 'NedZink geeft liters per minuut. De m² zijn daaruit uitgerekend. De tabel van Wavin komt voor deze goot op ongeveer hetzelfde uit: 70 en 120 m².',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'NZ', plek: 'blz. 31 tot en met 33' },
+      { soort: 'Voorschrift fabrikant', bron: 'RW', plek: 'blz. 30 en 31' }],
+    gecontroleerd: '2026-12-23'
+  },
+  regentwee: {
+    maat: '100 m²',
+    titel: 'Groter dan 100 m²: twee pijpen',
+    uitleg: 'Is het dakvlak groter dan 100 m², dan komen er minimaal twee regenpijpen.',
+    waarom: 'Raakt er één verstopt, dan is er nog één.',
+    anders: 'al het water blijft op het dak of in de goot staan.',
+    letop: 'De bronnen geven de regel zonder reden. De reden is een eigen uitleg.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'NZ', plek: 'blz. 32' },
+      { soort: 'Voorschrift fabrikant', bron: 'RW', plek: 'blz. 8' }],
+    gecontroleerd: '2026-12-23'
+  },
+  gootlang: {
+    maat: '10 of 20 m',
+    titel: 'Goot per regenpijp',
+    uitleg: 'Hoeveel meter goot mag er op één pijp van 80 mm uitkomen? Wavin zegt maximaal 10 m, NedZink maximaal 20 m. Bij 100 mm zeggen ze allebei 20 m.',
+    waarom: 'Het water moet uit de hele goot op tijd bij de pijp zijn.',
+    anders: 'de goot loopt aan het eind over.',
+    letop: 'De bronnen spreken elkaar tegen. Met maximaal 10 m zit je bij allebei goed.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'RW', plek: 'blz. 30' },
+      { soort: 'Voorschrift fabrikant', bron: 'NZ', plek: 'blz. 32' }],
+    gecontroleerd: '2026-12-23'
+  },
+  gootafschot: {
+    maat: '2 mm per meter',
+    titel: 'Afschot van een zinken goot',
+    uitleg: 'Een zinken goot in beugels loopt 2 mm per meter af naar de regenpijp.',
+    waarom: 'Zo loopt de goot leeg.',
+    anders: 'er blijft water en vuil in de goot staan.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'NZ', plek: 'blz. 21' }],
+    gecontroleerd: '2026-12-23'
+  },
+  tapeind: {
+    maat: '5 cm',
+    titel: 'Uitloop minimaal 5 cm in de pijp',
+    uitleg: 'De uitloop van de goot heet het tapeind. Die steekt minimaal 5 cm in de regenpijp.',
+    waarom: 'Zo valt het water in de pijp, ook als de goot beweegt.',
+    anders: 'water loopt langs de muur.',
+    letop: 'De reden en het gevolg staan niet in de bron. Dat is een eigen uitleg.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'NZ', plek: 'blz. 27' }],
+    gecontroleerd: '2026-12-23'
+  },
+  pijpruimte: {
+    maat: '2 cm',
+    titel: 'Ruimte onder de goot: minimaal 2 cm',
+    uitleg: 'Tussen de onderkant van de goot en de bovenkant van de regenpijp blijft minimaal 2 cm vrij.',
+    waarom: 'Zink en pvc worden langer als het warm wordt.',
+    anders: 'de pijp drukt tegen de goot.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'NZ', plek: 'blz. 27' },
+      { soort: 'Voorschrift fabrikant', bron: 'RW', plek: 'blz. 22' }],
+    gecontroleerd: '2026-12-23'
+  },
+  pijpbeugel: {
+    maat: '1,5 of 2 m',
+    titel: 'Beugels van een regenpijp',
+    uitleg: 'Een pvc-pijp krijgt maximaal om de 1,5 m een beugel, een zinken pijp maximaal om de 2 m. Bij zink zit de bovenste beugel minimaal 1 m onder de goot.',
+    waarom: 'De pijp zit dan vast en de goot kan nog bewegen.',
+    anders: 'de pijp gaat rammelen of komt los.',
+    letop: 'Dit zijn geen tegenstrijdige bronnen: Wavin gaat over pvc, NedZink over zink. Het gevolg is een eigen uitleg.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'RW', plek: 'blz. 22' },
+      { soort: 'Voorschrift fabrikant', bron: 'NZ', plek: 'blz. 27' }],
+    gecontroleerd: '2026-12-23'
+  },
+  pijpsteek: {
+    titel: 'In elkaar steken',
+    uitleg: 'Steek de delen van een staande regenpijp buiten in elkaar. Niet lijmen en niet solderen. De bovenste pijp valt in de onderste, met de stroom mee.',
+    waarom: 'De pijp moet langer en korter kunnen worden.',
+    anders: 'de pijp trekt krom of scheurt los.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'RW', plek: 'blz. 21 en 22' },
+      { soort: 'Voorschrift fabrikant', bron: 'NZ', plek: 'blz. 27' }],
+    gecontroleerd: '2026-12-23'
+  },
+  koperzink: {
+    titel: 'Nooit koper boven zink',
+    uitleg: 'Er mag geen water van koper over zink stromen. Koper en zink mogen elkaar ook niet raken.',
+    waarom: 'Koper tast zink aan.',
+    anders: 'het zink gaat snel kapot en de goot gaat lekken.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'NZ', plek: 'blz. 136' }],
+    gecontroleerd: '2026-12-23'
+  },
+  gootschoon: {
+    titel: 'Goot schoonhouden',
+    uitleg: 'Maak een goot regelmatig schoon. Staan er bomen boven, dan meer keren per jaar.',
+    waarom: 'Bladeren, naalden en zaden verstoppen de pijp snel.',
+    anders: 'de goot loopt over.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'RW', plek: 'blz. 21' }],
+    gecontroleerd: '2026-12-23'
+  },
+  regenbuiten: {
+    titel: 'Samen? Alleen buiten',
+    uitleg: 'Is er één riool voor alles, dan komen regenwater en vuil water pas buiten het huis bij elkaar. De gemeente moet dat goedvinden.',
+    waarom: 'Bij een zware bui loopt die buis helemaal vol.',
+    anders: 'sifons in huis worden leeggetrokken of water komt omhoog.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'RW', plek: 'blz. 14 en 15' },
+      { soort: 'Voorschrift fabrikant', bron: 'HK', plek: 'blz. 10' }],
+    gecontroleerd: '2026-12-23'
+  },
+  ontlast: {
+    maat: '5 cm',
+    titel: 'Overloop minimaal 5 cm lager',
+    uitleg: 'Komt regenwater bij het vuile water, dan hoort er een ontlastconstructie in: een overloop onderaan de regenpijp. Die ligt minimaal 5 cm lager dan het laagste toestel in huis.',
+    waarom: 'Is het riool vol, dan loopt het regenwater daar buiten weg.',
+    anders: 'het water komt binnen omhoog.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'RW', plek: 'blz. 15' },
+      { soort: 'Voorschrift fabrikant', bron: 'HK', plek: 'blz. 10' }],
+    gecontroleerd: '2026-12-23'
+  },
+  regenslot: {
+    maat: '10 cm',
+    titel: 'Waterslot bij regenwater: 10 cm',
+    uitleg: 'Kan er rioolstank uit de regenpijp of goot komen? Dan komt er een sifon in met minimaal 10 cm water. Bij een apart regenriool is dat niet nodig.',
+    waarom: 'Het water houdt rioollucht tegen.',
+    anders: 'stank bij een balkon of dakraam.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'RW', plek: 'blz. 12 en 15' },
+      { soort: 'Voorschrift fabrikant', bron: 'HK', plek: 'blz. 10' }],
+    gecontroleerd: '2026-12-23'
+  },
+  stelsel: {
+    titel: 'Gemengd of gescheiden',
+    uitleg: 'Gemengd: vuil water en regenwater gaan samen naar één riool. Gescheiden: elk heeft een eigen buis. Buizen voor vuil water zijn meestal roodbruin en voor regenwater grijs. Vraag de gemeente welk riool er ligt.',
+    waarom: 'Een regenriool gaat niet naar de zuivering. Daar mag dus geen vuil water in.',
+    anders: 'vuil water komt in een sloot of in de grond.',
+    letop: 'Vertrouw niet alleen op de kleur, zeker niet bij oud werk.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'HK', plek: 'blz. 8 en 10' },
+      { soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 23' }],
+    gecontroleerd: '2026-12-23'
+  },
+  buitendik: {
+    maat: '110 of 125 mm',
+    titel: 'Dikte van de buitenleiding',
+    uitleg: 'Bij een gemengd riool schrijven veel gemeenten 125 mm voor. Bij een gescheiden riool is regenwater standaard 125 mm en vuil water 110 of 125 mm.',
+    waarom: 'Er moet genoeg ruimte zijn, maar het water moet ook vuil meenemen.',
+    anders: 'de buis raakt verstopt.',
+    letop: 'De gemeente beslist. Vraag het altijd na.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'HK', plek: 'blz. 8' }],
+    gecontroleerd: '2026-12-23'
+  },
+  dekking: {
+    maat: '40 tot 60 cm',
+    titel: 'Minimaal 40 tot 60 cm grond erop',
+    uitleg: 'Zo veel grond ligt er minimaal boven een buis in de tuin.',
+    waarom: 'De buis bevriest dan niet en je raakt hem niet met een schep.',
+    anders: 'de buis bevriest of gaat stuk bij het tuinieren.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'HK', plek: 'blz. 8' }],
+    gecontroleerd: '2026-12-23'
+  },
+  gevelsteek: {
+    maat: '10 cm',
+    titel: 'Maximaal 10 cm uit de fundering',
+    uitleg: 'De buis van binnen steekt maximaal ongeveer 10 cm uit de fundering. Daarna komt een deel dat kan bewegen. De doorvoer zelf is dicht voor gas en water.',
+    waarom: 'Het huis blijft staan, maar de grond ernaast zakt.',
+    anders: 'de buis breekt bij de gevel.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 23' }],
+    gecontroleerd: '2026-12-23'
+  },
+  pendel: {
+    maat: '10 tot 15 cm',
+    titel: 'Pendelstuk: tot 10 of 15 cm zakken',
+    uitleg: 'Een pendelstuk is een kort stuk buis met aan beide kanten een manchet. Het kan 10 tot 15 cm zakken opvangen. Zakt de grond meer, dan is iets flexibelers nodig, zoals een slang van ongeveer 1,5 m.',
+    waarom: 'De twee manchetten draaien een beetje mee.',
+    anders: 'de buis breekt of schiet los.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'HK', plek: 'blz. 9 en 10' }],
+    gecontroleerd: '2026-12-23'
+  },
+  tegenschot: {
+    maat: '10 tot 30 cm',
+    titel: 'Loopt de leiding terug?',
+    uitleg: 'Zakt de grond, dan kan de buis de verkeerde kant op gaan lopen. Dat heet tegenschot. Wavin verwacht dat je de leiding opnieuw moet leggen als de grond 10 tot 30 cm is gezakt.',
+    waarom: 'Er blijft altijd water in de buis staan.',
+    anders: 'het loopt langzaam weg en raakt steeds verstopt.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 43' }],
+    gecontroleerd: '2026-12-23'
+  },
+  geenregenpijp: {
+    titel: 'Regenpijp hoort niet in de grond',
+    uitleg: 'De dunne grijze regenpijp van de gevel gebruik je nooit als liggende buis in de grond.',
+    waarom: 'Die buis is niet stijf genoeg.',
+    anders: 'hij wordt platgedrukt.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'HK', plek: 'blz. 10' }],
+    gecontroleerd: '2026-12-23'
+  },
+  vorstgrond: {
+    titel: 'Goed bed, geen bevroren grond',
+    uitleg: 'Leg pvc-buis niet op bevroren grond en vul ook niet aan met bevroren grond. Stamp de grond naast en boven de buis goed vast.',
+    waarom: 'De buis moet overal steun hebben.',
+    anders: 'de buis zakt plaatselijk weg.',
+    letop: 'Het gevolg staat niet in de bron. Dat is een eigen uitleg.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'W26', plek: 'blz. 30' }],
+    gecontroleerd: '2026-12-23'
+  },
+  klic: {
+    maat: '3 werkdagen',
+    titel: 'Graafmachine? Eerst een KLIC-melding',
+    uitleg: 'Graaf je met een machine, dan doe je minimaal 3 werkdagen van tevoren een graafmelding bij het Kadaster. Je krijgt dan kaarten van kabels en leidingen. De aansluitingen naar huizen staan daar niet op. Vraag die na bij de netbeheerder.',
+    waarom: 'Er liggen kabels en gasleidingen in de grond.',
+    anders: 'je raakt een kabel of gasleiding.',
+    bronnen: [{ soort: 'Wettelijke eis', bron: 'RO', plek: 'graafmelding' }],
+    gecontroleerd: '2026-12-23'
+  },
+  ontstopvol: {
+    titel: 'Droog of vol?',
+    uitleg: 'Open bij een verstopping het ontstoppingsstuk bij de erfgrens. Is het droog, dan zit de verstopping op eigen terrein. Staat het vol, dan zit hij in het deel van de gemeente. Laat het open en bel de gemeente.',
+    waarom: 'Het water komt niet verder dan de verstopping.',
+    anders: 'je ontstopt aan de verkeerde kant en betaalt misschien zelf.',
+    letop: 'Dit is het beleid van één gemeente. Kijk na hoe het in jouw gemeente werkt en waar de grens ligt.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'ZB', plek: 'blz. 2' }],
+    gecontroleerd: '2026-12-23'
+  },
+  gemeentedeel: {
+    titel: 'Jouw werk stopt bij de grens',
+    uitleg: 'De eigenaar zorgt voor de leiding tot de erfgrens. Het deel daarna is van de gemeente. Werk daar niet zelf aan.',
+    waarom: 'De gemeente beheert het hoofdriool en het stuk tot de grens.',
+    anders: 'je betaalt de kosten zelf.',
+    letop: 'De precieze grens verschilt per gemeente.',
+    bronnen: [{ soort: 'Praktijkadvies', bron: 'ZB', plek: 'blz. 1 en 3' }],
+    gecontroleerd: '2026-12-23'
+  },
+  reparatie: {
+    maat: '2 cm',
+    titel: 'Een stuk vervangen',
+    uitleg: 'Haal het kapotte stuk eruit. Maak het gat ongeveer 2 cm langer dan het nieuwe stuk. Schuif op beide einden een koppeling, leg het nieuwe stuk ertussen en schuif de koppelingen over de naden.',
+    waarom: 'Zonder die ruimte krijg je het nieuwe stuk er niet tussen.',
+    anders: 'je moet de buis buigen en de naad blijft open.',
+    letop: 'De reden en het gevolg staan niet in de bron. Dat is een eigen uitleg.',
+    bronnen: [{ soort: 'Voorschrift fabrikant', bron: 'FLX', plek: 'blz. 23' }],
+    gecontroleerd: '2026-12-23'
   }
 };

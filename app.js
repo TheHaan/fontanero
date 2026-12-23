@@ -50,7 +50,7 @@ function toonHuis() {
   let b;
   if (bezig) b = ['Je was al begonnen', V.titel(bezig), start(bezig, 'Ga verder') + lijst];
   else if (volgende) b = [`Les ${V.nummer(volgende)}, ongeveer 10 minuten`, V.titel(volgende), start(volgende, INHOUD.lessen[volgende].startknop) + (beurt ? `<div class="naast">${oefen}${lijst}</div>` : lijst)];
-  else b = ['Je bent bij', beurt ? staatKlaar(beurt) : 'De volgende les wordt nog gemaakt', beurt ? knop('oefen', 'Oefen kaartjes') + lijst : knop('lessen', 'Alle lessen')];
+  else b = ['Je bent bij', beurt ? staatKlaar(beurt) : 'Je hele afvoer werkt', beurt ? knop('oefen', 'Oefen kaartjes') + lijst : knop('lessen', 'Alle lessen')];
   const nu = bezig || volgende;
   toon(`<header class="balk"><h1 class="merk" tabindex="-1">Fontanero</h1><span class="rechts">${dagteller()}<button class="rond" data-doe="instellingen" aria-label="Instellingen en back-up">${icoon('tandwiel')}</button></span></header>${melding()}${backupVraag()}
     <div class="huisvak">${TEKENING.huis({ ligt: ligt(), volgende: nu && !(nu in V.data.lessen) ? INHOUD.lessen[nu].huis : '', les: nu })}</div>
@@ -173,7 +173,7 @@ const STAP = {
   // Eén voor één door de delen van een tekening.
   route(s, n = 0) {
     const d = s.delen[n], laatste = n === s.delen.length - 1;
-    lesscherm(s, `${kop(d.titel)}<div class="beeld">${TEKENING[s.beeld](n)}</div><p>${d.tekst}</p>${bronlabels(d.regel)}`, knop(laatste ? 'verder' : 'volgdeel', laatste ? 'Verder' : s.knop));
+    lesscherm(s, `${kop(d.titel)}<div class="beeld">${TEKENING[s.beeld](n)}</div><p>${vul(d.tekst)}</p>${bronlabels(d.regel)}`, knop(laatste ? 'verder' : 'volgdeel', laatste ? 'Verder' : s.knop));
   },
 
   // Een schuifje. Tijdens het schuiven verandert alleen het deel eromheen, zodat je vinger het schuifje vasthoudt.
@@ -188,7 +188,7 @@ const STAP = {
   vergelijk(s, met) {
     const t = met ? s.met : s.zonder;
     lesscherm(s, `${kop(t.titel)}<div class="beeld">${beeld(t.beeld)}</div>
-      <div class="seg" role="group" aria-label="Vergelijk"><button data-doe="zonder" aria-pressed="${!met}">${s.knoppen[0]}</button><button data-doe="met" aria-pressed="${!!met}">${s.knoppen[1]}</button></div><p>${t.tekst}</p>`,
+      <div class="seg" role="group" aria-label="Vergelijk"><button data-doe="zonder" aria-pressed="${!met}">${s.knoppen[0]}</button><button data-doe="met" aria-pressed="${!!met}">${s.knoppen[1]}</button></div><p>${vul(t.tekst)}</p>`,
       knop(met ? 'verder' : 'met', t.knop));
     if (document.getElementById('prop')) laatVallen();
   },
@@ -227,6 +227,14 @@ const STAP = {
       `<button class="cta" data-doe="verder" disabled>Verder</button>`);
   },
 
+  // Een heel huis nakijken. Tik je op een fout, dan telt hij mee. Tik je op iets goeds, dan lees je waarom het klopt.
+  keuring(s) {
+    const n = s.plekken.filter(p => p.fout).length;
+    lesscherm(s, `${kop(s.titel, 'kleiner')}<div class="beeld smal">${beeld(s.beeld)}</div><div class="hint" aria-live="polite" id="oordeel">Tik op een nummer als je denkt dat het fout is.</div>
+      ${s.plekken.map(p => `<div class="keuze"><button class="keus" data-plek="${p.nr}"><span class="ltr">${p.nr}</span><span>${vul(p.tekst)}</span><em></em></button></div>`).join('')}`,
+      `<button class="cta" data-doe="verder" disabled>Nog ${n} te vinden</button>`);
+  },
+
   onthouden(s) {
     lesscherm(s, `${kop(s.titel)}<ol class="ont">${s.punten.map(p => `<li><span>${vul(p)}</span></li>`).join('')}</ol><p class="kleintjes">${s.klein}</p>`, knop('verder', s.knop));
   },
@@ -237,7 +245,7 @@ const STAP = {
     GELUID.speel('klaar');
     const n = V.aanbevolen();
     toon(`<header class="balk"><h1 class="merk" tabindex="-1">Les klaar!</h1>${dagteller()}</header>${melding()}<div class="huisvak">${TEKENING.huis({ ligt: ligt(), feest: INHOUD.lessen[code].huis })}</div>
-      <section class="kaartblad"><h2>${s.titel}</h2><p>Les ${V.nummer(code)} van ${INHOUD.leerplan.length} is klaar. ${s.tekst || ''}${n ? ` Hierna: ${V.titel(n)}` : ' De volgende les wordt nog gemaakt.'}</p>${n
+      <section class="kaartblad"><h2>${s.titel}</h2><p>Les ${V.nummer(code)} van ${INHOUD.leerplan.length} is klaar. ${s.tekst || ''}${n ? ` Hierna: ${V.titel(n)}` : ''}</p>${n
         ? start(n, 'Volgende les') + '<button class="stil" data-doe="huis">Terug naar je huis</button>' : knop('huis', 'Terug naar je huis')}</section>`, 'thuis');
   }
 };
@@ -386,6 +394,20 @@ function kies(letter) {
   scherm.querySelector('.onder .cta').disabled = false;
 }
 
+/* ---------- keuring ---------- */
+function keur(nr) {
+  const s = huidige(), p = s.plekken.find(x => x.nr === nr), knopje = scherm.querySelector(`.keus[data-plek="${nr}"]`);
+  if (!knopje.dataset.bekeken) GELUID.speel(p.fout ? 'goed' : 'fout');
+  knopje.dataset.bekeken = 'ja';
+  knopje.querySelector('em').textContent = p.fout ? 'fout gevonden' : 'dit klopt';
+  if (p.fout) { knopje.parentElement.classList.add('ok'); scherm.querySelector(`.bol[data-plek="${nr}"]`).classList.add('ok'); }
+  const over = s.plekken.filter(x => x.fout && !scherm.querySelector(`.keus[data-plek="${x.nr}"]`).dataset.bekeken).length;
+  document.getElementById('oordeel').innerHTML = `<p><b>${nr}. ${p.fout ? 'Goed gezien, dit is fout.' : 'Nee, dit klopt juist.'}</b> ${vul(p.uitleg)}</p>${bronlabels(p.regel)}`;
+  document.getElementById('oordeel').scrollIntoView({ block: 'nearest' });
+  const door = scherm.querySelector('.onder .cta');
+  door.disabled = over > 0; door.textContent = over ? `Nog ${over} te vinden` : 'Verder';
+}
+
 /* ---------- knoppen ---------- */
 const antwoord = mag => { GELUID.speel(mag === huidige().mag ? 'goed' : 'fout'); toonStap(mag); };
 
@@ -455,11 +477,12 @@ const DOE = {
 
 document.addEventListener('click', e => {
   if (e.target === blad) return blad.close();
-  const el = e.target.closest('[data-doe],[data-regel],[data-keuze]');
+  const el = e.target.closest('[data-doe],[data-regel],[data-keuze],[data-plek]');
   if (!el || el.disabled) return;
   if (el.dataset.doe) DOE[el.dataset.doe](el);
   else if (el.dataset.regel) toonRegel(el.dataset.regel);
-  else kies(el.dataset.keuze);
+  else if (el.dataset.keuze) kies(el.dataset.keuze);
+  else keur(+el.dataset.plek);
 });
 document.addEventListener('keydown', e => {
   const el = e.target.closest?.('.tikmaat');
